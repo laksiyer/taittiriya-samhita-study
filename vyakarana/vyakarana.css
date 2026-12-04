@@ -1,0 +1,16 @@
+/* Extend the existing reader palette; no changes to its original colors. */
+#grammarPanel[hidden], .grammar-section[hidden], #grammarSelection[hidden] { display:none !important; }
+#grammarToggle { accent-color:var(--accent); }
+.grammar-enabled .grammar-token { cursor:pointer; }
+.grammar-enabled .grammar-token:hover,.grammar-enabled .grammar-token:focus-visible { background:var(--soft); outline:1px solid var(--accent); border-radius:3px; }
+.grammar-section { margin-top:.8rem; color:var(--accent); }
+#grammarPanel { position:fixed; right:0; top:0; z-index:30; width:min(430px,100%); height:100dvh; overflow:auto; background:var(--paper); color:var(--text); border-left:1px solid var(--line); box-shadow:-4px 0 18px #0002; padding:1rem; }
+.grammar-head { display:flex; align-items:center; justify-content:space-between; gap:.5rem; border-bottom:1px solid var(--line); }
+.grammar-head h2 { color:var(--accent); font-size:1.25rem; }
+.grammar-entry { border-bottom:1px solid var(--line); padding:.8rem 0; overflow-wrap:anywhere; }
+.grammar-entry h3 { margin:.1rem 0; font-family:"Noto Serif Devanagari","Nirmala UI",serif; }
+.grammar-entry p { margin:.35rem 0; }
+.grammar-muted { color:var(--muted); font-size:.86rem; }
+.grammar-root { border-left:3px solid var(--accent); background:var(--note); padding:.5rem .7rem; }
+.grammar-root a { color:var(--accent); }
+@media(min-width:1000px){body.grammar-open .reader { margin-right:430px; }}

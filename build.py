@@ -4,6 +4,7 @@ import shutil
 import sys
 import re
 import posixpath
+import json
 from html.parser import HTMLParser
 
 try:
@@ -136,20 +137,34 @@ def transliterate_text(text, target):
         return text
     return transliterate.process("Devanagari", target, text)
 
-def script_variants(text, cls="sanskrit"):
-    """Render only Sanskrit source text as switchable script variants."""
+def script_variants(text, cls="sanskrit", grammar=False):
+    """Preserve full-text transliteration; align grammar tokens only when verified."""
     if not text:
         return ""
     blocks = []
+    # Match non-whitespace surface groups, preserving every character and line break.
+    original_tokens = re.findall(r"\S+", text) if grammar else []
     for key, target in SCRIPT_TARGETS:
         converted = transliterate_text(text, target)
-        rendered = esc(converted).replace("\n\n", "</p><p>").replace("\n", "<br>")
+        rendered = esc(converted)
+        aligned = False
+        if grammar:
+            pieces = re.split(r"(\s+)", converted)
+            tokens = [x for x in pieces if x and not x.isspace()]
+            aligned = len(tokens) == len(original_tokens)
+            if aligned and key != "Devanagari":
+                # A script may change spaces or contextual rendering. Never guess alignment.
+                aligned = all(transliterate_text(a, target) == b for a, b in zip(original_tokens, tokens))
+            if aligned:
+                it = iter(original_tokens)
+                rendered = "".join(esc(x) if not x or x.isspace() else
+                    '<span class="grammar-token" data-original="' + esc(next(it)) + '">' + esc(x) + '</span>' for x in pieces)
+        rendered = rendered.replace("\n\n", "</p><p>").replace("\n", "<br>")
         hidden = "" if key == "Devanagari" else " hidden"
-        blocks.append(
-            '<div class="script-variant script-' + key.lower() + '" '
-            'data-script="' + esc(key) + '"' + hidden + '><p>' + rendered + '</p></div>'
-        )
+        flags = (' data-grammar-aligned="' + ('yes' if aligned else 'no') + '"') if grammar else ''
+        blocks.append('<div class="script-variant script-' + key.lower() + '" data-script="' + esc(key) + '"' + flags + hidden + '><p>' + rendered + '</p></div>')
     return '<div class="' + cls + ' script-switch">' + "".join(blocks) + '</div>'
+
 
 def contains_devanagari(text):
     return any("\u0900" <= ch <= "\u097f" or "\ua8e0" <= ch <= "\ua8ff" for ch in (text or ""))
@@ -180,6 +195,12 @@ def page_html(item, prev_item, next_item):
     title = m.get("title", "TS")
     subtitle = m.get("subtitle", "")
     parts = []
+    grammar_data = None
+    if all(k in m for k in ("kanda", "prapathaka", "anuvaka")):
+        grammar_path = ROOT / "vyakarana" / ("%d.%d.%d.json" % tuple(int(m[k]) for k in ("kanda", "prapathaka", "anuvaka")))
+        if grammar_path.is_file():
+            grammar_data = json.loads(grammar_path.read_text(encoding="utf-8"))
+    grammar = grammar_data is not None
 
     for sec in item["sections"]:
         notes = []
@@ -194,12 +215,13 @@ def page_html(item, prev_item, next_item):
             '<article class="passage">'
             '<h2 class="passage-title">' + script_heading(sec.get("heading","")) + '</h2>'
             '<span class="label">Saṃhitā</span>'
-            + script_variants(sec.get("samhita",""), "sanskrit")
+            + script_variants(sec.get("samhita",""), "sanskrit", grammar)
             + details("Mūla translation", plain_div_block(sec.get("mula_translation","")), "translation")
             + '<div class="sayana"><span class="label">Sāyaṇa</span>'
-            + script_variants(sec.get("sayana",""), "sanskrit") + '</div>'
+            + script_variants(sec.get("sayana",""), "sanskrit", grammar) + '</div>'
             + details("Sāyaṇa translation / explanation", plain_div_block(sec.get("sayana_translation","")), "translation")
             + "".join(notes)
+            + ('<button class="grammar-section" hidden>समग्रपदविश्लेषणम् · Analyse section</button>' if grammar else "")
             + '</article>'
         )
 
@@ -247,8 +269,10 @@ def page_html(item, prev_item, next_item):
 <button onclick="setOpen('details.translation',false)">Hide all translations</button>
 <button onclick="setOpen('details.study-note',true)">Show all notes</button>
 <button onclick="setOpen('details.study-note',false)">Hide all notes</button>
+__GRAMMAR_TOOLBAR__
 </nav>
 <main class="reader">__BODY__</main>
+__GRAMMAR_PANEL__
 <nav class="page-nav">__PREV__<a href="../../../index.html">Contents</a>__NEXT__</nav>
 <script>
 const SCRIPT_KEY='ts-study-script';
@@ -277,8 +301,9 @@ function setScript(script){
   setScript(chosen);
 })();
 </script>
+__GRAMMAR_SCRIPT__
 </body>
-</html>""".replace("__TITLE__", esc(title)).replace("__SUBTITLE__", esc(subtitle)).replace("__BODY__", "".join(parts)).replace("__PREV__", prev_html).replace("__NEXT__", next_html)
+</html>""".replace("__TITLE__", esc(title)).replace("__SUBTITLE__", esc(subtitle)).replace("__BODY__", "".join(parts)).replace("__PREV__", prev_html).replace("__NEXT__", next_html).replace("__GRAMMAR_TOOLBAR__", '<label class="script-control"><input type="checkbox" id="grammarToggle"> व्याकरणदीपिका</label><button id="grammarSelection" hidden>Analyse selected text</button>' if grammar else '').replace("__GRAMMAR_PANEL__", '<aside id="grammarPanel" hidden aria-label="Grammatical analysis"><div class="grammar-head"><h2>व्याकरणदीपिका</h2><button id="grammarClose" aria-label="Close grammatical analysis">Close</button></div><div id="grammarResults" aria-live="polite"></div></aside>' if grammar else '').replace("__GRAMMAR_SCRIPT__", ('<script type="application/json" id="grammarData">' + json.dumps(grammar_data, ensure_ascii=False).replace("<", "\\u003c") + '</script><script src="../../../assets/vyakarana.js"></script>') if grammar else '')
 
 
 
@@ -653,13 +678,21 @@ def build_sandhya_pages():
 
 
 def main():
+    seen = {}
+    for path in TS.rglob("*.md"):
+        meta, _ = frontmatter(path.read_text(encoding="utf-8-sig"))
+        if all(x in meta for x in ("kanda", "prapathaka", "anuvaka")):
+            key = tuple(int(meta[x]) for x in ("kanda", "prapathaka", "anuvaka"))
+            if key in seen:
+                raise SystemExit("Duplicate TS source %s: %s and %s. Resolve before building; docs untouched." % (key, seen[key], path))
+            seen[key] = path
     if DOCS.exists():
         shutil.rmtree(DOCS)
     (DOCS / "assets").mkdir(parents=True)
 
     items = []
     for path in TS.rglob("*.md"):
-        meta, body = frontmatter(path.read_text(encoding="utf-8"))
+        meta, body = frontmatter(path.read_text(encoding="utf-8-sig"))
         if all(x in meta for x in ("kanda","prapathaka","anuvaka")):
             items.append({"meta": meta, "sections": parse_sections(body)})
 
@@ -817,6 +850,11 @@ summary { cursor:pointer; padding:.65rem .8rem; font-weight:600; background:var(
 .sandhya-library small { color:var(--muted); padding-left:.5em; }
 .unresolved { color:#ad552f; }
 """
+    grammar_css = ROOT / "vyakarana" / "vyakarana.css"
+    grammar_js = ROOT / "vyakarana" / "vyakarana.js"
+    if grammar_css.is_file() and grammar_js.is_file():
+        css += "\n" + grammar_css.read_text(encoding="utf-8")
+        shutil.copy2(grammar_js, DOCS / "assets" / "vyakarana.js")
     (DOCS / "assets" / "style.css").write_text(css.strip(), encoding="utf-8")
 
     # Include the Śrauta web pages in the published build. Do not copy the

@@ -1,0 +1,410 @@
+{
+  "lex": {
+    "वायो": {
+      "lemma": "वायु",
+      "morph": "पुंलिङ्गम् · सम्बोधनम् · एकवचनम्",
+      "meaning": "O Vāyu",
+      "note": ""
+    },
+    "भूष": {
+      "lemma": "भूष्",
+      "morph": "लोट् · मध्यमपुरुषः · एकवचनम्",
+      "meaning": "Adorn",
+      "note": "Sāyaṇa: अलंकुरु; Vedic construction."
+    },
+    "शुचिपा": {
+      "lemma": "शुचिपा",
+      "morph": "सम्बोधनम् · एकवचनम्",
+      "meaning": "O drinker/protector of the pure",
+      "note": "Sāyaṇa interprets as शुद्धहविःपालक."
+    },
+    "सहस्रं": {
+      "lemma": "सहस्र",
+      "morph": "नपुंसकलिङ्गम् · एकवचनम्",
+      "meaning": "Thousand",
+      "note": ""
+    },
+    "नियुतो": {
+      "lemma": "नियुत्",
+      "morph": "स्त्रीलिङ्गम् · प्रथमा · बहुवचनम्",
+      "meaning": "Teams of steeds",
+      "note": "Sandhi नियुतः → नियुतो."
+    },
+    "नियुतः": {
+      "lemma": "नियुत्",
+      "morph": "स्त्रीलिङ्गम् · प्रथमा · बहुवचनम्",
+      "meaning": "Teams of steeds",
+      "note": "Sandhi नियुतः → नियुतो."
+    },
+    "विश्ववार": {
+      "lemma": "विश्ववार",
+      "morph": "सम्बोधनम् · एकवचनम्",
+      "meaning": "O all-encompassing one",
+      "note": ""
+    },
+    "अन्धो": {
+      "lemma": "अन्धस्",
+      "morph": "नपुंसकलिङ्गम् · द्वितीया · एकवचनम्",
+      "meaning": "Food; nourishing drink",
+      "note": "अन्धः in sandhi before मद्यम्."
+    },
+    "देव": {
+      "lemma": "देव",
+      "morph": "सम्बोधनम् · एकवचनम्",
+      "meaning": "O god",
+      "note": ""
+    },
+    "दधिषे": {
+      "lemma": "धा",
+      "morph": "वैदिकं तिङन्तम् · मध्यमपुरुषः · एकवचनम् · आत्मनेपदम्",
+      "meaning": "You have set / hold",
+      "note": "Exact tense and formation to be investigated."
+    },
+    "आकूत्यै": {
+      "lemma": "आकूति",
+      "morph": "स्त्रीलिङ्गम् · चतुर्थी · एकवचनम्",
+      "meaning": "For intention",
+      "note": ""
+    },
+    "कामाय": {
+      "lemma": "काम",
+      "morph": "पुंलिङ्गम् · चतुर्थी · एकवचनम्",
+      "meaning": "For desire",
+      "note": ""
+    },
+    "समृधे": {
+      "lemma": "समृध्",
+      "morph": "स्त्रीलिङ्गम् · चतुर्थी · एकवचनम्",
+      "meaning": "For success",
+      "note": "Vedic nominal formation; सम् + ऋध्, derivation pending."
+    },
+    "त्वा": {
+      "lemma": "युष्मद्",
+      "morph": "द्वितीया · एकवचनम्",
+      "meaning": "You",
+      "note": ""
+    },
+    "ते": {
+      "lemma": "युष्मद्",
+      "morph": "षष्ठी वा चतुर्थी · एकवचनम्",
+      "meaning": "Your / to you",
+      "note": "Context decides case."
+    },
+    "किक्किटा": {
+      "lemma": "किक्किटा",
+      "morph": "अनुकरणशब्दः",
+      "meaning": "Imitative call to animals",
+      "note": "Sāyaṇa explicitly explains the sound."
+    },
+    "मनः": {
+      "lemma": "मनस्",
+      "morph": "नपुंसकलिङ्गम् · द्वितीया · एकवचनम्",
+      "meaning": "Mind",
+      "note": ""
+    },
+    "प्रजापतये": {
+      "lemma": "प्रजापति",
+      "morph": "पुंलिङ्गम् · चतुर्थी · एकवचनम्",
+      "meaning": "To Prajāpati",
+      "note": "प्रजानां पतिः, षष्ठीतत्पुरुषः."
+    },
+    "स्वाहा": {
+      "lemma": "स्वाहा",
+      "morph": "अव्ययम्",
+      "meaning": "Offering utterance",
+      "note": ""
+    },
+    "प्राणं": {
+      "lemma": "प्राण",
+      "morph": "पुंलिङ्गम् · द्वितीया · एकवचनम्",
+      "meaning": "Breath",
+      "note": ""
+    },
+    "चक्षुः": {
+      "lemma": "चक्षुस्",
+      "morph": "नपुंसकलिङ्गम् · द्वितीया · एकवचनम्",
+      "meaning": "Sight",
+      "note": ""
+    },
+    "सूर्याय": {
+      "lemma": "सूर्य",
+      "morph": "पुंलिङ्गम् · चतुर्थी · एकवचनम्",
+      "meaning": "To Sūrya",
+      "note": ""
+    },
+    "श्रोत्रं": {
+      "lemma": "श्रोत्र",
+      "morph": "नपुंसकलिङ्गम् · द्वितीया · एकवचनम्",
+      "meaning": "Hearing",
+      "note": ""
+    },
+    "सरस्वत्यै": {
+      "lemma": "सरस्वती",
+      "morph": "स्त्रीलिङ्गम् · चतुर्थी · एकवचनम्",
+      "meaning": "To Sarasvatī",
+      "note": ""
+    },
+    "त्वं": {
+      "lemma": "युष्मद्",
+      "morph": "प्रथमा · एकवचनम्",
+      "meaning": "You",
+      "note": ""
+    },
+    "तुरीया": {
+      "lemma": "तुरीय",
+      "morph": "स्त्रीलिङ्गम् · प्रथमा · एकवचनम्",
+      "meaning": "Fourth",
+      "note": ""
+    },
+    "वशिनी": {
+      "lemma": "वशिन्",
+      "morph": "स्त्रीलिङ्गम् · प्रथमा · एकवचनम्",
+      "meaning": "Self-controlled",
+      "note": "Sāyaṇa: वशोऽस्या अस्ति."
+    },
+    "वशा": {
+      "lemma": "वशा",
+      "morph": "स्त्रीलिङ्गम् · प्रथमा · एकवचनम्",
+      "meaning": "Vaśā; barren female animal",
+      "note": "Sāyaṇa: बन्ध्या; no further offspring in this context."
+    },
+    "सकृत्": {
+      "lemma": "सकृत्",
+      "morph": "अव्ययम्",
+      "meaning": "Once",
+      "note": ""
+    },
+    "मनसा": {
+      "lemma": "मनस्",
+      "morph": "नपुंसकलिङ्गम् · तृतीया · एकवचनम्",
+      "meaning": "By intention / mind",
+      "note": ""
+    },
+    "गर्भः": {
+      "lemma": "गर्भ",
+      "morph": "पुंलिङ्गम् · प्रथमा · एकवचनम्",
+      "meaning": "Embryo",
+      "note": ""
+    },
+    "गच्छ": {
+      "lemma": "गम्",
+      "morph": "लोट् · मध्यमपुरुषः · एकवचनम्",
+      "meaning": "Go",
+      "note": ""
+    },
+    "सन्तु": {
+      "lemma": "अस्",
+      "morph": "लोट् · प्रथमपुरुषः · बहुवचनम्",
+      "meaning": "May they be",
+      "note": ""
+    },
+    "यजमानस्य": {
+      "lemma": "यजमान",
+      "morph": "पुंलिङ्गम् · षष्ठी · एकवचनम्",
+      "meaning": "Of the sacrificer",
+      "note": "Present middle participle of यज्, substantivized."
+    },
+    "कामाः": {
+      "lemma": "काम",
+      "morph": "पुंलिङ्गम् · प्रथमा · बहुवचनम्",
+      "meaning": "Desires",
+      "note": ""
+    },
+    "रयिष्ठा": {
+      "lemma": "रयिष्ठा",
+      "morph": "स्त्रीलिङ्गम् · प्रथमा · एकवचनम्",
+      "meaning": "Established in wealth",
+      "note": "रयि + स्था; compare Sāyaṇa धने स्थिता."
+    },
+    "तिष्ठस्व": {
+      "lemma": "स्था",
+      "morph": "लोट् · मध्यमपुरुषः · एकवचनम् · आत्मनेपदम्",
+      "meaning": "Approach / stand",
+      "note": "Here with उप."
+    },
+    "दिवि": {
+      "lemma": "द्यौ / दिव्",
+      "morph": "सप्तमी · एकवचनम्",
+      "meaning": "In heaven",
+      "note": ""
+    },
+    "तन्तुं": {
+      "lemma": "तन्तु",
+      "morph": "पुंलिङ्गम् · द्वितीया · एकवचनम्",
+      "meaning": "Thread",
+      "note": ""
+    },
+    "तन्वन्": {
+      "lemma": "तन्",
+      "morph": "शतृ · प्रथमा · एकवचनम् · पुंलिङ्गम्",
+      "meaning": "Extending",
+      "note": ""
+    },
+    "रजसो": {
+      "lemma": "रजस्",
+      "morph": "नपुंसकलिङ्गम् · षष्ठी · एकवचनम्",
+      "meaning": "Of the region",
+      "note": "रजसः in sandhi; meaning context-dependent."
+    },
+    "रक्ष": {
+      "lemma": "रक्ष्",
+      "morph": "लोट् · मध्यमपुरुषः · एकवचनम्",
+      "meaning": "Protect",
+      "note": ""
+    },
+    "धिया": {
+      "lemma": "धी",
+      "morph": "स्त्रीलिङ्गम् · तृतीया · एकवचनम्",
+      "meaning": "By insight",
+      "note": ""
+    },
+    "कृतान्": {
+      "lemma": "कृ",
+      "morph": "क्त · द्वितीया · बहुवचनम् · पुंलिङ्गम्",
+      "meaning": "Fashioned",
+      "note": ""
+    },
+    "वयत": {
+      "lemma": "वे",
+      "morph": "लोट् · मध्यमपुरुषः · बहुवचनम्",
+      "meaning": "Weave",
+      "note": "Vedic form; root association provisional."
+    },
+    "जोगुवाम्": {
+      "lemma": "Unresolved",
+      "morph": "वैदिकरूपम्",
+      "meaning": "Of those hastening",
+      "note": "Sāyaṇa glosses त्वरमाणानाम्; full analysis pending."
+    },
+    "भव": {
+      "lemma": "भू",
+      "morph": "लोट् · मध्यमपुरुषः · एकवचनम्",
+      "meaning": "Become",
+      "note": ""
+    },
+    "जनय": {
+      "lemma": "जन्",
+      "morph": "णिजन्तम् · लोट् · मध्यमपुरुषः · एकवचनम्",
+      "meaning": "Generate",
+      "note": ""
+    },
+    "दैव्यं": {
+      "lemma": "दैव्य",
+      "morph": "द्वितीया · एकवचनम् · पुंलिङ्गम्",
+      "meaning": "Divine",
+      "note": ""
+    },
+    "जनं": {
+      "lemma": "जन",
+      "morph": "पुंलिङ्गम् · द्वितीया · एकवचनम्",
+      "meaning": "People",
+      "note": ""
+    },
+    "मनसो": {
+      "lemma": "मनस्",
+      "morph": "नपुंसकलिङ्गम् · षष्ठी · एकवचनम्",
+      "meaning": "Of mind",
+      "note": ""
+    },
+    "गात्राणां": {
+      "lemma": "गात्र",
+      "morph": "नपुंसकलिङ्गम् · षष्ठी · बहुवचनम्",
+      "meaning": "Of limbs",
+      "note": ""
+    },
+    "गात्रभाजो": {
+      "lemma": "गात्रभाज्",
+      "morph": "पुंलिङ्गम् · प्रथमा · बहुवचनम्",
+      "meaning": "Partakers of limbs",
+      "note": "गात्रभाजः before भूयास्म."
+    },
+    "भूयास्म": {
+      "lemma": "भू",
+      "morph": "आशीर्लिङ् · उत्तमपुरुषः · बहुवचनम्",
+      "meaning": "May we become",
+      "note": "Vedic form; detailed prakriyā pending."
+    },
+    "जुहोति": {
+      "lemma": "हु",
+      "morph": "लट् · प्रथमपुरुषः · एकवचनम्",
+      "meaning": "Offers",
+      "note": ""
+    },
+    "प्राश्नन्ति": {
+      "lemma": "प्र + अश्",
+      "morph": "लट् · प्रथमपुरुषः · बहुवचनम्",
+      "meaning": "Partake / eat",
+      "note": ""
+    },
+    "भवति": {
+      "lemma": "भू",
+      "morph": "लट् · प्रथमपुरुषः · एकवचनम्",
+      "meaning": "Becomes",
+      "note": ""
+    },
+    "इति": {
+      "lemma": "अव्ययम्",
+      "morph": "अव्ययम्",
+      "meaning": "Particle",
+      "note": "Exact meaning depends on context."
+    },
+    "च": {
+      "lemma": "अव्ययम्",
+      "morph": "अव्ययम्",
+      "meaning": "Particle",
+      "note": "Exact meaning depends on context."
+    },
+    "अथ": {
+      "lemma": "अव्ययम्",
+      "morph": "अव्ययम्",
+      "meaning": "Particle",
+      "note": "Exact meaning depends on context."
+    },
+    "एव": {
+      "lemma": "अव्ययम्",
+      "morph": "अव्ययम्",
+      "meaning": "Particle",
+      "note": "Exact meaning depends on context."
+    }
+  },
+  "roots": {
+    "भू": [
+      "01.0001",
+      "भू सत्तायाम्"
+    ],
+    "हु": [
+      "03.0001",
+      "हु दानादानयोः, आदाने प्रीणने च"
+    ],
+    "यज्": [
+      "01.1157",
+      "यज् देवपूजासङ्गतिकरणदानेषु"
+    ],
+    "धा": [
+      "03.0011",
+      "डुधाञ् धारणपोषणयोः"
+    ],
+    "दो": [
+      "04.0043",
+      "दो अवखण्डने"
+    ],
+    "इदि": [
+      "01.0065",
+      "इदि परमैश्वर्ये"
+    ],
+    "ऋध्": [
+      "04.0160",
+      "ऋध् वृद्धौ"
+    ]
+  },
+  "rootForms": {
+    "दधिषे": "धा",
+    "समृधे": "ऋध्",
+    "यजमानस्य": "यज्",
+    "भव": "भू",
+    "भूयास्म": "भू",
+    "भवति": "भू",
+    "जुहोति": "हु"
+  },
+  "source": "Approved pilot draft; Vidyut Dhātupāṭha identifiers, contextual root mappings provisional."
+}
