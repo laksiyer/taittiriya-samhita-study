@@ -1,0 +1,608 @@
+{
+  "lex": {
+    "यः": {
+      "lemma": "यद्",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा-विभक्तिः · एकवचनम्",
+      "meaning": "Who, he who",
+      "note": "Reused from earlier draft; contextual review pending."
+    },
+    "च": {
+      "lemma": "च",
+      "morph": "अव्ययम्",
+      "meaning": "And, also",
+      "note": "Reused from earlier draft; contextual review pending."
+    }
+  },
+  "roots": {},
+  "rootForms": {},
+  "padas": [
+    {
+      "id": "TS.03.05.03.p0001",
+      "source": "अ॒ग्निना᳚⁠।",
+      "form": "अग्निना",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0002",
+      "source": "दे॒वेन॑⁠।",
+      "form": "देवेन",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0003",
+      "source": "पृत॑नाः⁠।",
+      "form": "पृतनाः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0004",
+      "source": "ज॒या॒मि॒⁠।",
+      "form": "जयामि",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0005",
+      "source": "गा॒य॒त्रेण॑⁠।",
+      "form": "गायत्रेण",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0006",
+      "source": "छन्द॑सा⁠।",
+      "form": "छन्दसा",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0007",
+      "source": "त्रि॒वृतेति॑ त्रि—वृता᳚⁠।",
+      "form": "त्रिवृतेति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0008",
+      "source": "स्तोमे॑न⁠।",
+      "form": "स्तोमेन",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0009",
+      "source": "र॒थ॒न्त॒रेणेति॑ रथं—त॒रेण॑⁠।",
+      "form": "रथन्तरेणेति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0010",
+      "source": "साम्ना᳚⁠।",
+      "form": "साम्ना",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0011",
+      "source": "व॒ष॒ट्का॒रेणेति॑ वषट्—का॒रेण॑⁠।",
+      "form": "वषट्कारेणेति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0012",
+      "source": "वज्रे॑ण⁠।",
+      "form": "वज्रेण",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0013",
+      "source": "पू॒र्व॒जानिति॑ पूर्व—जान्⁠।",
+      "form": "पूर्वजानिति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0014",
+      "source": "भ्रातृ॑व्यान्⁠।",
+      "form": "भ्रातृव्यान्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0015",
+      "source": "अध॑रान्⁠।",
+      "form": "अधरान्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0016",
+      "source": "पा॒द॒या॒मि॒⁠।",
+      "form": "पादयामि",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0017",
+      "source": "अवेति॑⁠।",
+      "form": "अवेति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0018",
+      "source": "ए॒ना॒न्⁠।",
+      "form": "एनान्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0019",
+      "source": "बा॒धे॒⁠।",
+      "form": "बाधे",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0020",
+      "source": "प्रतीति॑⁠।",
+      "form": "प्रतीति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0021",
+      "source": "ए॒ना॒न्⁠।",
+      "form": "एनान्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0022",
+      "source": "नु॒दे॒⁠।",
+      "form": "नुदे",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0023",
+      "source": "अ॒स्मिन्न्⁠।",
+      "form": "अस्मिन्न्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0024",
+      "source": "ख्‍षये᳚⁠।",
+      "form": "ख्षये",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0025",
+      "source": "अ॒स्मिन्न्⁠।",
+      "form": "अस्मिन्न्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0026",
+      "source": "भू॒मि॒लो॒क इति॑ भूमि—लो॒के⁠।",
+      "form": "भूमिलोक",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0027",
+      "source": "यः⁠।",
+      "form": "यः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0028",
+      "source": "अ॒स्मान्⁠।",
+      "form": "अस्मान्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0029",
+      "source": "द्वेष्टि॑⁠।",
+      "form": "द्वेष्टि",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0030",
+      "source": "यम्⁠।",
+      "form": "यम्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0031",
+      "source": "च॒⁠।",
+      "form": "च",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0032",
+      "source": "व॒यम्⁠।",
+      "form": "वयम्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0033",
+      "source": "द्वि॒ष्मः⁠।",
+      "form": "द्विष्मः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0034",
+      "source": "विष्णोः᳚⁠।",
+      "form": "विष्णोः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0035",
+      "source": "क्रमे॑ण⁠।",
+      "form": "क्रमेण",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0036",
+      "source": "अतीति॑⁠।",
+      "form": "अतीति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0037",
+      "source": "ए॒ना॒न्⁠।",
+      "form": "एनान्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0038",
+      "source": "क्रा॒मा॒मि॒⁠।",
+      "form": "क्रामामि",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0039",
+      "source": "इन्द्रे॑ण⁠।",
+      "form": "इन्द्रेण",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0040",
+      "source": "दे॒वेन॑⁠।",
+      "form": "देवेन",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0041",
+      "source": "पृत॑नाः⁠।",
+      "form": "पृतनाः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0042",
+      "source": "ज॒या॒मि॒⁠।",
+      "form": "जयामि",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0043",
+      "source": "त्रैष्टु॑भेन⁠।",
+      "form": "त्रैष्टुभेन",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0044",
+      "source": "छन्द॑सा⁠।",
+      "form": "छन्दसा",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0045",
+      "source": "प॒ञ्च॒द॒शेनेति॑ पञ्च—द॒शेन॑⁠।",
+      "form": "पञ्चदशेनेति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0046",
+      "source": "स्तोमे॑न⁠।",
+      "form": "स्तोमेन",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0047",
+      "source": "बृ॒ह॒ता⁠।",
+      "form": "बृहता",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0048",
+      "source": "साम्ना᳚⁠।",
+      "form": "साम्ना",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0049",
+      "source": "व॒ष॒ट्का॒रेणेति॑ वषट्—का॒रेण॑⁠।",
+      "form": "वषट्कारेणेति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0050",
+      "source": "वज्रे॑ण⁠।",
+      "form": "वज्रेण",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0051",
+      "source": "१० (५०) [१०] स॒ह॒जानिति॑ सह—जान्⁠।",
+      "form": "१०",
+      "apparatus": true
+    },
+    {
+      "id": "TS.03.05.03.p0052",
+      "source": "विश्वे॑भिः⁠।",
+      "form": "विश्वेभिः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0053",
+      "source": "दे॒वेभिः॑⁠।",
+      "form": "देवेभिः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0054",
+      "source": "पृत॑नाः⁠।",
+      "form": "पृतनाः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0055",
+      "source": "ज॒या॒मि॒⁠।",
+      "form": "जयामि",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0056",
+      "source": "जाग॑तेन⁠।",
+      "form": "जागतेन",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0057",
+      "source": "छन्द॑सा⁠।",
+      "form": "छन्दसा",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0058",
+      "source": "स॒प्त॒द॒शेनेति॑ सप्त—द॒शेन॑⁠।",
+      "form": "सप्तदशेनेति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0059",
+      "source": "स्तोमे॑न⁠।",
+      "form": "स्तोमेन",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0060",
+      "source": "वा॒म॒दे॒व्येनेति॑ वाम—दे॒व्येन॑⁠।",
+      "form": "वामदेव्येनेति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0061",
+      "source": "साम्ना᳚⁠।",
+      "form": "साम्ना",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0062",
+      "source": "व॒ष॒ट्का॒रेणेति॑ वषट्—का॒रेण॑⁠।",
+      "form": "वषट्कारेणेति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0063",
+      "source": "वज्रे॑ण⁠।",
+      "form": "वज्रेण",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0064",
+      "source": "अ॒प॒र॒जानित्य॑पर—जान्⁠।",
+      "form": "अपरजानित्यपर—जान्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0065",
+      "source": "इन्द्रे॑ण⁠।",
+      "form": "इन्द्रेण",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0066",
+      "source": "स॒युज॒ इति॑ स—युजः॑⁠।",
+      "form": "सयुज",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0067",
+      "source": "व॒यम्⁠।",
+      "form": "वयम्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0068",
+      "source": "सा॒स॒ह्याम॑⁠।",
+      "form": "सासह्याम",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0069",
+      "source": "पृ॒त॒न्य॒तः⁠॥",
+      "form": "पृतन्यतः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0070",
+      "source": "घ्नन्तः॑⁠।",
+      "form": "घ्नन्तः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0071",
+      "source": "वृ॒त्राणि॑⁠।",
+      "form": "वृत्राणि",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0072",
+      "source": "अ॒प्र॒ति⁠॥",
+      "form": "अप्रति",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0073",
+      "source": "यत्⁠।",
+      "form": "यत्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0074",
+      "source": "ते॒⁠।",
+      "form": "ते",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0075",
+      "source": "अ॒ग्ने॒⁠।",
+      "form": "अग्ने",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0076",
+      "source": "तेजः॑⁠।",
+      "form": "तेजः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0077",
+      "source": "तेन॑⁠।",
+      "form": "तेन",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0078",
+      "source": "अ॒हम्⁠।",
+      "form": "अहम्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0079",
+      "source": "ते॒ज॒स्वी⁠।",
+      "form": "तेजस्वी",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0080",
+      "source": "भू॒या॒स॒म्⁠।",
+      "form": "भूयासम्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0081",
+      "source": "यत्⁠।",
+      "form": "यत्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0082",
+      "source": "ते॒⁠।",
+      "form": "ते",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0083",
+      "source": "अ॒ग्ने॒⁠।",
+      "form": "अग्ने",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0084",
+      "source": "वर्चः॑⁠।",
+      "form": "वर्चः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0085",
+      "source": "तेन॑⁠।",
+      "form": "तेन",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0086",
+      "source": "अ॒हम्⁠।",
+      "form": "अहम्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0087",
+      "source": "व॒र्च॒स्वी⁠।",
+      "form": "वर्चस्वी",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0088",
+      "source": "भू॒या॒स॒म्⁠।",
+      "form": "भूयासम्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0089",
+      "source": "यत्⁠।",
+      "form": "यत्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0090",
+      "source": "ते॒⁠।",
+      "form": "ते",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0091",
+      "source": "अ॒ग्ने॒⁠।",
+      "form": "अग्ने",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0092",
+      "source": "हरः॑⁠।",
+      "form": "हरः",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0093",
+      "source": "तेन॑⁠।",
+      "form": "तेन",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0094",
+      "source": "अ॒हम्⁠।",
+      "form": "अहम्",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0095",
+      "source": "ह॒र॒स्वी⁠।",
+      "form": "हरस्वी",
+      "apparatus": false
+    },
+    {
+      "id": "TS.03.05.03.p0096",
+      "source": "भू॒या॒स॒म् [११] (बृ॒ह॒ता साम्ना॑ वषट्का॒रेण॒ वज्रे॑ण॒ षट्च॑त्वारिꣳशच्च) ॥",
+      "form": "भूयासम्",
+      "apparatus": true
+    },
+    {
+      "id": "TS.03.05.03.p0097",
+      "source": "३॥",
+      "form": "३",
+      "apparatus": true
+    }
+  ],
+  "source": "Supplied Padapāṭha; draft groups and exact-match lexical reuse from 3.5.1 only. Context and apparatus boundaries require review.",
+  "coverage": {
+    "padaOccurrences": 94,
+    "padaAnnotated": 2,
+    "padaDistinctAnnotated": 2
+  }
+}

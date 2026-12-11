@@ -44,3 +44,8 @@ Record actual source filenames, changed paths, generated ZIP name, completeness 
 
 ## Next action
 For 3.4.1–2 use current 04.zip and actual complete sources if retrievable; for 3.5 obtain the three source files. Do not redo good translations unnecessarily. Deliver actual revised content rather than repeated promises or progress-only responses.
+
+
+## New checkpoint: TS 3.5.2–5
+
+Prepared four review drafts and partial grammar JSON from the three supplied TS 3.5 files. Not yet installed or published; full multilingual build and independent collation pending. 3.5.1 separate update previously prepared. Next 3.5.6–11, with separate Anvarambhaniya Mattur study pending; audit 3.4.1–2 also pending.

@@ -1,0 +1,1 @@
+Extract into repository root. Replace existing files with the same metadata rather than creating duplicates. Run build-site.bat, verify local pages, then commit/push in GitHub Desktop. Do not use publish.bat. No infrastructure changes. Draft translations, partial grammar, independent source collation and multilingual build pending. The full Padapatha is stored as a note.
