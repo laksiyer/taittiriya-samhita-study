@@ -68,3 +68,6 @@ Tested: JSON structure, occurrence counts, JavaScript syntax, browser clicks and
 Source: user supplied TS 3.5 Padapāṭha 05.txt and Saṃhitā 05(1).txt; earlier 3.5.1 and 3.5.2–5 review packages. Original source rows remain inside the JSON padas arrays; normalized reader records are additional.
 
 Next: verify installation with user; continue 3.5.6–11 with the same Pada-based approach, then the pending 3.4.1–2 audit and 3.3 revisions. Anvārambhaṇīyā Mattūr study remains a separate pending task.
+
+## Grammatical study pilot
+TS 3.5.1–5: optional पदवर्गाः, धातवः, प्रातिपदिकानि and मम शब्दसङ्ग्रहः implemented on top of the Pada repair. Filters derive from draft morphology strings, not independent verification. Participles may also be classified as nominals. Root labels are provisional and may conflate homonymous roots; independently validate roots, stems and prefix associations before scholarly release. Personal collection uses browser localStorage with session fallback and JSON export; import and cross-device sync not implemented. Tested UI with five actual JSON datasets in Chromium via set_content; real-origin persistence and full multilingual build not tested. No changes to Sanskrit text or translations. Next: validate classifications and root IDs, add contextual prefix associations and extend coverage, then TS 3.5.6–11. Publication not verified.
