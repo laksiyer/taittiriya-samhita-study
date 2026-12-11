@@ -1,0 +1,2 @@
+TS 3.5.1 detailed translation review draft
+Extract into the repository root. New path TS/03/05/01.md (metadata determines output URL). If an existing 3.5.1 source is present elsewhere, do not create a duplicate: replace the existing source instead. Run build-site.bat, verify local pages, then commit and push in GitHub Desktop. Do not run publish.bat. No builder changes. Grammar entries are provisional, partial and reused from earlier drafts; full contextual analysis and sandhi alignment pending. The source transcription retains apparatus and OCR errors.
