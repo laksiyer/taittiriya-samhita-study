@@ -2,9 +2,9 @@
   "lex": {
     "अग्निः": {
       "lemma": "अग्नि",
-      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा-विभक्तिः · एकवचनम्",
-      "meaning": "Agni, fire",
-      "note": "Reused from earlier draft; contextual review pending."
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "fire, Agni",
+      "note": "Draft analysis; contextual verification pending."
     },
     "एति": {
       "lemma": "इ",
@@ -27,18 +27,780 @@
     "वै": {
       "lemma": "वै",
       "morph": "अव्ययम्",
-      "meaning": "Indeed, assuredly",
-      "note": "Reused from earlier draft; contextual review pending."
+      "meaning": "indeed",
+      "note": "Draft analysis; contextual verification pending."
     },
     "एव": {
       "lemma": "एव",
       "morph": "अव्ययम्",
-      "meaning": "Precisely, indeed, alone",
-      "note": "Reused from earlier draft; contextual review pending."
+      "meaning": "just, indeed",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "सूर्यः": {
+      "lemma": "सूर्य",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "Sun",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "मा": {
+      "lemma": "अस्मद् / मा",
+      "morph": "द्वितीया एकवचनम् / निषेधार्थकम् अव्ययम्",
+      "meaning": "me; or do not, according to context",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "देवः": {
+      "lemma": "देव",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "deity",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "देवेभ्यः": {
+      "lemma": "देव",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · चतुर्थी विभक्तिः · बहुवचनम्",
+      "meaning": "deity",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "पातु": {
+      "lemma": "पा",
+      "morph": "लोट् प्रथमपुरुषः एकवचनम्",
+      "meaning": "may protect",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "वायुः": {
+      "lemma": "वायु",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "wind",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अन्तरिक्षात्": {
+      "lemma": "अन्तरिक्ष",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · पञ्चमी विभक्तिः · एकवचनम्",
+      "meaning": "midspace",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "यजमानः": {
+      "lemma": "यजमान",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "sacrificer",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "चक्षुषः": {
+      "lemma": "चक्षुस्",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · पञ्चमी विभक्तिः · एकवचनम्",
+      "meaning": "eye",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "सक्ष": {
+      "lemma": "सक्ष",
+      "morph": "सम्बोधनम् एकवचनम्",
+      "meaning": "Soma epithet",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "शूष": {
+      "lemma": "शूष",
+      "morph": "सम्बोधनम् एकवचनम्",
+      "meaning": "Soma epithet",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "सवितः": {
+      "lemma": "सवितृ",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · सम्बोधनम् · एकवचनम्",
+      "meaning": "Savitṛ",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "विश्वचर्षणे": {
+      "lemma": "विश्वचर्षण",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · सम्बोधनम् · एकवचनम्",
+      "meaning": "regarding all people",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "एतेभिः": {
+      "lemma": "एतद्",
+      "morph": "तृतीया बहुवचनम्",
+      "meaning": "by these",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "सोम": {
+      "lemma": "सोम",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · सम्बोधनम् · एकवचनम्",
+      "meaning": "Soma",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "नामभिः": {
+      "lemma": "नामन्",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · तृतीया विभक्तिः · बहुवचनम्",
+      "meaning": "name",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "विधेम": {
+      "lemma": "विध्",
+      "morph": "वैदिक लिङ् उत्तमपुरुषः बहुवचनम्",
+      "meaning": "may we serve",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "ते": {
+      "lemma": "तद् / युष्मद्",
+      "morph": "प्रथमा बहुवचनम् / चतुर्थी-षष्ठी एकवचनम्",
+      "meaning": "they; to you, your",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "तेभिः": {
+      "lemma": "तद्",
+      "morph": "तृतीया बहुवचनम्",
+      "meaning": "by them",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अहम्": {
+      "lemma": "अस्मद्",
+      "morph": "प्रथमा एकवचनम्",
+      "meaning": "I",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "परस्तात्": {
+      "lemma": "परस्तात्",
+      "morph": "अव्ययम्",
+      "meaning": "above, beyond",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अवस्तात्": {
+      "lemma": "अवस्तात्",
+      "morph": "अव्ययम्",
+      "meaning": "below",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "ज्योतिषा": {
+      "lemma": "ज्योतिस्",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · तृतीया विभक्तिः · एकवचनम्",
+      "meaning": "light",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "वि": {
+      "lemma": "वि",
+      "morph": "अव्ययम्",
+      "meaning": "apart (preverb)",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "तमः": {
+      "lemma": "तमस्",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "darkness",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "ववार": {
+      "lemma": "वृ",
+      "morph": "लिट् उत्तम/प्रथमपुरुषः एकवचनम्",
+      "meaning": "covered, warded off",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "यत्": {
+      "lemma": "यद्",
+      "morph": "प्रथमा/द्वितीया एकवचनम् नपुंसकलिङ्गम्",
+      "meaning": "what, which",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अन्तरिक्षम्": {
+      "lemma": "अन्तरिक्ष",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "midspace",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "तत्": {
+      "lemma": "तद्",
+      "morph": "प्रथमा/द्वितीया एकवचनम् नपुंसकलिङ्गम्",
+      "meaning": "that",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "उ": {
+      "lemma": "उ",
+      "morph": "अव्ययम्",
+      "meaning": "indeed",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "मे": {
+      "lemma": "अस्मद्",
+      "morph": "चतुर्थी/षष्ठी एकवचनम्",
+      "meaning": "to me, my",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "पिता": {
+      "lemma": "पितृ",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "ancestor",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अभूत्": {
+      "lemma": "भू",
+      "morph": "लुङ् प्रथमपुरुषः एकवचनम्",
+      "meaning": "became",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "सूर्यम्": {
+      "lemma": "सूर्य",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "Sun",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "उभयतः": {
+      "lemma": "उभयतः",
+      "morph": "अव्ययम्",
+      "meaning": "on both sides",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "ददर्श": {
+      "lemma": "दृश्",
+      "morph": "लिट् उत्तम/प्रथमपुरुषः एकवचनम्",
+      "meaning": "saw",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "भूयासम्": {
+      "lemma": "भू",
+      "morph": "आशीर्लिङ् उत्तमपुरुषः एकवचनम्",
+      "meaning": "may I become",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "उत्तमः": {
+      "lemma": "उत्तम",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "highest",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "समानानाम्": {
+      "lemma": "समान",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · षष्ठी विभक्तिः · बहुवचनम्",
+      "meaning": "peer",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "आ": {
+      "lemma": "आ",
+      "morph": "अव्ययम्",
+      "meaning": "towards (preverb)",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "समुद्रात्": {
+      "lemma": "समुद्र",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · पञ्चमी विभक्तिः · एकवचनम्",
+      "meaning": "ocean",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "प्रजापतिः": {
+      "lemma": "प्रजापति",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "Prajāpati",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "उदधिम्": {
+      "lemma": "उदधि",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "ocean, water reservoir",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "च्यावयाति": {
+      "lemma": "च्यु",
+      "morph": "णिच् वैदिक रूपम्",
+      "meaning": "causes to move",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "इन्द्रः": {
+      "lemma": "इन्द्र",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "Indra",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "प्र": {
+      "lemma": "प्र",
+      "morph": "अव्ययम्",
+      "meaning": "forth (preverb)",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "स्नौतु": {
+      "lemma": "स्नु",
+      "morph": "लोट् प्रथमपुरुषः एकवचनम्",
+      "meaning": "may flow",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "मरुतः": {
+      "lemma": "मरुत्",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · बहुवचनम्",
+      "meaning": "Marut",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "वर्षयन्तु": {
+      "lemma": "वृष्",
+      "morph": "णिच् लोट् प्रथमपुरुषः बहुवचनम्",
+      "meaning": "may cause rain",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "उद्": {
+      "lemma": "उद्",
+      "morph": "अव्ययम्",
+      "meaning": "up (preverb)",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "नम्भय": {
+      "lemma": "नभ्",
+      "morph": "णिच् लोट् मध्यमपुरुषः एकवचनम्",
+      "meaning": "moisten",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "पृथिवीम्": {
+      "lemma": "पृथिवी",
+      "morph": "सुबन्तम् · स्त्रीलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "earth",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "भिन्धि": {
+      "lemma": "भिद्",
+      "morph": "लोट् मध्यमपुरुषः एकवचनम्",
+      "meaning": "split",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "इदम्": {
+      "lemma": "इदम्",
+      "morph": "प्रथमा/द्वितीया एकवचनम्",
+      "meaning": "this",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "दिव्यम्": {
+      "lemma": "दिव्य",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "heavenly",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "नभः": {
+      "lemma": "नभस्",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "sky",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "उद्नः": {
+      "lemma": "उदन्",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · षष्ठी विभक्तिः · एकवचनम्",
+      "meaning": "water",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "दिव्यस्य": {
+      "lemma": "दिव्य",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · षष्ठी विभक्तिः · एकवचनम्",
+      "meaning": "heavenly",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "नः": {
+      "lemma": "अस्मद्",
+      "morph": "द्वितीया/चतुर्थी/षष्ठी बहुवचनम्",
+      "meaning": "us, our",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "देहि": {
+      "lemma": "दा",
+      "morph": "लोट् मध्यमपुरुषः एकवचनम्",
+      "meaning": "give",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "ईशानः": {
+      "lemma": "ईश्",
+      "morph": "शानच् प्रथमा एकवचनम्",
+      "meaning": "ruling, capable",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "सृज": {
+      "lemma": "सृज्",
+      "morph": "लोट् मध्यमपुरुषः एकवचनम्",
+      "meaning": "release",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "दृतिम्": {
+      "lemma": "दृति",
+      "morph": "सुबन्तम् · स्त्रीलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "skin bag",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "पशवः": {
+      "lemma": "पशु",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · बहुवचनम्",
+      "meaning": "animal",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "एते": {
+      "lemma": "एतद्",
+      "morph": "प्रथमा बहुवचनम्",
+      "meaning": "these",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "आदित्यः": {
+      "lemma": "आदित्य",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "Āditya",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "एषः": {
+      "lemma": "एतद्",
+      "morph": "प्रथमा एकवचनम्",
+      "meaning": "this",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "रुद्रः": {
+      "lemma": "रुद्र",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "Rudra",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "ओषधीः": {
+      "lemma": "ओषधि",
+      "morph": "सुबन्तम् · स्त्रीलिङ्गम् · द्वितीया विभक्तिः · बहुवचनम्",
+      "meaning": "plant",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "प्रास्य": {
+      "lemma": "प्र + अस्",
+      "morph": "ल्यप्",
+      "meaning": "having thrown",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अग्नौ": {
+      "lemma": "अग्नि",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · सप्तमी विभक्तिः · एकवचनम्",
+      "meaning": "fire, Agni",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "आदित्यम्": {
+      "lemma": "आदित्य",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "Āditya",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "जुहोति": {
+      "lemma": "हु",
+      "morph": "लट् प्रथमपुरुषः एकवचनम्",
+      "meaning": "offers",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "रुद्रात्": {
+      "lemma": "रुद्र",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · पञ्चमी विभक्तिः · एकवचनम्",
+      "meaning": "Rudra",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "पशून्": {
+      "lemma": "पशु",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · द्वितीया विभक्तिः · बहुवचनम्",
+      "meaning": "animal",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अन्तः": {
+      "lemma": "अन्तः",
+      "morph": "अव्ययम्",
+      "meaning": "within",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "दधाति": {
+      "lemma": "धा",
+      "morph": "लट् प्रथमपुरुषः एकवचनम्",
+      "meaning": "places",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अथो": {
+      "lemma": "अथो",
+      "morph": "अव्ययम्",
+      "meaning": "and also",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "ओषधीषु": {
+      "lemma": "ओषधि",
+      "morph": "सुबन्तम् · स्त्रीलिङ्गम् · सप्तमी विभक्तिः · बहुवचनम्",
+      "meaning": "plant",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "प्रति": {
+      "lemma": "प्रति",
+      "morph": "अव्ययम्",
+      "meaning": "against (preverb)",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "स्थापयति": {
+      "lemma": "स्था",
+      "morph": "णिच् लट् प्रथमपुरुषः एकवचनम्",
+      "meaning": "establishes",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "कविः": {
+      "lemma": "कवि",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "sage",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "यज्ञस्य": {
+      "lemma": "यज्ञ",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · षष्ठी विभक्तिः · एकवचनम्",
+      "meaning": "sacrifice",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "तनोति": {
+      "lemma": "तन्",
+      "morph": "लट् प्रथमपुरुषः एकवचनम्",
+      "meaning": "extends",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "पन्थाम्": {
+      "lemma": "पथिन्",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "path",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "नाकस्य": {
+      "lemma": "नाक",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · षष्ठी विभक्तिः · एकवचनम्",
+      "meaning": "heaven",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "पृष्ठे": {
+      "lemma": "पृष्ठ",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · सप्तमी विभक्तिः · एकवचनम्",
+      "meaning": "back, surface",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अधि": {
+      "lemma": "अधि",
+      "morph": "अव्ययम्",
+      "meaning": "over (preverb)",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "रोचने": {
+      "lemma": "रोचन",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · सप्तमी विभक्तिः · एकवचनम्",
+      "meaning": "luminous region",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "दिवः": {
+      "lemma": "दिव्",
+      "morph": "सुबन्तम् · स्त्रीलिङ्गम् · षष्ठी विभक्तिः · एकवचनम्",
+      "meaning": "heaven",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "येन": {
+      "lemma": "यद्",
+      "morph": "तृतीया एकवचनम्",
+      "meaning": "by which",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "हव्यम्": {
+      "lemma": "हव्य",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "oblation",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "वहसि": {
+      "lemma": "वह्",
+      "morph": "लट् मध्यमपुरुषः एकवचनम्",
+      "meaning": "you carry",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "यासि": {
+      "lemma": "या",
+      "morph": "लट् मध्यमपुरुषः एकवचनम्",
+      "meaning": "you go",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "दूतः": {
+      "lemma": "दूत",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "messenger",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "इतः": {
+      "lemma": "इतः",
+      "morph": "अव्ययम्",
+      "meaning": "from here",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "प्रचेताः": {
+      "lemma": "प्रचेतस्",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "wise",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अमुतः": {
+      "lemma": "अमुतः",
+      "morph": "अव्ययम्",
+      "meaning": "from there",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "सनीयान्": {
+      "lemma": "सनीयस्",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · प्रथमा विभक्तिः · एकवचनम्",
+      "meaning": "more generous",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "याः": {
+      "lemma": "यद्",
+      "morph": "प्रथमा/द्वितीया बहुवचनम् स्त्रीलिङ्गम्",
+      "meaning": "which",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "विश्वाः": {
+      "lemma": "विश्व",
+      "morph": "स्त्रीलिङ्गम् प्रथमा/द्वितीया बहुवचनम्",
+      "meaning": "all",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "समिधः": {
+      "lemma": "समिध्",
+      "morph": "सुबन्तम् · स्त्रीलिङ्गम् · प्रथमा विभक्तिः · बहुवचनम्",
+      "meaning": "kindling",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "सन्ति": {
+      "lemma": "अस्",
+      "morph": "लट् प्रथमपुरुषः बहुवचनम्",
+      "meaning": "are",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "अग्ने": {
+      "lemma": "अग्नि",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · सम्बोधनम् · एकवचनम्",
+      "meaning": "fire, Agni",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "पृथिव्याम्": {
+      "lemma": "पृथिवी",
+      "morph": "सुबन्तम् · स्त्रीलिङ्गम् · सप्तमी विभक्तिः · एकवचनम्",
+      "meaning": "earth",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "बर्हिषि": {
+      "lemma": "बर्हिस्",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · सप्तमी विभक्तिः · एकवचनम्",
+      "meaning": "ritual grass",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "सूर्ये": {
+      "lemma": "सूर्य",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · सप्तमी विभक्तिः · एकवचनम्",
+      "meaning": "Sun",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "ताः": {
+      "lemma": "तद्",
+      "morph": "प्रथमा/द्वितीया बहुवचनम् स्त्रीलिङ्गम्",
+      "meaning": "those",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "गच्छन्तु": {
+      "lemma": "गम्",
+      "morph": "लोट् प्रथमपुरुषः बहुवचनम्",
+      "meaning": "may they go",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "आहुतिम्": {
+      "lemma": "आहुति",
+      "morph": "सुबन्तम् · स्त्रीलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "offering",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "घृतस्य": {
+      "lemma": "घृत",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · षष्ठी विभक्तिः · एकवचनम्",
+      "meaning": "ghee",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "देवायते": {
+      "lemma": "देवय्",
+      "morph": "वैदिक नामधातुः शतृ चतुर्थी एकवचनम् (candidate)",
+      "meaning": "for one seeking gods",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "यजमानाय": {
+      "lemma": "यजमान",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · चतुर्थी विभक्तिः · एकवचनम्",
+      "meaning": "sacrificer",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "शर्म": {
+      "lemma": "शर्मन्",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "shelter, welfare",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "आशासानः": {
+      "lemma": "आ + शास्",
+      "morph": "शानच् प्रथमा एकवचनम्",
+      "meaning": "hoping for",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "सुवीर्यम्": {
+      "lemma": "सुवीर्य",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "good strength",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "रायः": {
+      "lemma": "रयि",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · षष्ठी विभक्तिः · एकवचनम्",
+      "meaning": "wealth",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "पोषम्": {
+      "lemma": "पोष",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "nourishment",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "स्वश्वियम्": {
+      "lemma": "स्वश्विय",
+      "morph": "सुबन्तम् · नपुंसकलिङ्गम् · द्वितीया विभक्तिः · एकवचनम्",
+      "meaning": "good horses",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "बृहस्पतिना": {
+      "lemma": "बृहस्पति",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · तृतीया विभक्तिः · एकवचनम्",
+      "meaning": "Bṛhaspati",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "राया": {
+      "lemma": "रयि",
+      "morph": "सुबन्तम् · पुंलिङ्गम् · तृतीया विभक्तिः · एकवचनम्",
+      "meaning": "wealth",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "स्वगाकृतः": {
+      "lemma": "स्वगा + कृ",
+      "morph": "क्त प्रत्ययः प्रथमा एकवचनम्",
+      "meaning": "made one's own (Sāyaṇa)",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "मह्यम्": {
+      "lemma": "अस्मद्",
+      "morph": "चतुर्थी एकवचनम्",
+      "meaning": "to me",
+      "note": "Draft analysis; contextual verification pending."
+    },
+    "तिष्ठ": {
+      "lemma": "स्था",
+      "morph": "लोट् मध्यमपुरुषः एकवचनम्",
+      "meaning": "stand",
+      "note": "Draft analysis; contextual verification pending."
     }
   },
-  "roots": {},
-  "rootForms": {},
+  "roots": {
+    "भू": [
+      "01.0001",
+      "भू सत्तायाम्"
+    ],
+    "हु": [
+      "03.0001",
+      "हु दानादानयोः, आदाने प्रीणने च"
+    ],
+    "धा": [
+      "03.0011",
+      "डुधाञ् धारणपोषणयोः"
+    ]
+  },
+  "rootForms": {
+    "अभूत्": "भू",
+    "भूयासम्": "भू",
+    "जुहोति": "हु",
+    "दधाति": "धा"
+  },
   "padas": [
     {
       "id": "TS.03.05.05.p0001",
@@ -958,5 +1720,1698 @@
     "padaOccurrences": 148,
     "padaAnnotated": 8,
     "padaDistinctAnnotated": 6
+  },
+  "padaReader": [
+    {
+      "id": "TS.03.05.05.p0001",
+      "source": "सूर्यः॑⁠।",
+      "form": "सूर्यः",
+      "originalForm": "सूर्यः"
+    },
+    {
+      "id": "TS.03.05.05.p0002",
+      "source": "मा॒⁠।",
+      "form": "मा",
+      "originalForm": "मा"
+    },
+    {
+      "id": "TS.03.05.05.p0003",
+      "source": "दे॒वः⁠।",
+      "form": "देवः",
+      "originalForm": "देवः"
+    },
+    {
+      "id": "TS.03.05.05.p0004",
+      "source": "दे॒वेभ्यः॑⁠।",
+      "form": "देवेभ्यः",
+      "originalForm": "देवेभ्यः"
+    },
+    {
+      "id": "TS.03.05.05.p0005",
+      "source": "पा॒तु॒⁠।",
+      "form": "पातु",
+      "originalForm": "पातु"
+    },
+    {
+      "id": "TS.03.05.05.p0006",
+      "source": "वा॒युः⁠।",
+      "form": "वायुः",
+      "originalForm": "वायुः"
+    },
+    {
+      "id": "TS.03.05.05.p0007",
+      "source": "अ॒न्तरि॑ख्‍षात्⁠।",
+      "form": "अन्तरिक्षात्",
+      "originalForm": "अन्तरिख्षात्"
+    },
+    {
+      "id": "TS.03.05.05.p0008",
+      "source": "यज॑मानः⁠।",
+      "form": "यजमानः",
+      "originalForm": "यजमानः"
+    },
+    {
+      "id": "TS.03.05.05.p0009",
+      "source": "अ॒ग्निः⁠।",
+      "form": "अग्निः",
+      "originalForm": "अग्निः"
+    },
+    {
+      "id": "TS.03.05.05.p0010",
+      "source": "मा॒⁠।",
+      "form": "मा",
+      "originalForm": "मा"
+    },
+    {
+      "id": "TS.03.05.05.p0011",
+      "source": "पा॒तु॒⁠।",
+      "form": "पातु",
+      "originalForm": "पातु"
+    },
+    {
+      "id": "TS.03.05.05.p0012",
+      "source": "चख्‍षु॑षः⁠॥",
+      "form": "चक्षुषः",
+      "originalForm": "चख्षुषः"
+    },
+    {
+      "id": "TS.03.05.05.p0013",
+      "source": "सख्‍ष॑⁠।",
+      "form": "सक्ष",
+      "originalForm": "सख्ष"
+    },
+    {
+      "id": "TS.03.05.05.p0014",
+      "source": "शूष॑⁠।",
+      "form": "शूष",
+      "originalForm": "शूष"
+    },
+    {
+      "id": "TS.03.05.05.p0015",
+      "source": "सवि॑तः⁠।",
+      "form": "सवितः",
+      "originalForm": "सवितः"
+    },
+    {
+      "id": "TS.03.05.05.p0016",
+      "source": "विश्व॑चर्‌षण॒ इति॒ विश्व॑—च॒र्॒‌ष॒णे॒⁠।",
+      "form": "विश्वचर्षणे",
+      "originalForm": "विश्वचर्षण"
+    },
+    {
+      "id": "TS.03.05.05.p0017",
+      "source": "ए॒तेभिः॑⁠।",
+      "form": "एतेभिः",
+      "originalForm": "एतेभिः"
+    },
+    {
+      "id": "TS.03.05.05.p0018",
+      "source": "सो॒म॒⁠।",
+      "form": "सोम",
+      "originalForm": "सोम"
+    },
+    {
+      "id": "TS.03.05.05.p0019",
+      "source": "नाम॑भि॒रिति॒ नाम॑—भिः॒⁠।",
+      "form": "नामभिः",
+      "originalForm": "नामभिरिति"
+    },
+    {
+      "id": "TS.03.05.05.p0020",
+      "source": "वि॒धे॒म॒⁠।",
+      "form": "विधेम",
+      "originalForm": "विधेम"
+    },
+    {
+      "id": "TS.03.05.05.p0021",
+      "source": "ते॒⁠।",
+      "form": "ते",
+      "originalForm": "ते"
+    },
+    {
+      "id": "TS.03.05.05.p0022",
+      "source": "तेभिः॑⁠।",
+      "form": "तेभिः",
+      "originalForm": "तेभिः"
+    },
+    {
+      "id": "TS.03.05.05.p0023",
+      "source": "सो॒म॒⁠।",
+      "form": "सोम",
+      "originalForm": "सोम"
+    },
+    {
+      "id": "TS.03.05.05.p0024",
+      "source": "नाम॑भि॒रिति॒ नाम॑—भिः॒⁠।",
+      "form": "नामभिः",
+      "originalForm": "नामभिरिति"
+    },
+    {
+      "id": "TS.03.05.05.p0025",
+      "source": "वि॒धे॒म॒⁠।",
+      "form": "विधेम",
+      "originalForm": "विधेम"
+    },
+    {
+      "id": "TS.03.05.05.p0026",
+      "source": "ते॒⁠॥",
+      "form": "ते",
+      "originalForm": "ते"
+    },
+    {
+      "id": "TS.03.05.05.p0027",
+      "source": "अ॒हम्⁠।",
+      "form": "अहम्",
+      "originalForm": "अहम्"
+    },
+    {
+      "id": "TS.03.05.05.p0028",
+      "source": "प॒रस्ता᳚त्⁠।",
+      "form": "परस्तात्",
+      "originalForm": "परस्तात्"
+    },
+    {
+      "id": "TS.03.05.05.p0029",
+      "source": "अ॒हम्⁠।",
+      "form": "अहम्",
+      "originalForm": "अहम्"
+    },
+    {
+      "id": "TS.03.05.05.p0030",
+      "source": "अ॒वस्ता᳚त्⁠।",
+      "form": "अवस्तात्",
+      "originalForm": "अवस्तात्"
+    },
+    {
+      "id": "TS.03.05.05.p0031",
+      "source": "अ॒हम्⁠।",
+      "form": "अहम्",
+      "originalForm": "अहम्"
+    },
+    {
+      "id": "TS.03.05.05.p0032",
+      "source": "ज्योति॑षा⁠।",
+      "form": "ज्योतिषा",
+      "originalForm": "ज्योतिषा"
+    },
+    {
+      "id": "TS.03.05.05.p0033",
+      "source": "वीति॑⁠।",
+      "form": "वि",
+      "originalForm": "वीति"
+    },
+    {
+      "id": "TS.03.05.05.p0034",
+      "source": "तमः॑⁠।",
+      "form": "तमः",
+      "originalForm": "तमः"
+    },
+    {
+      "id": "TS.03.05.05.p0035",
+      "source": "व॒वा॒र॒⁠॥",
+      "form": "ववार",
+      "originalForm": "ववार"
+    },
+    {
+      "id": "TS.03.05.05.p0036",
+      "source": "यत्⁠।",
+      "form": "यत्",
+      "originalForm": "यत्"
+    },
+    {
+      "id": "TS.03.05.05.p0037",
+      "source": "अ॒न्तरि॑ख्‍षम्⁠।",
+      "form": "अन्तरिक्षम्",
+      "originalForm": "अन्तरिख्षम्"
+    },
+    {
+      "id": "TS.03.05.05.p0038",
+      "source": "तत्⁠।",
+      "form": "तत्",
+      "originalForm": "तत्"
+    },
+    {
+      "id": "TS.03.05.05.p0039",
+      "source": "उ॒⁠।",
+      "form": "उ",
+      "originalForm": "उ"
+    },
+    {
+      "id": "TS.03.05.05.p0040",
+      "source": "मे॒⁠।",
+      "form": "मे",
+      "originalForm": "मे"
+    },
+    {
+      "id": "TS.03.05.05.p0041",
+      "source": "पि॒ता⁠।",
+      "form": "पिता",
+      "originalForm": "पिता"
+    },
+    {
+      "id": "TS.03.05.05.p0042",
+      "source": "अ॒भू॒त्⁠।",
+      "form": "अभूत्",
+      "originalForm": "अभूत्"
+    },
+    {
+      "id": "TS.03.05.05.p0043",
+      "source": "अ॒हम्⁠।",
+      "form": "अहम्",
+      "originalForm": "अहम्"
+    },
+    {
+      "id": "TS.03.05.05.p0044",
+      "source": "सूर्य᳚म्⁠।",
+      "form": "सूर्यम्",
+      "originalForm": "सूर्यम्"
+    },
+    {
+      "id": "TS.03.05.05.p0045",
+      "source": "उ॒भ॒यतः॑⁠।",
+      "form": "उभयतः",
+      "originalForm": "उभयतः"
+    },
+    {
+      "id": "TS.03.05.05.p0046",
+      "source": "द॒द॒र्॒‌श॒⁠।",
+      "form": "ददर्श",
+      "originalForm": "ददर्श"
+    },
+    {
+      "id": "TS.03.05.05.p0047",
+      "source": "अ॒हम्⁠।",
+      "form": "अहम्",
+      "originalForm": "अहम्"
+    },
+    {
+      "id": "TS.03.05.05.p0048",
+      "source": "भू॒या॒स॒म्⁠।",
+      "form": "भूयासम्",
+      "originalForm": "भूयासम्"
+    },
+    {
+      "id": "TS.03.05.05.p0049",
+      "source": "उ॒त्त॒म इत्यु॑त्—त॒मः⁠।",
+      "form": "उत्तमः",
+      "originalForm": "उत्तम"
+    },
+    {
+      "id": "TS.03.05.05.p0050",
+      "source": "स॒मा॒नाना᳚म्⁠।",
+      "form": "समानानाम्",
+      "originalForm": "समानानाम्"
+    },
+    {
+      "id": "TS.03.05.05.p0051",
+      "source": "एति॑⁠।",
+      "form": "आ",
+      "originalForm": "१६"
+    },
+    {
+      "id": "TS.03.05.05.p0052",
+      "source": "स॒मु॒द्रात्⁠।",
+      "form": "समुद्रात्",
+      "originalForm": "समुद्रात्"
+    },
+    {
+      "id": "TS.03.05.05.p0053",
+      "source": "एति॑⁠।",
+      "form": "आ",
+      "originalForm": "एति"
+    },
+    {
+      "id": "TS.03.05.05.p0054",
+      "source": "अ॒न्तरि॑ख्‍षात्⁠।",
+      "form": "अन्तरिक्षात्",
+      "originalForm": "अन्तरिख्षात्"
+    },
+    {
+      "id": "TS.03.05.05.p0055",
+      "source": "प्र॒जाप॑ति॒रिति॑ प्र॒जा—प॒तिः॒⁠।",
+      "form": "प्रजापतिः",
+      "originalForm": "प्रजापतिरिति"
+    },
+    {
+      "id": "TS.03.05.05.p0056",
+      "source": "उ॒द॒धिमित्यु॑द—धिम्⁠।",
+      "form": "उदधिम्",
+      "originalForm": "उदधिमित्युद—धिम्"
+    },
+    {
+      "id": "TS.03.05.05.p0057",
+      "source": "च्या॒व॒या॒ति॒⁠।",
+      "form": "च्यावयाति",
+      "originalForm": "च्यावयाति"
+    },
+    {
+      "id": "TS.03.05.05.p0058",
+      "source": "इन्द्रः॑⁠।",
+      "form": "इन्द्रः",
+      "originalForm": "इन्द्रः"
+    },
+    {
+      "id": "TS.03.05.05.p0059",
+      "source": "प्रेति॑⁠।",
+      "form": "प्र",
+      "originalForm": "प्रेति"
+    },
+    {
+      "id": "TS.03.05.05.p0060",
+      "source": "स्नौ॒तु॒⁠।",
+      "form": "स्नौतु",
+      "originalForm": "स्नौतु"
+    },
+    {
+      "id": "TS.03.05.05.p0061",
+      "source": "म॒रुतः॑⁠।",
+      "form": "मरुतः",
+      "originalForm": "मरुतः"
+    },
+    {
+      "id": "TS.03.05.05.p0062",
+      "source": "व॒र्॒‌ष॒य॒न्तु॒⁠।",
+      "form": "वर्षयन्तु",
+      "originalForm": "वर्षयन्तु"
+    },
+    {
+      "id": "TS.03.05.05.p0063",
+      "source": "उदिति॑⁠।",
+      "form": "उद्",
+      "originalForm": "उदिति"
+    },
+    {
+      "id": "TS.03.05.05.p0064",
+      "source": "न॒म्भ॒य॒⁠।",
+      "form": "नम्भय",
+      "originalForm": "नम्भय"
+    },
+    {
+      "id": "TS.03.05.05.p0065",
+      "source": "पृ॒थि॒वीम्⁠।",
+      "form": "पृथिवीम्",
+      "originalForm": "पृथिवीम्"
+    },
+    {
+      "id": "TS.03.05.05.p0066",
+      "source": "भि॒न्धि⁠।",
+      "form": "भिन्धि",
+      "originalForm": "भिन्धि"
+    },
+    {
+      "id": "TS.03.05.05.p0067",
+      "source": "इ॒दम्⁠।",
+      "form": "इदम्",
+      "originalForm": "इदम्"
+    },
+    {
+      "id": "TS.03.05.05.p0068",
+      "source": "दि॒व्यम्⁠।",
+      "form": "दिव्यम्",
+      "originalForm": "दिव्यम्"
+    },
+    {
+      "id": "TS.03.05.05.p0069",
+      "source": "नभः॑⁠॥",
+      "form": "नभः",
+      "originalForm": "नभः"
+    },
+    {
+      "id": "TS.03.05.05.p0070",
+      "source": "उ॒द्नः⁠।",
+      "form": "उद्नः",
+      "originalForm": "उद्नः"
+    },
+    {
+      "id": "TS.03.05.05.p0071",
+      "source": "दि॒व्यस्य॑⁠।",
+      "form": "दिव्यस्य",
+      "originalForm": "दिव्यस्य"
+    },
+    {
+      "id": "TS.03.05.05.p0072",
+      "source": "नः॒⁠।",
+      "form": "नः",
+      "originalForm": "नः"
+    },
+    {
+      "id": "TS.03.05.05.p0073",
+      "source": "दे॒हि॒⁠।",
+      "form": "देहि",
+      "originalForm": "देहि"
+    },
+    {
+      "id": "TS.03.05.05.p0074",
+      "source": "ईशा॑नः⁠।",
+      "form": "ईशानः",
+      "originalForm": "ईशानः"
+    },
+    {
+      "id": "TS.03.05.05.p0075",
+      "source": "वीति॑⁠।",
+      "form": "वि",
+      "originalForm": "वीति"
+    },
+    {
+      "id": "TS.03.05.05.p0076",
+      "source": "सृ॒ज॒⁠।",
+      "form": "सृज",
+      "originalForm": "सृज"
+    },
+    {
+      "id": "TS.03.05.05.p0077",
+      "source": "दृति᳚म्⁠॥",
+      "form": "दृतिम्",
+      "originalForm": "दृतिम्"
+    },
+    {
+      "id": "TS.03.05.05.p0078",
+      "source": "प॒शवः॑⁠।",
+      "form": "पशवः",
+      "originalForm": "पशवः"
+    },
+    {
+      "id": "TS.03.05.05.p0079",
+      "source": "वै⁠।",
+      "form": "वै",
+      "originalForm": "वै"
+    },
+    {
+      "id": "TS.03.05.05.p0080",
+      "source": "ए॒ते⁠।",
+      "form": "एते",
+      "originalForm": "एते"
+    },
+    {
+      "id": "TS.03.05.05.p0081",
+      "source": "यत्⁠।",
+      "form": "यत्",
+      "originalForm": "यत्"
+    },
+    {
+      "id": "TS.03.05.05.p0082",
+      "source": "आ॒दि॒त्यः⁠।",
+      "form": "आदित्यः",
+      "originalForm": "आदित्यः"
+    },
+    {
+      "id": "TS.03.05.05.p0083",
+      "source": "ए॒षः⁠।",
+      "form": "एषः",
+      "originalForm": "एषः"
+    },
+    {
+      "id": "TS.03.05.05.p0084",
+      "source": "रु॒द्रः⁠।",
+      "form": "रुद्रः",
+      "originalForm": "रुद्रः"
+    },
+    {
+      "id": "TS.03.05.05.p0085",
+      "source": "यत्⁠।",
+      "form": "यत्",
+      "originalForm": "यत्"
+    },
+    {
+      "id": "TS.03.05.05.p0086",
+      "source": "अ॒ग्निः⁠।",
+      "form": "अग्निः",
+      "originalForm": "अग्निः"
+    },
+    {
+      "id": "TS.03.05.05.p0087",
+      "source": "ओष॑धीः⁠।",
+      "form": "ओषधीः",
+      "originalForm": "ओषधीः"
+    },
+    {
+      "id": "TS.03.05.05.p0088",
+      "source": "प्रास्येति॑ प्र—अस्य॑⁠।",
+      "form": "प्रास्य",
+      "originalForm": "प्रास्येति"
+    },
+    {
+      "id": "TS.03.05.05.p0089",
+      "source": "अ॒ग्नौ⁠।",
+      "form": "अग्नौ",
+      "originalForm": "अग्नौ"
+    },
+    {
+      "id": "TS.03.05.05.p0090",
+      "source": "आ॒दि॒त्यम्⁠।",
+      "form": "आदित्यम्",
+      "originalForm": "आदित्यम्"
+    },
+    {
+      "id": "TS.03.05.05.p0091",
+      "source": "जु॒हो॒ति॒⁠।",
+      "form": "जुहोति",
+      "originalForm": "जुहोति"
+    },
+    {
+      "id": "TS.03.05.05.p0092",
+      "source": "रु॒द्रात्⁠।",
+      "form": "रुद्रात्",
+      "originalForm": "रुद्रात्"
+    },
+    {
+      "id": "TS.03.05.05.p0093",
+      "source": "ए॒व⁠।",
+      "form": "एव",
+      "originalForm": "एव"
+    },
+    {
+      "id": "TS.03.05.05.p0094",
+      "source": "प॒शून्⁠।",
+      "form": "पशून्",
+      "originalForm": "पशून्"
+    },
+    {
+      "id": "TS.03.05.05.p0095",
+      "source": "अ॒न्तः⁠।",
+      "form": "अन्तः",
+      "originalForm": "अन्तः"
+    },
+    {
+      "id": "TS.03.05.05.p0096",
+      "source": "द॒धा॒ति॒⁠।",
+      "form": "दधाति",
+      "originalForm": "दधाति"
+    },
+    {
+      "id": "TS.03.05.05.p0097",
+      "source": "अथो॒ इति॑⁠।",
+      "form": "अथो",
+      "originalForm": "अथो"
+    },
+    {
+      "id": "TS.03.05.05.p0098",
+      "source": "ओष॑धीषु⁠।",
+      "form": "ओषधीषु",
+      "originalForm": "ओषधीषु"
+    },
+    {
+      "id": "TS.03.05.05.p0099",
+      "source": "ए॒व⁠।",
+      "form": "एव",
+      "originalForm": "एव"
+    },
+    {
+      "id": "TS.03.05.05.p0100",
+      "source": "प॒शून्⁠।",
+      "form": "पशून्",
+      "originalForm": "पशून्"
+    },
+    {
+      "id": "TS.03.05.05.p0101",
+      "source": "प्रतीति॑⁠।",
+      "form": "प्रति",
+      "originalForm": "१७"
+    },
+    {
+      "id": "TS.03.05.05.p0102",
+      "source": "स्था॒प॒य॒ति॒⁠।",
+      "form": "स्थापयति",
+      "originalForm": "स्थापयति"
+    },
+    {
+      "id": "TS.03.05.05.p0103",
+      "source": "क॒विः⁠।",
+      "form": "कविः",
+      "originalForm": "कविः"
+    },
+    {
+      "id": "TS.03.05.05.p0104",
+      "source": "य॒ज्ञस्य॑⁠।",
+      "form": "यज्ञस्य",
+      "originalForm": "यज्ञस्य"
+    },
+    {
+      "id": "TS.03.05.05.p0105",
+      "source": "वीति॑⁠।",
+      "form": "वि",
+      "originalForm": "वीति"
+    },
+    {
+      "id": "TS.03.05.05.p0106",
+      "source": "त॒नो॒ति॒⁠।",
+      "form": "तनोति",
+      "originalForm": "तनोति"
+    },
+    {
+      "id": "TS.03.05.05.p0107",
+      "source": "पन्था᳚म्⁠।",
+      "form": "पन्थाम्",
+      "originalForm": "पन्थाम्"
+    },
+    {
+      "id": "TS.03.05.05.p0108",
+      "source": "नाक॑स्य⁠।",
+      "form": "नाकस्य",
+      "originalForm": "नाकस्य"
+    },
+    {
+      "id": "TS.03.05.05.p0109",
+      "source": "पृ॒ष्ठे⁠।",
+      "form": "पृष्ठे",
+      "originalForm": "पृष्ठे"
+    },
+    {
+      "id": "TS.03.05.05.p0110",
+      "source": "अधीति॑⁠।",
+      "form": "अधि",
+      "originalForm": "अधीति"
+    },
+    {
+      "id": "TS.03.05.05.p0111",
+      "source": "रो॒च॒ने⁠।",
+      "form": "रोचने",
+      "originalForm": "रोचने"
+    },
+    {
+      "id": "TS.03.05.05.p0112",
+      "source": "दि॒वः⁠॥",
+      "form": "दिवः",
+      "originalForm": "दिवः"
+    },
+    {
+      "id": "TS.03.05.05.p0113",
+      "source": "येन॑⁠।",
+      "form": "येन",
+      "originalForm": "येन"
+    },
+    {
+      "id": "TS.03.05.05.p0114",
+      "source": "ह॒व्यम्⁠।",
+      "form": "हव्यम्",
+      "originalForm": "हव्यम्"
+    },
+    {
+      "id": "TS.03.05.05.p0115",
+      "source": "वह॑सि⁠।",
+      "form": "वहसि",
+      "originalForm": "वहसि"
+    },
+    {
+      "id": "TS.03.05.05.p0116",
+      "source": "यासि॑⁠।",
+      "form": "यासि",
+      "originalForm": "यासि"
+    },
+    {
+      "id": "TS.03.05.05.p0117",
+      "source": "दू॒तः⁠।",
+      "form": "दूतः",
+      "originalForm": "दूतः"
+    },
+    {
+      "id": "TS.03.05.05.p0118",
+      "source": "इ॒तः⁠।",
+      "form": "इतः",
+      "originalForm": "इतः"
+    },
+    {
+      "id": "TS.03.05.05.p0119",
+      "source": "प्रचे॑ता॒ इति॒ प्र—चे॒ताः॒⁠।",
+      "form": "प्रचेताः",
+      "originalForm": "प्रचेता"
+    },
+    {
+      "id": "TS.03.05.05.p0120",
+      "source": "अ॒मुतः॑⁠।",
+      "form": "अमुतः",
+      "originalForm": "अमुतः"
+    },
+    {
+      "id": "TS.03.05.05.p0121",
+      "source": "सनी॑यान्⁠॥",
+      "form": "सनीयान्",
+      "originalForm": "सनीयान्"
+    },
+    {
+      "id": "TS.03.05.05.p0122",
+      "source": "याः⁠।",
+      "form": "याः",
+      "originalForm": "याः"
+    },
+    {
+      "id": "TS.03.05.05.p0123",
+      "source": "ते॒⁠।",
+      "form": "ते",
+      "originalForm": "ते"
+    },
+    {
+      "id": "TS.03.05.05.p0124",
+      "source": "विश्वाः᳚⁠।",
+      "form": "विश्वाः",
+      "originalForm": "विश्वाः"
+    },
+    {
+      "id": "TS.03.05.05.p0125",
+      "source": "स॒मिध॒ इति॑ सं—इधः॑⁠।",
+      "form": "समिधः",
+      "originalForm": "समिध"
+    },
+    {
+      "id": "TS.03.05.05.p0126",
+      "source": "सन्ति॑⁠।",
+      "form": "सन्ति",
+      "originalForm": "सन्ति"
+    },
+    {
+      "id": "TS.03.05.05.p0127",
+      "source": "अ॒ग्ने॒⁠।",
+      "form": "अग्ने",
+      "originalForm": "अग्ने"
+    },
+    {
+      "id": "TS.03.05.05.p0128",
+      "source": "याः⁠।",
+      "form": "याः",
+      "originalForm": "याः"
+    },
+    {
+      "id": "TS.03.05.05.p0129",
+      "source": "पृ॒थि॒व्याम्⁠।",
+      "form": "पृथिव्याम्",
+      "originalForm": "पृथिव्याम्"
+    },
+    {
+      "id": "TS.03.05.05.p0130",
+      "source": "ब॒र्॒‌हिषि॑⁠।",
+      "form": "बर्हिषि",
+      "originalForm": "बर्हिषि"
+    },
+    {
+      "id": "TS.03.05.05.p0131",
+      "source": "सूर्ये᳚⁠।",
+      "form": "सूर्ये",
+      "originalForm": "सूर्ये"
+    },
+    {
+      "id": "TS.03.05.05.p0132",
+      "source": "याः⁠॥",
+      "form": "याः",
+      "originalForm": "याः"
+    },
+    {
+      "id": "TS.03.05.05.p0133",
+      "source": "ताः⁠।",
+      "form": "ताः",
+      "originalForm": "ताः"
+    },
+    {
+      "id": "TS.03.05.05.p0134",
+      "source": "ते॒⁠।",
+      "form": "ते",
+      "originalForm": "ते"
+    },
+    {
+      "id": "TS.03.05.05.p0135",
+      "source": "ग॒च्छ॒न्तु॒⁠।",
+      "form": "गच्छन्तु",
+      "originalForm": "गच्छन्तु"
+    },
+    {
+      "id": "TS.03.05.05.p0136",
+      "source": "आहु॑ति॒मित्या—हु॒ति॒म्⁠।",
+      "form": "आहुतिम्",
+      "originalForm": "आहुतिमित्या—हुतिम्"
+    },
+    {
+      "id": "TS.03.05.05.p0137",
+      "source": "घृ॒तस्य॑⁠।",
+      "form": "घृतस्य",
+      "originalForm": "घृतस्य"
+    },
+    {
+      "id": "TS.03.05.05.p0138",
+      "source": "दे॒वा॒य॒त इति॑ देव—य॒ते⁠।",
+      "form": "देवायते",
+      "originalForm": "देवायत"
+    },
+    {
+      "id": "TS.03.05.05.p0139",
+      "source": "यज॑मानाय⁠।",
+      "form": "यजमानाय",
+      "originalForm": "यजमानाय"
+    },
+    {
+      "id": "TS.03.05.05.p0140",
+      "source": "शर्म॑⁠॥",
+      "form": "शर्म",
+      "originalForm": "शर्म"
+    },
+    {
+      "id": "TS.03.05.05.p0141",
+      "source": "आ॒शासा॑न॒ इत्या᳚—शासा॑नः⁠।",
+      "form": "आशासानः",
+      "originalForm": "आशासान"
+    },
+    {
+      "id": "TS.03.05.05.p0142",
+      "source": "सु॒वीर्य॒मिति॑ सु—वीर्य᳚म्⁠।",
+      "form": "सुवीर्यम्",
+      "originalForm": "सुवीर्यमिति"
+    },
+    {
+      "id": "TS.03.05.05.p0143",
+      "source": "रा॒यः⁠।",
+      "form": "रायः",
+      "originalForm": "रायः"
+    },
+    {
+      "id": "TS.03.05.05.p0144",
+      "source": "पोष᳚म्⁠।",
+      "form": "पोषम्",
+      "originalForm": "पोषम्"
+    },
+    {
+      "id": "TS.03.05.05.p0145",
+      "source": "स्वश्वि॑य॒मिति॑ सु—अश्वि॑यम्⁠॥",
+      "form": "स्वश्वियम्",
+      "originalForm": "स्वश्वियमिति"
+    },
+    {
+      "id": "TS.03.05.05.p0146",
+      "source": "बृह॒स्पति॑ना⁠।",
+      "form": "बृहस्पतिना",
+      "originalForm": "बृहस्पतिना"
+    },
+    {
+      "id": "TS.03.05.05.p0147",
+      "source": "रा॒या⁠।",
+      "form": "राया",
+      "originalForm": "राया"
+    },
+    {
+      "id": "TS.03.05.05.p0148",
+      "source": "स्व॒गाकृ॑त॒ इति॑ स्व॒गा—कृ॒तः॒⁠।",
+      "form": "स्वगाकृतः",
+      "originalForm": "स्वगाकृत"
+    },
+    {
+      "id": "TS.03.05.05.p0149",
+      "source": "मह्य᳚म्⁠।",
+      "form": "मह्यम्",
+      "originalForm": "मह्यम्"
+    },
+    {
+      "id": "TS.03.05.05.p0150",
+      "source": "यज॑मानाय⁠।",
+      "form": "यजमानाय",
+      "originalForm": "यजमानाय"
+    },
+    {
+      "id": "TS.03.05.05.p0151",
+      "source": "ति॒ष्ठ॒",
+      "form": "तिष्ठ",
+      "originalForm": "तिष्ठ"
+    }
+  ],
+  "alignment": [
+    {
+      "surface": "सूर्यो॑",
+      "ids": [
+        "TS.03.05.05.p0001"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "मा",
+      "ids": [
+        "TS.03.05.05.p0002"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "दे॒वो",
+      "ids": [
+        "TS.03.05.05.p0003"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "दे॒वेभ्यः॑",
+      "ids": [
+        "TS.03.05.05.p0004"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "पातु",
+      "ids": [
+        "TS.03.05.05.p0005"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "वा॒युर॒न्तरि॑ख्‍षा॒द्यज॑मानो॒ऽग्निर्",
+      "ids": [
+        "TS.03.05.05.p0006",
+        "TS.03.05.05.p0007",
+        "TS.03.05.05.p0008",
+        "TS.03.05.05.p0009"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "मा॑",
+      "ids": [
+        "TS.03.05.05.p0010"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "पातु॒",
+      "ids": [
+        "TS.03.05.05.p0011"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "चख्‍षु॑षः⁠।",
+      "ids": [
+        "TS.03.05.05.p0012"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "सख्‍ष॒",
+      "ids": [
+        "TS.03.05.05.p0013"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "शूष॒",
+      "ids": [
+        "TS.03.05.05.p0014"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "सवि॑त॒र्",
+      "ids": [
+        "TS.03.05.05.p0015"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "विश्व॑चर्‌षण",
+      "ids": [
+        "TS.03.05.05.p0016"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "ए॒तेभिः॑",
+      "ids": [
+        "TS.03.05.05.p0017"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "सोम॒",
+      "ids": [
+        "TS.03.05.05.p0018"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "नाम॑भिर्",
+      "ids": [
+        "TS.03.05.05.p0019"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "विधेम",
+      "ids": [
+        "TS.03.05.05.p0020"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "ते॒",
+      "ids": [
+        "TS.03.05.05.p0021"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "तेभिः॑",
+      "ids": [
+        "TS.03.05.05.p0022"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "सोम॒",
+      "ids": [
+        "TS.03.05.05.p0023"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "नाम॑भिर्",
+      "ids": [
+        "TS.03.05.05.p0024"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "विधेम",
+      "ids": [
+        "TS.03.05.05.p0025"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "ते⁠॥",
+      "ids": [
+        "TS.03.05.05.p0026"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "अ॒हम्प॒रस्ता॑द॒हम॒वस्ता॑द॒हञ्ज्योति॑षा॒",
+      "ids": [
+        "TS.03.05.05.p0027",
+        "TS.03.05.05.p0028",
+        "TS.03.05.05.p0029",
+        "TS.03.05.05.p0030",
+        "TS.03.05.05.p0031",
+        "TS.03.05.05.p0032"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "वि",
+      "ids": [
+        "TS.03.05.05.p0033"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "तमो॑",
+      "ids": [
+        "TS.03.05.05.p0034"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "ववार⁠।",
+      "ids": [
+        "TS.03.05.05.p0035"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "यद॒न्तरि॑ख्‍ष॒न्तदु॑",
+      "ids": [
+        "TS.03.05.05.p0037"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "मे",
+      "ids": [
+        "TS.03.05.05.p0040"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "पि॒ताऽभू॑द॒हꣳ",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "सूर्य॑मुभ॒यतो॑",
+      "ids": [
+        "TS.03.05.05.p0044",
+        "TS.03.05.05.p0045"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "ददर्‌शा॒हम्भू॑यासमुत्त॒मः",
+      "ids": [
+        "TS.03.05.05.p0046",
+        "TS.03.05.05.p0047",
+        "TS.03.05.05.p0048",
+        "TS.03.05.05.p0049"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "स॑मा॒नाना॒",
+      "ids": [
+        "TS.03.05.05.p0050"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "(स॑मा॒नाना᳚म्)",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "[१६]",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "मा",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "स॑मु॒द्रादाऽन्तरि॑ख्‍षात्",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "प्र॒जाप॑तिरुद॒धिञ्च्या॑वया॒तीन्द्रः॒",
+      "ids": [
+        "TS.03.05.05.p0055",
+        "TS.03.05.05.p0056",
+        "TS.03.05.05.p0057",
+        "TS.03.05.05.p0058"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "प्र",
+      "ids": [
+        "TS.03.05.05.p0059"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "स्नौ॑तु",
+      "ids": [
+        "TS.03.05.05.p0060"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "म॒रुतो॑",
+      "ids": [
+        "TS.03.05.05.p0061"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "वर्‌षय॒न्तून्नं॑भय",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "पृथि॒वीम्भि॒न्धीदन्दि॒व्यन्नभः॑⁠।",
+      "ids": [
+        "TS.03.05.05.p0065",
+        "TS.03.05.05.p0066",
+        "TS.03.05.05.p0067",
+        "TS.03.05.05.p0068",
+        "TS.03.05.05.p0069"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "उ॒द्नो",
+      "ids": [
+        "TS.03.05.05.p0070"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "दि॒व्यस्य॑",
+      "ids": [
+        "TS.03.05.05.p0071"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "नो",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "दे॒हीशा॑नो॒",
+      "ids": [
+        "TS.03.05.05.p0073",
+        "TS.03.05.05.p0074"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "वि",
+      "ids": [
+        "TS.03.05.05.p0075"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "सृ॑जा॒",
+      "ids": [
+        "TS.03.05.05.p0076"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "दृति᳚म्⁠।",
+      "ids": [
+        "TS.03.05.05.p0077"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "प॒शवो॒",
+      "ids": [
+        "TS.03.05.05.p0078"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "वा",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "ए॒ते",
+      "ids": [
+        "TS.03.05.05.p0080"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "यदा॑दि॒त्य",
+      "ids": [
+        "TS.03.05.05.p0082"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "ए॒ष",
+      "ids": [
+        "TS.03.05.05.p0083"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "रु॒द्रो",
+      "ids": [
+        "TS.03.05.05.p0084"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "यद॒ग्निरोष॑धीः॒",
+      "ids": [
+        "TS.03.05.05.p0086",
+        "TS.03.05.05.p0087"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "प्रास्या॒ग्नावा॑दि॒त्यञ्जु॑होति",
+      "ids": [
+        "TS.03.05.05.p0088",
+        "TS.03.05.05.p0089",
+        "TS.03.05.05.p0090",
+        "TS.03.05.05.p0091"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "रु॒द्रादे॒व",
+      "ids": [
+        "TS.03.05.05.p0092",
+        "TS.03.05.05.p0093"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "प॒शून॒न्तर्",
+      "ids": [
+        "TS.03.05.05.p0094",
+        "TS.03.05.05.p0095"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "द॑धा॒त्यथो॒",
+      "ids": [
+        "TS.03.05.05.p0096",
+        "TS.03.05.05.p0097"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "ओष॑धीष्वे॒व",
+      "ids": [
+        "TS.03.05.05.p0098",
+        "TS.03.05.05.p0099"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "प॒शून्",
+      "ids": [
+        "TS.03.05.05.p0100"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "[१७]",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "प्रति॑",
+      "ids": [
+        "TS.03.05.05.p0101"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "ष्ठापयति",
+      "ids": [
+        "TS.03.05.05.p0102"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "क॒विर्",
+      "ids": [
+        "TS.03.05.05.p0103"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "य॒ज्ञस्य॒",
+      "ids": [
+        "TS.03.05.05.p0104"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "वि",
+      "ids": [
+        "TS.03.05.05.p0105"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "त॑नोति॒",
+      "ids": [
+        "TS.03.05.05.p0106"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "पन्था॒न्नाक॑स्य",
+      "ids": [
+        "TS.03.05.05.p0107",
+        "TS.03.05.05.p0108"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "पृ॒ष्ठे",
+      "ids": [
+        "TS.03.05.05.p0109"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "अधि॑",
+      "ids": [
+        "TS.03.05.05.p0110"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "रोच॒ने",
+      "ids": [
+        "TS.03.05.05.p0111"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "दि॒वः⁠।",
+      "ids": [
+        "TS.03.05.05.p0112"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "येन॑",
+      "ids": [
+        "TS.03.05.05.p0113"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "ह॒व्यव्ँवह॑सि॒",
+      "ids": [
+        "TS.03.05.05.p0114",
+        "TS.03.05.05.p0115"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "यासि॑",
+      "ids": [
+        "TS.03.05.05.p0116"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "दू॒त",
+      "ids": [
+        "TS.03.05.05.p0117"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "इ॒तः",
+      "ids": [
+        "TS.03.05.05.p0118"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "प्रचे॑ता",
+      "ids": [
+        "TS.03.05.05.p0119"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "अ॒मुतः॒",
+      "ids": [
+        "TS.03.05.05.p0120"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "सनी॑यान्⁠॥",
+      "ids": [
+        "TS.03.05.05.p0121"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "यास्ते॒",
+      "ids": [
+        "TS.03.05.05.p0122",
+        "TS.03.05.05.p0123"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "विश्वाः᳚",
+      "ids": [
+        "TS.03.05.05.p0124"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "स॒मिधः॒",
+      "ids": [
+        "TS.03.05.05.p0125"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "सन्त्य॑ग्ने॒",
+      "ids": [
+        "TS.03.05.05.p0126",
+        "TS.03.05.05.p0127"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "याः",
+      "ids": [
+        "TS.03.05.05.p0128"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "पृ॑थि॒व्याम्ब॒र्॒‌हिषि॒",
+      "ids": [
+        "TS.03.05.05.p0129",
+        "TS.03.05.05.p0130"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "सूर्ये॒",
+      "ids": [
+        "TS.03.05.05.p0131"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "याः⁠।",
+      "ids": [
+        "TS.03.05.05.p0132"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "तास्ते॑",
+      "ids": [
+        "TS.03.05.05.p0133",
+        "TS.03.05.05.p0134"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "गच्छ॒न्त्वाहु॑तिङ्घृ॒तस्य॑",
+      "ids": [
+        "TS.03.05.05.p0135",
+        "TS.03.05.05.p0136",
+        "TS.03.05.05.p0137"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "देवाय॒ते",
+      "ids": [
+        "TS.03.05.05.p0138"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "यज॑मानाय॒",
+      "ids": [
+        "TS.03.05.05.p0139"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "शर्म॑⁠॥",
+      "ids": [
+        "TS.03.05.05.p0140"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "आ॒शासा॑नः",
+      "ids": [
+        "TS.03.05.05.p0141"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "सु॒वीर्य॑ꣳ",
+      "ids": [
+        "TS.03.05.05.p0142"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "रा॒यस्पोष॒ꣴ॒",
+      "ids": [
+        "TS.03.05.05.p0143",
+        "TS.03.05.05.p0144"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "स्वश्वि॑यम्⁠।",
+      "ids": [
+        "TS.03.05.05.p0145"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "बृह॒स्पति॑ना",
+      "ids": [
+        "TS.03.05.05.p0146"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "रा॒या",
+      "ids": [
+        "TS.03.05.05.p0147"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "स्व॒गाकृ॑तो॒",
+      "ids": [
+        "TS.03.05.05.p0148"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "मह्य॒य्ँयज॑मानाय",
+      "ids": [
+        "TS.03.05.05.p0149",
+        "TS.03.05.05.p0150"
+      ],
+      "exact": false
+    },
+    {
+      "surface": "तिष्ठ⁠",
+      "ids": [
+        "TS.03.05.05.p0151"
+      ],
+      "exact": true
+    },
+    {
+      "surface": "[१८]",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "(स॒मा॒नाना॒मोष॑धीष्वे॒व",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "प॒शून्मह्य॒य्ँयज॑माना॒यैक॑ञ्च)",
+      "ids": [],
+      "exact": false
+    },
+    {
+      "surface": "॥५॥",
+      "ids": [],
+      "exact": false
+    }
+  ],
+  "coverageV2": {
+    "total": 151,
+    "annotated": 151,
+    "manual": 151,
+    "surfaceTokens": 102,
+    "linked": 96,
+    "exact": 52
   }
 }
