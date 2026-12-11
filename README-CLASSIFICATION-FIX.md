@@ -1,0 +1,2 @@
+# Vyākaraṇadīpikā classification repair
+Replace vyakarana/vyakarana.js in the repository root, rebuild with build-site.bat, and hard-refresh (Ctrl+F5). The previous substring test matched लिङ् inside लिङ्गम्. The revised classifier matches complete labels and excludes conflicting categories. No JSON, Sanskrit text, or translations are changed. Existing vocabulary is preserved; review any incorrect roots saved before this fix. Morphological drafts are still provisional.
