@@ -1,1 +1,1 @@
-Extract into your taittiriya-samhita-study repository root. This adds tb/01/01/03.md and sources/TB-1.1.3-sayana-supplied-OCR.md. Do not replace existing folders. Run build-site.bat and inspect docs/tb/01/01/03.html.
+Merge the sources/ folder into your repository. This package also includes an UPDATED tb/01/01/04.md with a first installment of Sāyaṇa Sanskrit and English for 1.1.4.1–3. The remaining Sāyaṇa translation is not complete; 1.1.5 and 1.1.6 study pages are not yet revised. Do not overwrite any newer local working drafts without checking first.
