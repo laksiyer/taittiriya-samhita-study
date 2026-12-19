@@ -4,7 +4,6 @@ import shutil
 import sys
 import re
 import posixpath
-import json
 from html.parser import HTMLParser
 
 try:
@@ -137,34 +136,20 @@ def transliterate_text(text, target):
         return text
     return transliterate.process("Devanagari", target, text)
 
-def script_variants(text, cls="sanskrit", grammar=False):
-    """Preserve full-text transliteration; align grammar tokens only when verified."""
+def script_variants(text, cls="sanskrit"):
+    """Render only Sanskrit source text as switchable script variants."""
     if not text:
         return ""
     blocks = []
-    # Match non-whitespace surface groups, preserving every character and line break.
-    original_tokens = re.findall(r"\S+", text) if grammar else []
     for key, target in SCRIPT_TARGETS:
         converted = transliterate_text(text, target)
-        rendered = esc(converted)
-        aligned = False
-        if grammar:
-            pieces = re.split(r"(\s+)", converted)
-            tokens = [x for x in pieces if x and not x.isspace()]
-            aligned = len(tokens) == len(original_tokens)
-            if aligned and key != "Devanagari":
-                # A script may change spaces or contextual rendering. Never guess alignment.
-                aligned = all(transliterate_text(a, target) == b for a, b in zip(original_tokens, tokens))
-            if aligned:
-                it = iter(original_tokens)
-                rendered = "".join(esc(x) if not x or x.isspace() else
-                    '<span class="grammar-token" data-original="' + esc(next(it)) + '">' + esc(x) + '</span>' for x in pieces)
-        rendered = rendered.replace("\n\n", "</p><p>").replace("\n", "<br>")
+        rendered = esc(converted).replace("\n\n", "</p><p>").replace("\n", "<br>")
         hidden = "" if key == "Devanagari" else " hidden"
-        flags = (' data-grammar-aligned="' + ('yes' if aligned else 'no') + '"') if grammar else ''
-        blocks.append('<div class="script-variant script-' + key.lower() + '" data-script="' + esc(key) + '"' + flags + hidden + '><p>' + rendered + '</p></div>')
+        blocks.append(
+            '<div class="script-variant script-' + key.lower() + '" '
+            'data-script="' + esc(key) + '"' + hidden + '><p>' + rendered + '</p></div>'
+        )
     return '<div class="' + cls + ' script-switch">' + "".join(blocks) + '</div>'
-
 
 def contains_devanagari(text):
     return any("\u0900" <= ch <= "\u097f" or "\ua8e0" <= ch <= "\ua8ff" for ch in (text or ""))
@@ -195,12 +180,6 @@ def page_html(item, prev_item, next_item):
     title = m.get("title", "TS")
     subtitle = m.get("subtitle", "")
     parts = []
-    grammar_data = None
-    if all(k in m for k in ("kanda", "prapathaka", "anuvaka")):
-        grammar_path = ROOT / "vyakarana" / ("%d.%d.%d.json" % tuple(int(m[k]) for k in ("kanda", "prapathaka", "anuvaka")))
-        if grammar_path.is_file():
-            grammar_data = json.loads(grammar_path.read_text(encoding="utf-8"))
-    grammar = grammar_data is not None
 
     for sec in item["sections"]:
         notes = []
@@ -215,13 +194,12 @@ def page_html(item, prev_item, next_item):
             '<article class="passage">'
             '<h2 class="passage-title">' + script_heading(sec.get("heading","")) + '</h2>'
             '<span class="label">Saṃhitā</span>'
-            + script_variants(sec.get("samhita",""), "sanskrit", grammar)
+            + script_variants(sec.get("samhita",""), "sanskrit")
             + details("Mūla translation", plain_div_block(sec.get("mula_translation","")), "translation")
             + '<div class="sayana"><span class="label">Sāyaṇa</span>'
-            + script_variants(sec.get("sayana",""), "sanskrit", grammar) + '</div>'
+            + script_variants(sec.get("sayana",""), "sanskrit") + '</div>'
             + details("Sāyaṇa translation / explanation", plain_div_block(sec.get("sayana_translation","")), "translation")
             + "".join(notes)
-            + ('<button class="grammar-section" hidden>समग्रपदविश्लेषणम् · Analyse section</button>' if grammar else "")
             + '</article>'
         )
 
@@ -269,10 +247,8 @@ def page_html(item, prev_item, next_item):
 <button onclick="setOpen('details.translation',false)">Hide all translations</button>
 <button onclick="setOpen('details.study-note',true)">Show all notes</button>
 <button onclick="setOpen('details.study-note',false)">Hide all notes</button>
-__GRAMMAR_TOOLBAR__
 </nav>
 <main class="reader">__BODY__</main>
-__GRAMMAR_PANEL__
 <nav class="page-nav">__PREV__<a href="../../../index.html">Contents</a>__NEXT__</nav>
 <script>
 const SCRIPT_KEY='ts-study-script';
@@ -301,9 +277,8 @@ function setScript(script){
   setScript(chosen);
 })();
 </script>
-__GRAMMAR_SCRIPT__
 </body>
-</html>""".replace("__TITLE__", esc(title)).replace("__SUBTITLE__", esc(subtitle)).replace("__BODY__", "".join(parts)).replace("__PREV__", prev_html).replace("__NEXT__", next_html).replace("__GRAMMAR_TOOLBAR__", '<label class="script-control"><input type="checkbox" id="grammarToggle"> व्याकरणदीपिका</label><button id="grammarSelection" hidden>Analyse selected text</button>' if grammar else '').replace("__GRAMMAR_PANEL__", '<aside id="grammarPanel" hidden aria-label="Grammatical analysis"><div class="grammar-head"><h2>व्याकरणदीपिका</h2><button id="grammarClose" aria-label="Close grammatical analysis">Close</button></div><div id="grammarResults" aria-live="polite"></div></aside>' if grammar else '').replace("__GRAMMAR_SCRIPT__", ('<script type="application/json" id="grammarData">' + json.dumps(grammar_data, ensure_ascii=False).replace("<", "\\u003c") + '</script><script src="../../../assets/vyakarana.js"></script>') if grammar else '')
+</html>""".replace("__TITLE__", esc(title)).replace("__SUBTITLE__", esc(subtitle)).replace("__BODY__", "".join(parts)).replace("__PREV__", prev_html).replace("__NEXT__", next_html)
 
 
 
@@ -397,6 +372,15 @@ SANDHYA_FOLDERS = {"study", "sources", "procedures"}
 SANDHYA_ROOT_NOTES = {"00-Start-Here.md", "01-Editorial-Principles.md",
     "02-Source-Register.md", "03-Tradition-Map.md", "04-Study-Roadmap.md"}
 
+# Raw imported source witnesses remain in Obsidian, not on the public site.
+# Publishing the full imported fourth prakaraṇa would also expose unrelated material.
+SANDHYA_PRIVATE_SOURCE_NAMES = {
+    "SRM-Sandhya-Complete-Unproofread.md",
+    "SRM-Fourth-Prakarana-Complete-Unproofread.md",
+    "SRM-Vol1-pp216-217-Full-Source.md",
+}
+
+
 
 def sandhya_publishable_paths():
     if not SANDHYA.is_dir():
@@ -405,6 +389,8 @@ def sandhya_publishable_paths():
     for p in SANDHYA.rglob('*.md'):
         rel = p.relative_to(SANDHYA)
         if any(part.startswith('.') or part.startswith('_') for part in rel.parts):
+            continue
+        if p.name in SANDHYA_PRIVATE_SOURCE_NAMES or 'Unproofread' in p.name or p.name.startswith('SRM-Vol1-'):
             continue
         if rel.parts[0] in SANDHYA_FOLDERS or rel.name in SANDHYA_ROOT_NOTES and len(rel.parts) == 1:
             paths.append(p)
@@ -637,20 +623,73 @@ let selected='Devanagari';try{selected=localStorage.getItem('ts-study-script')||
 </script></body></html>'''.replace('__TITLE__', esc(title)).replace('__CSS__', posixpath.relpath('assets/style.css','sandhyavandanam/'+rel.parent.as_posix())).replace('__HOME__', esc(homepage)).replace('__SITEHOME__', esc(sitehome)).replace('__PATH__', esc(rel.as_posix())).replace('__BODY__', wrapper.get_html())
 
 
+def prepare_srm_reviewed_excerpt():
+    """Create a public working excerpt from the user's local corrections.
+
+    The original complete import is never altered or directly published.  The
+    extracted page ends immediately before the Sandhyakalanirnaya heading.
+    """
+    source = SANDHYA / 'study' / 'SRM-Sandhya-Complete-Unproofread.md'
+    target = SANDHYA / 'study' / '03-Gopinatha-Sandhya-Reviewed-Excerpt.md'
+    if not source.is_file():
+        print('SRM reviewed excerpt: source not found, skipping.')
+        return
+    content = source.read_text(encoding='utf-8-sig')
+    meta, body = frontmatter(content)
+    # The source may have editorial preamble; start at Gopinatha's discussion.
+    starts = list(re.finditer(r'(?:यावद्|ावद्)\s*ब्रह्मोपदेशस्तु', body))
+    endings = list(re.finditer(r'स(?:न्ध्या|ंध्या)कालनिर्णयः', body))
+    if not starts or not endings:
+        print('SRM reviewed excerpt NOT created: cannot locate यावद्ब्रह्मोपदेशस्तु... or काल-निर्णय boundary.')
+        print('Please check the exact section heading in your corrected Markdown.')
+        return
+    start = starts[0].start()
+    end_candidates = [m for m in endings if m.start() > start]
+    if not end_candidates:
+        print('SRM reviewed excerpt NOT created: closing boundary precedes opening.')
+        return
+    end = end_candidates[0].start()
+    # Keep the next unreviewed heading on the next page, not in this excerpt.
+    excerpt = body[start:end].rstrip()
+    if len(excerpt) < 200:
+        print('SRM reviewed excerpt NOT created: extracted text unexpectedly short.')
+        return
+    header = ('---\ntitle: गोपीनाथदीक्षितः: सन्ध्योपासनम् (परीक्षितांशः)\n'
+              'status: working-partially-proofread\n'
+              'source: Saṃskāraratnamālā, Upanayanaprakaraṇa\n---\n\n'
+              '# गोपीनाथदीक्षितविरचिता संस्काररत्नमाला\n\n'
+              '**Editorial status:** User-corrected working transcription; not a fully scan-collated edition. '
+              'This excerpt ends before संध्याकालनिर्णयः. No translation has been supplied here.\n\n'
+              '## मूलपाठः\n\n')
+    new_text = header + excerpt + '\n'
+    # Regenerate a dedicated derivative, never overwrite the hand-edited source.
+    target.write_text(new_text, encoding='utf-8')
+    print('Prepared SRM user-corrected excerpt:', target.name, len(excerpt), 'characters.')
+
+
 def build_sandhya_pages():
     '''Publish vetted Markdown categories, never source PDFs or arbitrary files.'''
+    prepare_srm_reviewed_excerpt()
     paths = sandhya_publishable_paths()
     known = {p.relative_to(SANDHYA).as_posix() for p in paths}
     output = DOCS / 'sandhyavandanam'
     output.mkdir(parents=True, exist_ok=True)
-    cards = []
+    groups = {"study": [], "sources": [], "procedures": [], "reference": []}
     for p in paths:
         rel = p.relative_to(SANDHYA)
         dest = output / rel.with_suffix('.html')
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(sandhya_article_html(p, known), encoding='utf-8')
         title = sandhya_title(p)
-        cards.append('<li><a href="%s">%s</a> <small>%s</small></li>' % (esc(rel.with_suffix('.html').as_posix()), esc(title), esc(rel.parent.as_posix())))
+        section = rel.parts[0] if len(rel.parts) > 1 else "reference"
+        if section not in groups: section = "reference"
+        href = rel.with_suffix('.html').as_posix()
+        meta, body = frontmatter(p.read_text(encoding='utf-8-sig'))
+        status = str(meta.get('status', '')).strip()
+        status_text = (' · ' + status.replace('-', ' ')) if status else ''
+        groups[section].append('<li><a href="%s">%s</a><span class="sv-meta">%s%s</span></li>' % (
+            esc(href), esc(title), esc(rel.as_posix()), esc(status_text)))
+    cards = [item for cat in ('study','sources','procedures','reference') for item in groups[cat]]
     # Preserve the authored Sandhyāvandanam landing page, but replace broken .md
     # links to source files with actual built .html links.
     landing = SANDHYA / 'index.html'
@@ -666,7 +705,27 @@ def build_sandhya_pages():
             return 'href=' + quote + target[:-3] + '.html' + quote
         html_text = re.sub(r'href=(['+ '\"' + "'" + r'])(.*?)\1', fix_href, html_text)
         index_marker = '</main>'
-        library = '<section class="card sandhya-library" id="library"><h2>अध्ययनग्रन्थाः · Study Library</h2><p>Generated from the Obsidian Markdown notes. Devanāgarī source and other scripts can be selected on each reading page.</p><ul>' + ''.join(cards) + '</ul></section>'
+        section_labels = {"study": "गोपीनाथाध्ययनम् · Gopīnātha study", "sources": "मूलप्रमाणानि · Textual sources", "procedures": "प्रयोगाः · Ritual procedures", "reference": "सम्पादकीयसामग्री · Reference notes"}
+        headings = ''.join('<section class="sv-section"><h3>%s</h3><ul>%s</ul></section>' % (
+            esc(section_labels[k]), ''.join(groups[k])) for k in ('study','sources','procedures','reference') if groups[k])
+        review = ('<div class="sv-review"><strong>Gopīnātha working transcription: review through संध्याकालनिर्णयः.</strong>'
+                  '<p>Compare the opening Śruti quotation and its following explanation against the printed scan. '
+                  'Check रक्षाꣳसि, Vedic marks, omitted words, punctuation, and the English rendering. '
+                  'The remaining complete imported Sanskrit stays in Obsidian and is not published.</p>'
+                  '<a href="study/03-Gopinatha-Sandhya-Reviewed-Excerpt.html">Read corrected Sanskrit</a></div>'
+                  if "study/03-Gopinatha-Sandhya-Reviewed-Excerpt.md" in known else '')
+        library = ('<section class="card sandhya-library" id="library">'
+                   '<h2>अध्ययनग्रन्थाः · Reading Library</h2>'
+                   '<p>Sanskrit-first study pages built from reviewed project notes. '
+                   'Unproofread source imports remain in Obsidian. Click a study to read it and change scripts.</p>'
+                   + review + headings + '</section>')
+        library_css = """<style>
+        .sandhya-library{margin-top:2rem}.sv-review{border-left:3px solid #82623c;padding:.85rem 1rem;margin:1rem 0 1.4rem;background:#f7f3e9;border-radius:4px}
+        .sv-review p{margin:.45rem 0}.sv-section{margin:1.2rem 0}.sv-section h3{font-size:1.05rem;border-bottom:1px solid #ddd6ca;padding-bottom:.3rem}
+        .sv-section ul{list-style:none;padding:0}.sv-section li{padding:.5rem 0;border-bottom:1px solid #eee7db}
+        .sv-section a{font-weight:600}.sv-meta{display:block;color:#6d675e;font-size:.73rem;overflow-wrap:anywhere}
+        </style>"""
+        html_text = html_text.replace('</head>', library_css + '</head>', 1)
         if index_marker in html_text:
             html_text = html_text.replace(index_marker, library + index_marker, 1)
         else:
@@ -678,21 +737,13 @@ def build_sandhya_pages():
 
 
 def main():
-    seen = {}
-    for path in TS.rglob("*.md"):
-        meta, _ = frontmatter(path.read_text(encoding="utf-8-sig"))
-        if all(x in meta for x in ("kanda", "prapathaka", "anuvaka")):
-            key = tuple(int(meta[x]) for x in ("kanda", "prapathaka", "anuvaka"))
-            if key in seen:
-                raise SystemExit("Duplicate TS source %s: %s and %s. Resolve before building; docs untouched." % (key, seen[key], path))
-            seen[key] = path
     if DOCS.exists():
         shutil.rmtree(DOCS)
     (DOCS / "assets").mkdir(parents=True)
 
     items = []
     for path in TS.rglob("*.md"):
-        meta, body = frontmatter(path.read_text(encoding="utf-8-sig"))
+        meta, body = frontmatter(path.read_text(encoding="utf-8"))
         if all(x in meta for x in ("kanda","prapathaka","anuvaka")):
             items.append({"meta": meta, "sections": parse_sections(body)})
 
@@ -850,11 +901,6 @@ summary { cursor:pointer; padding:.65rem .8rem; font-weight:600; background:var(
 .sandhya-library small { color:var(--muted); padding-left:.5em; }
 .unresolved { color:#ad552f; }
 """
-    grammar_css = ROOT / "vyakarana" / "vyakarana.css"
-    grammar_js = ROOT / "vyakarana" / "vyakarana.js"
-    if grammar_css.is_file() and grammar_js.is_file():
-        css += "\n" + grammar_css.read_text(encoding="utf-8")
-        shutil.copy2(grammar_js, DOCS / "assets" / "vyakarana.js")
     (DOCS / "assets" / "style.css").write_text(css.strip(), encoding="utf-8")
 
     # Include the Śrauta web pages in the published build. Do not copy the

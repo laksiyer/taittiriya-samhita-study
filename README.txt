@@ -1,12 +1,23 @@
-SANDHYAVANDANAM PUBLISHING PATCH
+SRM Sandhya opening anchor correction (19 Dec 2026)
 
-1. Back up your existing build.py.
-2. Copy build.py into the repository root, replacing the old build.py.
-3. Leave your existing build-site.bat and requirements.txt unchanged.
-4. Make sure sandhyavandanam/index.html exists in the repository root's sandhyavandanam folder.
-5. Run build-site.bat. The homepage should now link to Sandhyavandanam.
-6. Check docs/sandhyavandanam/index.html; commit and push the changed build.py, docs/index.html, and docs/sandhyavandanam/index.html via GitHub Desktop.
+Correction: the website's first line now anchors on
+    यावद्ब्रह्मोपदेशस्तु
+instead of the incorrect source form
+    यावद्ब्रह्मोपदेशस्यु
 
-This patch only copies the existing sandhyavandanam/index.html website prototype; it does not convert all Obsidian Markdown notes into website pages. It does not publish arbitrary files from the sandhyavandanam folder.
+The extractor also tolerates an omitted initial य in pasted source text.
+It copies your locally corrected Markdown verbatim and never overwrites it.
 
-CAUTION: Generated docs/ content is recreated on each build. Do not store hand-edited pages exclusively inside docs/.
+1. Back up the existing build.py at the project root.
+2. Replace it with the enclosed build.py.
+3. Run build-site.bat.
+4. Check docs/sandhyavandanam/study/03-Gopinatha-Sandhya-Reviewed-Excerpt.html.
+
+Expected beginning (assuming your local source begins with the corrected reading):
+    यावद्ब्रह्मोपदेशस्तु तावत्संध्यादिकं च् न
+    जाते ब्रह्मोपदेशे तु कर्म संध्यादिकं चरेत् ॥
+
+Ending is just before संध्याकालनिर्णयः ।
+
+IMPORTANT: Verify the potentially unusual च् न against the print witness.
+This package does not change or retype any source Sanskrit.
