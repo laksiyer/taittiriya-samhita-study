@@ -1,28 +1,48 @@
-# Sandhyāvandanam comparative study portal · 2026-12-22
+# सन्ध्यावन्दनाध्ययनम् | Comparative Study Portal v5
 
-## Start here
+## Open and inspect
 
-Open `sandhyavandanam/index.html` in a browser. It works offline (external reference links require the internet). The site has a print-checked Taittirīya SRM original, Sanskrit-first bilingual Taittirīya prayoga, restored Atharvaveda Śaunaka working study edition and Pariśiṣṭa 41 source, Ṛgveda and Sāmaveda source-roadmap sections, and a comparative source register.
+Unzip, then open `sandhyavandanam/index.html` in a modern browser. In **प्रयोगः**, choose morning/noon/evening. Use **A− / A+** to adjust the Devanāgarī recitation size, especially on a phone. Sanskrit is always visible; English explanations are opt-in. The acknowledgment to Brahmaśrī Narendra Kapre is collapsed by default and remains a draft for teacher review.
 
-## Deployment safety
+## What's new in v5
 
-**Do not overwrite an existing folder without backing it up.** Make a copy of the existing `sandhyavandanam/` folder in your GitHub repository. Merge new files carefully. The existing repository `build.py` may regenerate `sandhyavandanam/index.html` and undo these changes. This ZIP does **not** modify your main `build.py` automatically. To regenerate this exact standalone integrated page, run `python tools/build_portal.py` from the extracted directory; it invokes `tools/build_sandhya.py` first, then adds the comparative panels and collapses acknowledgments. Install Python and the `mistune` module for the rebuild script (`pip install mistune`). The generated HTML itself requires no Python.
+- **Krishna Sanskrit** is the preferred font for Vedic chanting text and Sanskrit reading, reflecting the prior Vedic-svara website design. It is used when installed locally; Noto Serif Devanagari and Nirmala UI remain fallbacks. Font binaries are not included in this package. On phones without Krishna Sanskrit, the fallback font is used.
 
-## Editorial status
+## Changes retained from v4
 
-1. `sources/SRM-Sandhya-Print-Checked.md`: user print-checked original, unchanged; expansions separate.
-2. Taittirīya: 44 annotated prayoga units and 17 catalogued mantra expansions from the earlier build, with optional English. Not yet all abbreviated mantras resolved; some wording still requires checking against school recitation.
-3. Atharvaveda: fully restored supplied Pariśiṣṭa 41 working text, English working translation, and Śaunaka procedural study edition. These are **not yet fully print-collated or accented in Devanāgarī**. All qualified caveats in original files retained.
-4. Ṛgveda / Sāmaveda: research/source panels only. No false claims of finished prayogas.
-5. `कृतज्ञतानिवेदनम्` to Brahmaśrī Narendra Kapre: entirely collapsed by default, awaiting teacher approval.
-6. `सुलभपाठः`: punctuation lineation only, not yet thorough padaccheda.
+- Larger, responsive Vedic mantra cards, with room for accent marks and improved contrast.
+- Different muted ochre styling for non-Vedic Sanskrit ślokas and prayers that are recited, not merely quoted.
+- Five full non-Vedic verses shown as separate recitation cards within relevant steps and in the mantra library, including **ॐ पृथ्वि त्वया धृता लोका ...**.
+- An expandable **मन्त्रसम्पूर्तिसूची** audit showing which mantra quotations are supplied and which still await textual collation. Also saved as `sandhyavandanam/research/Mantra-Collation-Audit-v4.md`.
+- Rebuildable scripts in `tools/`.
+- Entire comparative portal from v3 preserved (Taittirīya, Atharvaveda Śaunaka working material, Ṛgveda and Sāmaveda research sections, comparative register).
 
-### Source references
-- [Saṃskāraratnamālā on Wikisource](https://sa.wikisource.org/wiki/संस्काररत्नमाला_(भागः_१)/चतुर्थं_प्रकरणम्)
-- [Mahānārāyaṇa Upaniṣad accented](https://sanskritdocuments.org/doc_upanishhat/mahAnArAyaNopaniShatsasvarA.html)
-- [Ānandāśrama Sanskrit Series / Sandhyābhāṣyasamuccaya catalogue](https://www.sanskritebooks.org/)
-- [Atharvavedapariśiṣṭa 41 research](https://www.wisdomlib.org/hinduism/essay/atharvaveda-ancillary-literature-study/d/doc1527458.html)
+## Scholarly completeness
 
-## What's not included
+**Do not treat the 17 Vedic expansions as a complete recitation edition.** The mantras in the catalogue have links to their electronic textual witnesses, but some anuvāka groups are only partly displayed. Other frequently chanted mantras, such as the first Mitra verse, two midday solar verses and three additional evening Varuṇa verses, still need exact accented collation. The catalog does not normalize or overwrite the print-checked Sanskrit text. The सुलभपाठः remains a readability view, not true philological padaccheda.
 
-No publish action, no replacement of other old pages, no invented Sanskrit reading for the unmatched mantras, and no claimed finished Ṛgveda or Sāmaveda rites. Existing notes are retained in `sandhyavandanam/research/`.
+## Rebuild
+
+Run from the extracted project directory:
+
+    python tools/build_portal.py
+
+Python dependencies: `mistune` (Markdown rendering) and Python standard library. Editing `sandhyavandanam/index.html` by hand is not persistent across rebuilds. Update `tools/build_sandhya.py` / `tools/build_portal.py` and the source files instead.
+
+## GitHub integration
+
+Back up the existing repository `sandhyavandanam` folder first. Compare the generated files with the existing site instead of deleting existing folders. The external main project `build.py` might regenerate this page and overwrite it. This ZIP has **not been published** to GitHub Pages.
+
+## Primary sources
+
+- SRM chapter source and print-collated editor file (unchanged bytes): `sandhyavandanam/sources/SRM-Sandhya-Print-Checked.md`
+- [Taittirīya textual collection](https://taittiriya.com)
+- [Mahanarayana Upanishad with accents](https://sanskritdocuments.org/doc_upanishhat/mahAnArAyaNopaniShatsasvarA.html)
+- Atharvavedapariśiṣṭa 41 and comparative research sources, retained under `sandhyavandanam/sources` and `sandhyavandanam/research`.
+
+
+## Version 6: print and save a prayoga as PDF
+
+In `sandhyavandanam/index.html`, choose the **प्रयोगः** tab and select **प्रातःसन्ध्या**, **माध्याह्निकम्**, or **सायंसन्ध्या**. Choose whether to **Include English translation and explanation**, then click **Print / Save as PDF**. In your browser's print dialog choose **Save as PDF**, or a physical printer. Only the selected procedure is printed; the site navigation and other tabs are omitted. The print layout is optimized for A4, and can also be scaled to US Letter. Vedic signs depend on an installed Devanāgarī font with good Vedic support; inspect the print preview before saving. The PDF is produced locally by your browser (the website has no external PDF service).
+
+The print feature is maintained in `tools/add_print.py` and is called by `tools/build_portal.py` so it persists after rebuilds. This is a source-based *study printout*, not a fully collated authoritative ritual manual; incompletely expanded mantras remain as such.

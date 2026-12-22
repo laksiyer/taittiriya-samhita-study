@@ -43,11 +43,18 @@ s=s.replace('<button data-tab="about">प्रमाणानि · परि�
 s=s.replace('</section><footer>', '</section>'+ath_panel+rig_panel+sama_panel+comp_panel+'<footer>',1)
 s=s.replace("['source','prayoga','mantras','about'].includes(location.hash.slice(1))", "['source','prayoga','mantras','about','atharva','rig','sama','comparative'].includes(location.hash.slice(1))")
 s=s.replace('</style>','''\n/* Comparative portal styles, Sanskrit remains visible, English only on demand. */
-.research-text{max-width:100%;overflow-wrap:anywhere}.research-text h1,.research-text h2,.research-text h3{font-family:'Noto Serif Devanagari','Nirmala UI',Georgia,serif}.research-text h1{font-size:1.6rem;color:#274f43}.research-text h2{font-size:1.35rem}.research-text h3{font-size:1.2rem}.research-text pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1.1rem/2 'Noto Serif Devanagari','Nirmala UI',monospace;color:#803740}.research-text table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}.research-text td,.research-text th{border:1px solid #dcd8c8;padding:8px}.research-text blockquote{border-left:3px solid #9d8b5d;margin-left:0;padding-left:15px;color:#4b514d}.research-text details{margin:16px 0}.research-text p{line-height:1.9}.research-text strong{font-weight:700}.ack{padding:14px 20px}.ack summary{cursor:pointer}.ack-body{padding:14px 4px}.research-text p:has(>code){overflow-wrap:anywhere}
+.research-text{max-width:100%;overflow-wrap:anywhere}.research-text h1,.research-text h2,.research-text h3{font-family:'Krishna Sanskrit','Noto Serif Devanagari','Nirmala UI',Georgia,serif}.research-text h1{font-size:1.6rem;color:#274f43}.research-text h2{font-size:1.35rem}.research-text h3{font-size:1.2rem}.research-text pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1.1rem/2 'Noto Serif Devanagari','Nirmala UI',monospace;color:#803740}.research-text table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}.research-text td,.research-text th{border:1px solid #dcd8c8;padding:8px}.research-text blockquote{border-left:3px solid #9d8b5d;margin-left:0;padding-left:15px;color:#4b514d}.research-text details{margin:16px 0}.research-text p{line-height:1.9}.research-text strong{font-weight:700}.ack{padding:14px 20px}.ack summary{cursor:pointer}.ack-body{padding:14px 4px}.research-text p:has(>code){overflow-wrap:anywhere}
 </style>''',1)
+# Display an auditable pending-work list inside the mantra library.
+audit=body(ROOT/'sandhyavandanam'/'research'/'Mantra-Collation-Audit-v4.md')
+s=s.replace('<section id="mantras" class="panel">','<section id="mantras" class="panel"><details class="card"><summary class="sanskrit">मन्त्रसम्पूर्तिसूची · Completed and pending readings</summary><div class="research-text">'+audit+'</div></details>',1)
 page.write_text(s,encoding='utf-8')
 assert s.count('id="gratitude"')==1
 for key in ('id="atharva"','id="rig"','id="sama"','id="comparative"','id="av-primary"'):
  assert key in s,key
 assert 'class="ack" id="gratitude"' in s and '<details class="ack"' in s
 print('Integrated site:',page,'bytes:',page.stat().st_size)
+
+# Preserve the print-ready prayoga feature when regenerating the portal.
+from add_print import apply_print
+apply_print(page)
