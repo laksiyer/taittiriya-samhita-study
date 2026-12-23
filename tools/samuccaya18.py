@@ -69,14 +69,90 @@ def vary(m,n,e):return ''.join(f'<div data-hour="{k}">{v}</div>' for k,v in zip(
 def refpass(i):return details('ग्रन्थपाठः '+str(i),'<p class="sanskrit">'+html.escape(src[i])+'</p>')
 gay=card('गायत्री','ॐ भूर्भुवः सुवः । '+s.select_one('.timepanel .mantra p.sanskrit').text.splitlines()[1])
 water=vary(take('morning',0),noon(4),take('evening',0))
-y='<div id="bhatta" class="school"><h3>तैत्तिरीयसन्ध्याप्रयोगः · भट्टोजिदीक्षितः</h3>'+choice('y')+en('This separate guide follows the short Taittirīya commentary. Open the linked paragraphs for its exact wording. Expanded chants come from the existing Taittirīya collection and the Śrīkṛṣṇa commentary where marked. A textual reference is not a verified oral reading. Neither the other commentaries nor Gopīnātha are merged into the procedural order.')
-y+=step(1,'सङ्कल्पः · मार्जनम्',1573,'आचम्य प्राणानायम्य कालानुसारं सङ्कल्प्य तिसृभिर्ऋग्भिर्मार्जनं कुर्यात् ।','Sip water, perform prāṇāyāma, resolve to perform the appropriate Sandhyā and sprinkle with the three verses.',noon(2))
-y+=step(2,'मन्त्राचमनम्',1577,'काले निर्दिष्टेन मन्त्रेण जलं पीत्वा द्विराचामेत् ।','Drink with the mantra for this time and perform ācamana twice. See also §§1578–79.',water)
-y+=step(3,'पुनर्मार्जनम्',1580,'दधिक्राव्ण इति । पुनरापो हि ष्ठेति तिस्रः । ततो हिरण्यवर्णा इति चतस्रः ।','Sprinkle with Dadhikrāvan, repeat the three water verses and continue with the four Hiraṇyavarṇā verses. See §§1582–86.',raw(1210)+''.join(noon(i) for i in [2,6,7,8,9]))
-y+=step(4,'अघमर्षणम् · अर्घ्यम्',1587,'द्रुपदादिवेत्यघमर्षणम् । '+'प्रातः सायं च गायत्र्यार्घ्यं दद्यात् । मध्याह्ने तु हंसः शुचिषदिति ।','Use Drupadād iva for purification. For the offering use Gāyatrī morning and evening, Haṃsaḥ śuciṣat at noon.',noon(17)+vary(gay,noon(26),gay))
-y+=step(5,'प्रदक्षिणा · आवाहनम् · जपः',1592,'असावादित्यो ब्रह्मेति प्रदक्षिणा । आयातु वरदा । ओजोऽसि । ततः प्राणायामः ।','Circumambulate with Asāv ādityo brahma. Invoke Gāyatrī and perform prāṇāyāma. Read the discussion of the seven utterances, Gāyatrī and its head in §§1595–98.',noon(20)+noon(21)+noon(0)+gay+refpass(1597))
-y+=step(6,'सूर्योपस्थानम्',1599,'प्रातर्मैत्रैर्मन्त्रैः । मध्याह्ने ऊर्ध्वबाहुः । सायं वारुणैः ।','Address Mitra in the morning, raise the arms for the midday solar verses, and address Varuṇa in the evening. See §§1599–1617.',vary(raw(1456)+en('The Taittirīya reading with śravas and satyam differs from the Bahvṛca reading in ṚV 3.59.6. See also Bhattoji §1600.')+''.join(take('morning',i) for i in [19,20]),raw(1466)+noon(23)+noon(24)+noon(25)+raw(1482),take('evening',18)+take('evening',19)+raw(1444)+raw(1446,1448)+raw(1451)))
-y+=step(7,'दिग्वन्दनम् · विसर्जनम्',1603,'नमः प्राच्यै दिश इत्यादि । उत्तमे शिखरे इति ।','The directional and dismissal passages occur after the morning verses in this commentary. Their use at all three times here follows the comparative arrangement. Śrīkṛṣṇa explicitly specifies directional worship at all three times.', cite(1488,'सन्ध्यात्रये')+''.join(noon(i) for i in range(31,39))+noon(27))+'</div>'
+# Bhaṭṭoji's seven stages. Keep divergent material in named disclosures.
+def yn(t):return '<p class="sanskrit">'+t+'</p>'
+def ysrc(i,*more):
+ t=' '.join(src[j] for j in (i,)+more)
+ t=re.split(r'\s*\(\s*(?:तै|अथर्व)',t)[0]
+ t=re.sub(r'\s+',' ',re.sub(r'\s*-\s*','',t)).strip()
+ t=re.sub(r'([॒॑])ः',r'ः\1',t)
+ return card('समुच्चयपाठः '+cite(i),t.replace('।',' ।\n').replace('॥',' ॥\n').strip())
+def ylink(path,label):return f'<a href="https://taittiriya.com/{path}" target="_blank" rel="noopener">{label} ↗</a>'
+def yset(*refs):return ''.join(ysrc(*((j,) if isinstance(j,int) else j)) for j in refs)
+def ytime(*texts):return vary(*(yn(t) for t in texts))
+def yhead(title,txt,i):
+ return '<div class="rishyadi-step-note"><h5 class="recite-kicker sanskrit">'+title+'</h5><p class="sanskrit recite-source">'+txt+' '+cite(i)+'</p></div>'
+def ynames(k,second,third):
+ return card('सङ्कल्पः · पदविस्तारः','मम दुरितक्षयार्थं परमेश्वरप्रीत्यर्थं '+k+'सन्ध्याङ्गत्वेन तर्पणं करिष्ये ।')+card('तर्पणम्','सन्ध्यां तर्पयामि ।\n'+second+' तर्पयामि ।\n'+third+' तर्पयामि ।\nनिमृजीं तर्पयामि ।')
+ta10=ylink('aranyaka/prapathaka_10','तैत्तिरीयारण्यकम् १०')
+ts34=ylink('samhita/kanda_3_prashna_4','तैत्तिरीयसंहिता ३.४.११')
+ta4=ylink('aranyaka/prapathaka_4','तैत्तिरीयारण्यकम् ४.४२')
+pavref=ylink('suktani/pavamana_suktam.html','पवमानसूक्तम्')
+y='<div id="bhatta" class="school"><h3>तैत्तिरीयसन्ध्याप्रयोगः · भट्टोजिदीक्षितः</h3>'+choice('y')
+y+=yn('भट्टोजिदीक्षितस्य क्रमः । श्रीकृष्णपण्डितस्य सायणाचार्यस्य च विशेषाः पृथग्दर्शिताः । मुद्रणात्पूर्वमभीष्टान् पाठान् उद्घाटयेत् ।')
+y+=en('Bhaṭṭoji’s short commentary supplies the order. The named supplements show other Taittirīya readings. Open the ones you use before printing. The links marked मूलम् lead to the unedited Samuccaya paragraphs. Spacing and punctuation in the recitation text have been edited.')
+y+=details('पाठप्रमाणानि',yn(cite(1573,'भट्टोजिदीक्षितः')+cite(1030,'श्रीकृष्णपण्डितः')+cite(1622,'सायणाचार्यः'))+yn(' · '.join([ts34,ta4,ta10,pavref,ylink('brahmana/ashtaka_2_prapathaka_6','तैत्तिरीयब्राह्मणम् २.६.६'),ylink('samhita/kanda_1_prashna_5','तैत्तिरीयसंहिता १.५.११'),ylink('samhita/kanda_2_prashna_5','तैत्तिरीयसंहिता २.५.१२')]))+en('The book attributes the last commentary to Sāyaṇa. See the qualification at §1631. Its additional morning readings are offered for comparison. Accent and sandhi variants should be checked against your own recitation.'))
+prana=cite(1120)+noon(0).replace('ओꣳसुवः','ओꣳ सुवः')
+ash=card('भस्मग्रहणम् · पाठान्तरम् '+cite(1637),'अग्निरिति भस्म । वायुरिति भस्म । जलमिति भस्म । स्थलमिति भस्म । व्योमेति भस्म । सर्वं ह वा इदं भस्म । मन एतानि चक्षूंषि भस्मानि ॥')+yn('<a href="https://sanskritdocuments.org/doc_upanishhat/atharvashira.html">अथर्वशिरः ↗</a> · <a href="https://www.mpssbhopal.org/pp2021/Std-9%20Pourhityam_Sanskrit%20Medium.pdf#page=18">भस्मग्रहणम् ↗</a> · भस्मानीति पाठान्तरम् ।')+refpass(1637)
+ash+=card('मा नस्तोके '+cite(1640),'मा न॑स्तो॒के तन॑ये॒ मा न॒ आयु॑षि॒ मा नो॒ गोषु॒ मा नो॒ अश्वे॑षु रीरिषः ।\nवी॒रान्मा नो॑ रुद्र भामि॒तो व॑धीर्ह॒विष्म॑न्तो॒ नम॑सा विधेम ते ॥')+yn('<a href="https://sanskritdocuments.org/doc_upanishhat/mahAnArAyaNopaniShatsasvarA.html">महानारायणोपनिषत् ↗</a>')
+openers=details('सायणभाष्यम् · भस्मलेपनम् · ग्रन्थपाठः परीक्षणीयः',cite(1623)+yset(1624,1626,1628,1633,1635)+ash+refpass(1631))
+openers+=yhead('स्मार्ताचमनम्','ब्रह्मतीर्थेन त्रिस्तूष्णीं पिबेत् ।',1045)+details('आचमनक्रमः · श्रीकृष्णपण्डितः',cite(1030)+''.join(yn(src[j]) for j in range(1050,1057))+en('Sip three times silently. Clean the mouth, rinse the hands, sprinkle the feet and head, and touch the prescribed parts as described here. Śrīkṛṣṇa distinguishes this from ācamana with the names of Keśava.'))
+openers+=yn('प्राणायामः । '+cite(1596))+prana
+openers+=vary(*(card('सङ्कल्पः '+cite(i),t+' ।') for i,t in [(1573,'प्रातःसन्ध्यामुपासिष्ये'),(1249,'माध्याह्निकसन्ध्यामुपासिष्ये'),(1137,'ममोपात्तदुरितक्षयार्थमिष्टदेवताप्रीत्यर्थं सायंसन्ध्यामुपासिष्ये')]))
+openers+=details('श्रीकृष्णपण्डितः · जलाभिमन्त्रणम्',cite(1137)+cite(1140)+gay+en('Consecrate the water with the three utterances and Gāyatrī.'))
+openers+=yn('मार्जनम् । '+cite(1574)+cite(1575))+noon(2)
+openers+=details('सायणभाष्यम् · आपो वा इदम्',cite(1657)+noon(3))
+y+=step(1,'आचमनम् · सङ्कल्पः · मार्जनम्',1573,'आचम्य प्राणानायम्य सङ्कल्पं कुर्यात् ।','Sip silently, perform prāṇāyāma and state the resolve for the selected time. Sprinkle with the three water verses.',openers)
+y+=step(2,'मन्त्राचमनम्',1577,'मन्त्रेण जलं पीत्वा द्विराचामेत् ।','Drink with the prayer for the selected time, then perform ācamana twice.',vary(cite(1577),cite(1578),cite(1579))+water)
+dadh=card('दधिक्राव्णः '+cite(1210),'दधि॒क्राव्णो॑ अकारिषं जि॒ष्णोरश्व॑स्य वा॒जिनः॑ ।\nसु॒र॒भि नो॒ मुखा॑ कर॒त्प्रण॒ आयू॑ꣳषि तारिषत् ॥')
+pav_readings=[(1669, 'पव॑मान॒स्सुव॒र्जनः॑ ।\nप॒वित्रे॑ण॒ विच॑र्\u200bषणिः ।\nयः पोता॒ स पु॑नातु मा ॥'), (1671, 'पु॒नन्तु॑ मा देवज॒नाः ।\nपु॒नन्तु॒ मन॑वो धि॒या ।\nपु॒नन्तु॒ विश्व॑ आ॒यवः॑ ॥'), (1673, 'जात॑वेदः प॒वित्र॑वत् ।\nप॒वित्रे॑ण पुनाहि मा ।\nशु॒क्रेण॑ देव॒दीद्य॑त् ।\nअग्ने॒ क्रत्वा॒ क्रतू॒ग्ं॒ रनु॑ ॥'), (1676, 'यत्ते॑ प॒वित्र॑म॒र्चिषि॑ ।\nअग्ने॒ वित॑तमन्त॒रा ।\nब्रह्म॒ तेन॑ पुनीमहे ॥'), (1678, 'उ॒भाभ्या᳚न्देवसवितः ।\nप॒वित्रे॑ण स॒वेन॑ च ।\nइ॒दम्ब्रह्म॑ पुनीमहे ॥'), (1680, 'वै॒श्व॒दे॒वी पु॑न॒ती दे॒व्यागा᳚त् ।\nयस्यै॑ ब॒ह्वीस्त॒नुवो॑ वी॒तपृ॑ष्ठाः ।\nतया॒ मद॑न्तस्सध॒माद्ये॑षु ।\nव॒यग्ग् स्या॑म॒ पत॑यो रयी॒णाम् ॥'), (1683, 'वै॒श्वा॒न॒रो र॒श्मिभि॑र्मा पुनातु ।\nवातः॑ प्रा॒णेने॑षि॒रो म॑यो॒ भूः ।\nद्यावा॑पृथि॒वी पय॑सा॒ पयो॑भिः ।\nऋ॒ताव॑री य॒ज्ञिये॑ मा पुनीताम् ॥'), (1686, 'बृ॒हद्भि॑स्सवित॒स्तृभिः॑ ।\nवर्\u200dषि॑ष्ठैर्देव॒मन्म॑भिः ।\nअग्ने॒ दख्\u200dषैः᳚ पुनाहि मा ॥'), (1688, 'येन॑ दे॒वा अपु॑नत ।\nयेनापो॑ दि॒व्यङ्कशः॑ ।\nतेन॑ दि॒व्येन॒ ब्रह्म॑णा ।\nइ॒दम्ब्रह्म॑ पुनीमहे ॥'), (1691, 'यः पा॑वमा॒नीर॒द्ध्येति॑ ।\nऋषि॑भि॒स्सम्भृ॑त॒ग्ं॒ रसम्᳚ ।\nसर्व॒ग्ं॒ स पू॒तम॑श्नाति ।\nस्व॒दि॒तम्मा॑त॒रिश्व॑ना ॥'), (1694, 'पा॒व॒मा॒नीर्यो अ॒ध्येति॑ ।\nऋषि॑भि॒स्सम्भृ॑त॒ग्ं॒ रसम्᳚ ।\nतस्मै॒ सर॑स्वती दुहे ।\nख्\u200dषी॒रꣳ स॒र्पिर्मधू॑द॒कम् ॥'), (1697, 'पा॒व॒मा॒नीस्स्व॒स्त्यय॑नीः ।\nसु॒दुघा॒हि पय॑स्वतीः ।\nऋषि॑भि॒स्सम्भृ॑तो॒ रसः॑ ।\nब्रा॒ह्म॒णेष्व॒मृतग्॑ओ हि॒तम् ॥'), (1700, 'पा॒व॒मा॒नीर्दि॑शन्तु नः ।\nइ॒मं लो॒कमथो॑ अ॒मुम् ।\nकामा॒न्\u200dथ्सम॑र्धयन्तु नः ।\nदे॒वी\u200dर्दे॒वैस्स॒माभृ॑ताः ॥'), (1703, 'पा॒व॒मा॒नीस्स्व॒स्त्यय॑नीः ।\nसु॒दुघा॒हि घृ॑त॒श्चुतः॑ ।\nऋषि॑भि॒स्सम्भृ॑तो॒ रसः॑ ।\nब्रा॒ह्म॒णेष्व॒मृतग्॑ओ हि॒तम् ॥'), (1706, 'येन॑ दे॒वाः प॒वित्रे॑ण ।\nआ॒त्मान॑म्पु॒नते॒ सदा᳚ ।\nतेन॑ स॒हस्र॑धारेण ।\nपा॒व॒मा॒न्यः पु॑नन्तु मा ॥'), (1709, 'प्रा॒जा॒प॒त्यम्प॒वित्रम्᳚ ।\nश॒तोद्या॑मꣳ हिर॒ण्मयम्᳚ ।\nतेन॑ ब्रह्म॒ विदो॑ व॒यम् ।\nपू॒तम्ब्रह्म॑ पुनीमहे ॥'), (1712, 'इन्द्र॑स्सुनी॒ती स॒हमा॑ पुनातु ।\nसोम॑स्स्व॒स्त्या व॑रुणस्स॒मीच्या᳚ ।\nय॒मो राजा᳚ प्रमृ॒णाभिः॑ पुनातु मा ।\nजा॒तवे॑दा मो॒र्जय॑न्त्या पुनातु ॥')]
+pavs=details('सायणभाष्यम् · पावमानीमन्त्राः',yn(pavref+' · '+cite(1669)+cite(1712))+en('The recitation uses the accented Pavamāna text at taittiriya.com. The selection follows the commentary attributed to Sāyaṇa, through Indraḥ sunītī. Bhaṭṭoji proceeds directly to Drupadād iva.')+''.join(card('पावमान्यः '+cite(idx),t) for idx,t in pav_readings))
+y+=step(3,'पुनर्मार्जनम्',1580,'दधिक्राव्ण इति । पुनरापो हि ष्ठेति तिस्रः । ततो हिरण्यवर्णा इति चतस्रः ।','Sprinkle with Dadhikrāvan. Repeat the three water verses as §1582 expressly directs, then recite the four Hiraṇyavarṇā verses.',dadh+cite(1582)+noon(2)+yn('हिरण्यवर्णाः · चतस्र ऋचः । '+cite(1583)+cite(1586))+''.join(cite(i)+noon(j).replace('त्वच॑ओ मे','त्वचं॑ मे').replace('सर्वाग्॑ओ अ॒ग्नीꣳ','सर्वाँ॑ अ॒ग्नीꣳ') for i,j in zip([1219,1224,1227,1232],range(6,10)))+pavs)
+drup=card('अघमर्षणम् '+cite(1238),'द्रु॒प॒दादि॒वेन्मु॑मुचा॒नः । स्वि॒न्नः स्ना॒त्वी मला॑दिव ।\nपू॒तं प॒वित्रे॑णे॒वाज्य᳚म् । आपः॑ शुन्धन्तु॒ मैन॑सः ॥')
+drup+=en('May the waters cleanse me of guilt, as one slips free of wooden stocks, as bathing removes grime, and as a strainer purifies ghee. The reading āpaḥ śundhantu agrees with §1587 and Taittirīya Brāhmaṇa 2.6.6.')
+drup+=details('श्रीकृष्णपण्डितः · कालातिक्रमे प्रायश्चित्तार्घ्यम्',cite(1264)+cite(1274)+card('सङ्कल्पः','मम कालातिक्रमणदोषपरिहारार्थं प्रायश्चित्तार्घ्यदानपुरःसरमर्घ्यदानं करिष्ये ।')+prana+en('Only if the proper time has passed, precede the usual offerings with the expiatory offering, using Gāyatrī with the utterances and head formula.'))
+drup+=yn('अर्घ्यदानम् · श्रीकृष्णपण्डितोक्तः सङ्ख्याविशेषः । '+cite(1264)+cite(1272))
+drup+=vary(yn('प्रातस्त्रीण्यर्घ्याणि ।')+gay,yn('मध्याह्ने सकृदर्घ्यम् । '+cite(1590))+noon(26),yn('सायं त्रीण्यर्घ्याणि ।')+gay)
+y+=step(4,'अघमर्षणम् · अर्घ्यदानम्',1587,'अघमर्षणं कृत्वा कालानुसारमर्घ्यं दद्यात् । '+cite(1588),'After purification offer water. Śrīkṛṣṇa specifies three offerings with Gāyatrī at dawn and dusk, and one with Haṃsaḥ śuciṣat at midday.',drup)
+tarpa=details('श्रीकृष्णपण्डितः · सन्ध्याङ्गतर्पणम्',yn('प्रदक्षिणानन्तरमाचम्य तर्पणं कुर्यात् । '+cite(1282)+cite(1286)+cite(1288))+vary(ynames('प्रातः','गायत्रीं','ब्राह्मीं'),ynames('माध्याह्निक','सावित्रीं','रौद्रीं'),ynames('सायं','सरस्वतीं','वैष्णवीं'))+en('After circumambulation and ācamana, offer water to each of the four deities for the selected time. The resolve is expanded from the evening model. The spelling Nimṛjī follows this transcription.'))
+circ=card('प्रदक्षिणा '+cite(1259),'असावा॑दि॒त्यो ब्र॒ह्म ।')+tarpa
+circ+=details('श्रीकृष्णपण्डितः · गायत्रीहृदयम्',cite(1311)+card('ओमित्येकाक्षरम् '+cite(1314),'ओमित्येकाक्ष॑रं ब्र॒ह्म । अग्निर्देवता ब्रह्म॑ इत्या॒र्षम् ।\nगायत्रं छन्दं परमात्मं॑ सरू॒पम् । सायुज्यं वि॑नियो॒गम् ॥'))
+circ+=yn('गायत्र्यावाहनम् । '+cite(1593))+noon(20)+details('श्रीकृष्णपण्डितः · जुषस्व मे',ysrc(1324,1326)+en('Bhaṭṭoji explains naḥ. Śrīkṛṣṇa reads me here.'))
+circ+=cite(1594)+noon(21).replace('छन्दर्हीन','छन्दर्षीन')
+circ+=card('ऋष्यादिस्मरणम् · आवाहनस्य उत्तरभागः '+cite(1333)+cite(1716),'गायत्रिया गायत्री छन्दो विश्वामित्र ऋषिः सविता देवता ।\nअग्निर्मुखं ब्रह्मा शिरो विष्णुर्हृदयꣳ रुद्रः शिखा पृथिवी योनिः ।\nप्राणापानव्यानोदानसमाना सप्राणा श्वेतवर्णा साङ्ख्यायनसगोत्रा गायत्री चतुर्विꣳशत्यक्षरा त्रिपदा॑ षट्कु॒क्षिः॒ पञ्चशीर्षोपनयने वि॑नियो॒गः॒ ॥')
+circ+=en('The sun is Brahman. Invoke Gāyatrī, Sāvitrī, Sarasvatī, the seers of the metres and Śrī. The continuation names Viśvāmitra as seer, Gāyatrī as metre and Savitṛ as deity, and describes the twenty-four syllables and three feet.')
+circ+=yn('त्रिः प्राणायामं कुर्यात् । '+cite(1596)+cite(1597))+prana+yn('ततो गायत्रीं जपेत् । '+cite(1598))
+circ+=details('आपस्तम्बीयानां जपसङ्कल्पः · श्रीकृष्णपण्डितः',cite(1391)+yn('सङ्ख्यानुसारमन्यतमः सङ्कल्पः ।')+''.join(card('जपः','ममोपात्तदुरितक्षयार्थं गायत्रीजपं '+t+' करिष्ये ।') for t in ('शतवारं','सहस्रवारं','अपरिमितवारं')))
+y+=step(5,'प्रदक्षिणा · आवाहनम् · जपः',1592,'प्रदक्षिणं कृत्वा गायत्रीमावाहयेत् ।','Circumambulate, invoke Gāyatrī, perform prāṇāyāma three times and then repeat Gāyatrī.',circ+gay)
+mit=card('मित्रस्य '+cite(1456)+cite(1600),'मि॒त्रस्य॑ चर्षणी॒धृतः॒ श्रवो॑ दे॒वस्य॑ सान॒सिम् ।\nस॒त्यं चि॒त्रश्र॑वस्तमम् ॥')+cite(1601)+take('morning',19)+cite(1602)+take('morning',20)
+vr=card('यच्चिद्धि '+cite(1615),'यच्चि॒द्धि ते॒ विशो॑ यथा॒ प्र दे॑व वरुण व्र॒तम् ।\nमि॒नी॒मसि॒ द्यवि॑द्यवि ॥')
+vr+=card('यत्किञ्च '+cite(1616),'यत्किञ्चे॒दं व॑रुण॒ दैव्ये॒ जने॑ऽभिद्रो॒हं म॑नु॒ष्या᳚श्चरा॑मसि ।\nअचि॑त्ती॒ यत्तव॒ धर्मा॑ युयोपि॒म मा न॒स्तस्मा॒देन॑सो देव रीरिषः ॥')
+vr+=card('कितवासः '+cite(1617),'कि॒त॒वासो॒ यद्रि॑रि॒पुर्न दी॒वि यद्वा॑ घा स॒त्यमु॒त यन्न वि॒द्म ।\nसर्वा॒ ता वि ष्य॑ शिथि॒रेव॑ दे॒वाथा॑ ते स्याम वरुण प्रि॒यासः॑ ॥')
+vr+=en('Varuṇa, whatever law we break day by day, whatever wrong we commit knowingly or unwittingly, do not harm us for it. Loosen all those bonds, so that we may be dear to you.')
+morningY=yn('मैत्रोपस्थानम् ।')+mit+details('सायणभाष्यम् · प्रातरेव वारुण्यस्तिस्र ऋचः',cite(1722)+cite(1723)+cite(1724)+vr+yn('यां सदा इति मन्त्रः श्रीकृष्णपण्डितपाठेऽपि दृश्यते । सकृदेव पठनीयः ।')+'<div class="yFirstPrayer">'+ysrc(1501,1503)+'</div>'+cite(1725))
+sunY=yn('माध्याह्निकम् · ऊर्ध्वबाहुः सूर्यमुपतिष्ठेत । '+cite(1605))+card('आ सत्येन '+cite(1606),'आ स॒त्येन॒ रज॑सा॒ वर्त॑मानो निवे॒शय॑न्न॒मृतं॒ मर्त्यं॑ च ।\nहि॒र॒ण्यये॑न सवि॒ता रथे॒नाऽऽदे॒वो या॑ति॒ भुव॑ना वि॒पश्य॑न् ॥')
+sunY+=''.join(cite(i)+noon(j) for i,j in [(1608,23),(1609,24),(1610,25)])
+sunY+=card('तच्चक्षुः '+cite(1611)+cite(1482),'तच्चक्षु॑र्दे॒वहि॑तं पु॒रस्ता᳚च्छु॒क्रमु॒च्चर॑त् ।\n'+''.join(w+' श॒रदः॑ '+('श॒तꣳ' if w=='भवा॑म' else 'श॒तम्')+'\n' for w in ['पश्ये॑म','जीवे॑म','नन्दा॑म','मोदा॑म','भवा॑म','शृ॒णवा॑म','प्रब्र॑वाम','अजी॑ताः स्याम'])+'ज्योक्च॒ सूर्यं॑ दृ॒शे ॥')
+sunY+=card('य उदगात् · श्रीकृष्णपण्डितः '+cite(1484)+cite(1486),'य उद॑गान्मह॒तोऽर्णवा᳚द्वि॒भ्राज॑मानः सरि॒रस्य॒ मध्या॒त्स मा॑ वृष॒भो लो॑हिता॒क्षः सूर्यो॑ विप॒श्चिन्मन॑सा पुनातु ॥')
+sunY+=en('May we see, live, rejoice, delight, thrive, hear, speak and remain undefeated for a hundred autumns. May we long behold the sun. May the radiant, wise sun rising from the great waters purify me. The ending includes sūryam from Taittirīya Āraṇyaka 4.42. Śrīkṛṣṇa supplies the following prayer.')
+agniY=card('त्वं नो अग्ने '+cite(1757),'त्वं नो॑ अग्ने॒ वरु॑णस्य वि॒द्वान्दे॒वस्य॒ हेडोऽव॑ यासिसीष्ठाः ।\nयजि॑ष्ठो॒ वह्नि॑तमः॒ शोशु॑चानो॒ विश्वा॒ द्वेषा॑ꣳसि॒ प्र मु॑मुग्ध्य॒स्मत् ॥')
+agniY+=card('स त्वं नो अग्ने '+cite(1760),'स त्वं नो॑ अग्नेऽव॒मो भ॑वो॒ती नेदि॑ष्ठो अ॒स्या उ॒षसो॒ व्यु॑ष्टौ ।\nअव॑ यक्ष्व नो॒ वरु॑ण॒ꣳ॒ ररा॑णो वी॒हि मृ॑डी॒कꣳ सु॒हवो॑ न एधि ॥')
+agniY+=en('Agni, avert Varuṇa’s displeasure and release us from all hostility. Be close to us with protection at dawn, win Varuṇa’s favour and respond kindly to our call.')
+evenY=yn('वारुणोपस्थानम् । '+cite(1612))+take('evening',18)+cite(1614)+take('evening',19)+details('सायणभाष्यम् · अग्निवरुणौ · ऋग्द्वयम्',agniY+cite(1763))+vr
+morningY+=en('Mitra sustains the peoples, watches over them without blinking and protects the mortal who honours his ordinance. The first verse reads śravas and satyam here.')
+sunY+=en('Savitṛ comes in his golden chariot, surveying the worlds. We rise above darkness to the highest light. The rays lift the sun into view, the eye of Mitra, Varuṇa and Agni, the self of all that moves and stands still.')
+evenY=evenY.replace(take('evening',19),take('evening',19)+en('Hear my call, Varuṇa, and be gracious today. I approach you with reverence, asking that you spare our life.'))
+y+=step(6,'सूर्योपस्थानम्',1599,'ततः सूर्योपस्थानं कुर्यात् ।','Address Mitra at dawn, raise the arms for the solar verses at midday, and address Varuṇa at dusk. The extra readings in the Sāyaṇa commentary are marked separately.',vary(morningY,sunY,evenY))
+directions=yn('सप्त दिशः · मुनिवन्दनम् । '+cite(1488)+cite(1489))+''.join(noon(i) for i in range(31,39)).replace('नमः॑ ॥','नमो॒').replace('।नमो',' ।\nनमो')
+directions+=en('Salute the deities of the east, south, west, north, above, below and the intermediate directions, then the sages between the Gaṅgā and Yamunā. Read the cards continuously.')
+directions+=details('प्रयोगान्तरम् · सन्ध्यादिवन्दनम्',yn('प्रचलितः पाठः ।')+''.join(noon(i) for i in range(39,44))+en('These conventional salutations are supplied separately. Bhaṭṭoji gives only the opening of the directional sequence.'))
+directions+=details('श्रीकृष्णपण्डितः · कामोऽकार्षीत् · वासुदेववन्दनम् · यां सदा',yset(1494,1495)+card('पञ्चभूतवन्दनम् · पदविस्तारः '+cite(1497),'या पृथिवी या आपो यत्तेजो यो वायुर्यदाकाशम् । तेभ्यः पञ्चभूतेभ्यो नमोऽस्तु ।')+card('वासुदेववन्दनम्','ॐ नमो भगवते वासुदेवाय ।')+'<div class="ySecondPrayer">'+ysrc(1501,1503)+'</div>'+en('Homage to desire and anger, to the five elements and to Vāsudeva. May Sandhyā, honoured morning and evening by all beings, protect me. The five-element salutation is expanded from the explanation at §1497.'))
+directions+=card('गायत्रीविसर्जनम् '+cite(1604)+cite(1505),'उ॒त्तमे॑ शिख॑रे जा॒ते॒ भू॒म्यां प॑र्वत॒मूर्ध॑नि ।\nब्रा॒ह्मणे᳚भ्योऽभ्य॑नुज्ञा॒ता॒ ग॒च्छ दे॑वि य॒थासु॑खम् ॥')
+directions+=en('Born on the highest peak, on the mountain summit upon earth, go at your pleasure, O goddess, with the leave of the Brāhmaṇas. Śrīkṛṣṇa marks this as the end of Sandhyā proper.')
+directions+=details('पाठान्तरम् · उत्तमे शिखरे देवि · स्तुतो मया',noon(27)+en('An alternative dismissal from the existing Taittirīya collection. The main reading follows §§1505 and 1730.'))
+directions+=vary(details('सायणभाष्यम् · स्तुतो मया · घृणिः सूर्यः · वषट्ते',yset(1733,1736,1739).replace('वर्ध॑न्तुत्वा सुष्टृ॒तयो॒','वर्ध॑न्तु त्वा सुष्टु॒तयो॒')+cite(1742)),'','')
+directions+=details('श्रीकृष्णपण्डितः · विसर्जनानन्तरम्',cite(1507)+ysrc(1510)+card('केशववन्दनम् '+cite(1513)+cite(600),'आकाशात्पतितं तोयं यथा गच्छति सागरम् ।\nसर्वदेवनमस्कारः केशवं प्रति गच्छति ॥')+card('आशीर्वचनम् '+cite(603),'चतुःसागरपर्यन्तं गोब्राह्मणेभ्यः शुभं भवतु ।')+yn('स्वप्रवरगोत्रनामान्युक्त्वा यथासम्प्रदायमभिवादयेत् । '+cite(1515))+en('Invoke Heaven and Earth for protection. As rain reaches the ocean, homage to all the gods reaches Keśava. Wish well to cows and Brāhmaṇas everywhere. The two openings in §1513 are completed from §§600 and 603. Follow your own lineage for the personal greeting.'))
+y+=step(7,'दिग्वन्दनम् · विसर्जनम्',1603,'दिशो मुनींश्च नमस्कृत्य गायत्रीं विसर्जयेत् ।','Śrīkṛṣṇa explicitly prescribes the directions at all three times. The common dismissal here follows the order Bhaṭṭoji gives after the morning verses.',directions)+'</div>'
 s.select_one('#sbs h2').insert_after(el(details('तैत्तिरीयप्रयोगः · भट्टोजिदीक्षितः',y,'yguide')))
 r='<section class="panel school" id="rig"><h2>बह्वृचसन्ध्याप्रयोगः</h2><p>सन्ध्यामन्त्रवृत्तिः · अध्ययनपाठः　'+cite(620)+'　'+cite(14,'मन्त्रार्थदीपिका')+'　'+cite(355,'पद्धतिभाष्यम्')+'</p>'+choice('r')
 r+=en('Working sequence based on the third Bahvṛca text, attributed to Madhvācārya in the collection. It gives a detailed morning account and a shorter midday account. Shared steps at other times are editorial cross-references. The evening Varuṇa pair and four morning Mitra verses come from Khaṇḍarāja. For the non-Ṛgvedic formulas, follow your own tradition. Any Taittirīya parallels below are for comparison only.')
@@ -236,6 +312,11 @@ for k,ident in [('r','rig'),('y','bhatta')]:
  sel=s.select_one('#'+k+'time')
  sel.parent.insert_after(el(f'''<div class="schoolprint"><button type="button" onclick="printSchool('{ident}','{k}')">मुद्रणम् · Print / PDF</button><label><input id="{k}en" type="checkbox"> English</label></div>'''))
 s.head.append(el('''<style>
+#bhatta .mantra p{white-space:pre-line;overflow-wrap:anywhere}
+#bhatta .schoolprint{flex-wrap:wrap}
+#bhatta .step{overflow-wrap:anywhere}
+#bhatta .step details summary{line-height:1.65}
+#bhatta:has([data-hour=m]:not([hidden]) details[open]>.yFirstPrayer) .ySecondPrayer{display:none}
 .schoolprint{display:flex;align-items:center;gap:1em;margin:14px 0}
 .schoolprint label{margin:0}
 .schoolprint input{width:auto}
@@ -254,6 +335,7 @@ function printSchool(id,k){
  copy.querySelectorAll('#rigDik').forEach(t=>t.parentElement.remove());
  copy.querySelectorAll('[id]').forEach(t=>t.removeAttribute('id'));
  copy.querySelectorAll('[hidden],button').forEach(t=>t.remove());
+ if(id==='bhatta' && copy.querySelector('.yFirstPrayer')?.closest('details')?.open) copy.querySelector('.ySecondPrayer')?.remove();
  copy.querySelectorAll('details').forEach(d=>{
  if(d.classList.contains('en-translation')&&document.getElementById(k+'en').checked)d.open=true;
  else if(!d.open || d.classList.contains('en-translation'))d.remove();
