@@ -1,0 +1,72 @@
+@font-face{font-family:Eczar;src:url(Eczar_700Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Serif Devanagari";src:local("Noto Serif Devanagari"),url(NotoSerifDevanagari-Regular.ttf);font-display:swap}
+@media screen{
+:root{--bg:#fbf5e7;--paper:#fffbf1;--ink:#302a23;--line:#d6c49f;--green:#173f49;--maroon:#872f1f;--muted:#70604b;--title:Eczar,serif;--text:Georgia,"Noto Serif Devanagari",serif}
+body{background:var(--bg);font:17px/1.65 var(--text)}
+body:before{content:"";display:block;height:12px;background:url(band.svg) center/31px 12px}
+body header{background:#fbf1d9;position:relative;text-align:center;padding:18px 0 19px;color:var(--maroon);border-bottom:3px double #b58748}
+header:before,header:after{position:absolute;content:"";inset:0 auto 9px 2%;width:min(28%,390px);background:url(pond.svg) left bottom/contain no-repeat}
+header:after{left:auto;right:2%;transform:scaleX(-1)}
+header svg{display:block;margin:auto}
+body header h1{font:700 clamp(2.55rem,5vw,4.65rem)/1.28 var(--title);margin:8px 0 0}
+body header p{margin:auto;font:clamp(1rem,1.45vw,1.28rem)/1.65 var(--text);color:#183c43}
+header div{display:flex;align-items:center;justify-content:center;gap:12px;color:#8d4826;font-size:1rem;margin-top:5px}
+header div:before,header div:after{content:"";width:45px;border-top:1px solid #b58748}
+main{padding:0 24px 40px;max-width:1190px}
+main nav{background:#183f48;box-shadow:0 0 0 100vmax #183f48;clip-path:inset(0 -100vmax);padding:0;gap:0;justify-content:space-evenly}
+main nav button,main nav button.active{border:none;border-radius:0;font:1.04rem/1.5 var(--text);background:none;padding:15px 9px;color:#fff6df}
+main nav button.active,main nav button:hover{background:#10303a;color:#ffdb93;box-shadow:inset 0 -3px #daa250}
+nav button:focus-visible{outline:2px solid white;outline-offset:-4px}
+.meta,.meta .recite-toolbar{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:8px 0}
+.meta details,.meta .recite-toolbar{background:none;margin:0;border:0;padding:0}
+.meta .recite-toolbar{margin-left:auto;gap:8px}
+.meta summary,.meta summary.sanskrit,.meta .quiet{font:1rem/1.7 var(--text);color:#704228;margin:0}
+.meta button{font:1rem Georgia;padding:5px 9px;border:1px solid #bc9865;border-radius:2px;background:transparent}
+.meta:has(details[open]){display:block}.meta:has(details[open])>*{margin:10px 0}
+main h2{text-align:center;font:700 clamp(1.4rem,2.5vw,2rem)/1.45 var(--title);margin:30px auto 16px}
+main :is(.card,.sect,.step,.mantra,details,select,input,button,.rishyadi-step-note){border-radius:1px;box-shadow:none}
+main .toolbar,.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 15px;border:0;background:transparent;gap:20px;align-items:start}
+.choices{grid-template-columns:1fr 1fr}
+main .choices .card{padding:0;margin:0;background:none;border:0}
+main label,main .choices label.sanskrit{font:1.02rem/1.7 var(--text);color:var(--maroon)}
+main select,main input{background:var(--paper);border-color:#c7ad7d;font:1rem/1.7 var(--text)}
+main .sect,main .step{padding:24px clamp(18px,4vw,62px);border:1px solid var(--line);border-top:3px double #b98c53;margin:22px auto}
+main .sect>h3,main .step>b.sanskrit{font:700 1.5rem/1.6 var(--title);color:var(--maroon)}
+main .sect>h3{text-align:center;background:none;margin:0 auto 15px;border:0}
+main .sect>h3:before,main .sect>h3:after{content:" ◆ ";font:14px serif;color:#b17a33;vertical-align:middle}
+main .badge{background:none;color:#976125;font:1.2rem Georgia;border-right:1px solid #b98c53;border-radius:0;padding:0 10px 0 0;margin-right:8px}
+main .mantra.ritual-mantra{border:0;border-block:1px solid #ddc8a4;background:#fbf3df;padding:20px}
+main .ritual-mantra .eyebrow,main .mantra .eyebrow{color:#78472a;letter-spacing:normal;text-transform:none}
+main .en-translation{background:#f2efe2}
+main .print-toolbar{background:none;border:1px solid var(--line)}
+main #printPrayoga{background:var(--green);color:white}
+main .srmb{border:0}
+main .srmb+.srmb{border-top:1px solid #e9dec7;padding-top:14px}
+@media(max-width:1050px){
+main nav{justify-content:start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#d4ad6e #183f48}
+main nav button{flex-shrink:0}
+.meta{flex-wrap:wrap;gap:7px 16px}
+}
+@media(max-width:760px){
+body header{padding:10px 0 12px}
+header svg{width:78px}header:before,header:after{width:20%;bottom:auto;top:9px;height:76px}
+body header h1{font-size:clamp(1.85rem,8vw,2.7rem);margin-top:6px}
+body header p{font-size:.94rem}header div{font-size:.88rem}
+main{padding:0 12px 26px}
+main nav button{font-size:1rem;padding:12px}
+.meta{display:block}.meta .recite-toolbar{justify-content:start;margin-top:6px}
+.meta summary,.meta summary.sanskrit{font-size:.94rem;line-height:2.15}
+main h2{margin-top:20px}
+main .toolbar,.choices{grid-template-columns:100%;gap:10px}
+main .sect,main .step{padding:16px 12px}
+main .mantra.ritual-mantra{padding:13px 10px}
+main .sect>h3,main .step>b.sanskrit{font-size:1.25rem}
+}
+}
+@media screen{
+#sourceBody,#source>.quiet{max-width:990px;margin-inline:auto}
+main #source .toolbar{max-width:990px;margin-inline:auto}
+main .timepanel{max-width:990px;margin-inline:auto}
+main .meta details:not([open]){padding:0!important;margin:0!important}
+main .meta .recite-toolbar{margin-block:0;padding:0}
+}

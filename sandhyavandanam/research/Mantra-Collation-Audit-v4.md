@@ -38,15 +38,12 @@
 
 ### First priority: essential daily recitation
 
-- **मित्रस्य चर्षणीधृतः**: first of three morning Mitra verses, not yet inserted in full.
 - **तच्चक्षुर्देव हितम्**: midday solar upasthāna, full verse with accurate Taittirīya accents needed.
 - **य उदगात्**: midday solar upasthāna, full verse with accents needed.
 - **यच्चिद्धि ते**, **यत्किं चेदम्**, **कितवासः**: three evening Varuṇa verses, with a secure single-source context and accents needed.
 - **द्रुपदादिव**: water-expulsion rite, expanded recitation needed.
 - **ओमापो ज्योति … सुवरोम्**: restoration of light / Gāyatrī śiras-mantra, full text must be verified.
 - **ॐ अपक्रामन्तु भूता … समारभे**: warding-away formula, source to verify before expansion.
-- **ॐ अन्तश्चरति भूतेषु …**: two-mantra ātmopasthāna sequence, full text to verify.
-- **नमः प्राच्यै दिशे …** and the remaining directions, plus **नमो गङ्गायमुनयोः**, full school-specific sequence to collate.
 
 ### Second priority: detailed sections, alternative and composite sequences
 

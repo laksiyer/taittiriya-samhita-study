@@ -1,56 +1,79 @@
-# सन्ध्यावन्दनाध्ययनम् | Comparative Study Portal v5
+# Sandhyāvandanam v17
 
-## Open and inspect
+In अथर्ववेदः, choose a mantra from मन्त्रसङ्ग्रहः or open the complete Pariśiṣṭa. The Śaunaka text remains a working study edition. The original accented IAST is available separately from the unaccented Devanāgarī.
+Keep the art folder alongside index.html. It supplies the original haṃsa and lotus drawings, textile border and offline fonts. The design is screen-only. On phones, swipe the navigation bar sideways to see the other Vedas.
 
-Unzip, then open `sandhyavandanam/index.html` in a modern browser. In **प्रयोगः**, choose morning/noon/evening. Use **A− / A+** to adjust the Devanāgarī recitation size, especially on a phone. Sanskrit is always visible; English explanations are opt-in. The acknowledgment to Brahmaśrī Narendra Kapre is collapsed by default and remains a draft for teacher review.
+Extract the archive and open sandhyavandanam/index.html. Select प्रयोगः and choose the time. For print or PDF use विस्तृतप्रयोगः. English is optional.
 
-## What's new in v5
+Each closing sequence includes seven directions, the sages, expanded salutations, Kāma and Manyu, teachers, parents and remembrance of Viṣṇu. The four named salutations follow the separate Yajurveda manual linked there. Gopīnātha gives the shorter form. The Samuccaya prescribes the directions at all three times. The placement after the midday worship of the Self is editorial. At dawn and dusk the midday Self passage is optional. The checked transcription is unchanged.
 
-- **Krishna Sanskrit** is the preferred font for Vedic chanting text and Sanskrit reading, reflecting the prior Vedic-svara website design. It is used when installed locally; Noto Serif Devanagari and Nirmala UI remain fallbacks. Font binaries are not included in this package. On phones without Krishna Sanskrit, the fallback font is used.
+Review the accents with your teacher, particularly the combined readings for the sages. Earlier editorial notes below describe prior releases.
 
-## Changes retained from v4
+# Sandhyāvandanam Comparative Study Portal v11
 
-- Larger, responsive Vedic mantra cards, with room for accent marks and improved contrast.
-- Different muted ochre styling for non-Vedic Sanskrit ślokas and prayers that are recited, not merely quoted.
-- Five full non-Vedic verses shown as separate recitation cards within relevant steps and in the mantra library, including **ॐ पृथ्वि त्वया धृता लोका ...**.
-- An expandable **मन्त्रसम्पूर्तिसूची** audit showing which mantra quotations are supplied and which still await textual collation. Also saved as `sandhyavandanam/research/Mantra-Collation-Audit-v4.md`.
-- Rebuildable scripts in `tools/`.
-- Entire comparative portal from v3 preserved (Taittirīya, Atharvaveda Śaunaka working material, Ṛgveda and Sāmaveda research sections, comparative register).
+## Open the site
 
-## Scholarly completeness
+Extract the ZIP and open `sandhyavandanam/index.html` in a browser. Select **प्रयोगः → माध्याह्निकम् → पुनर्मार्जनम्** to see the newly integrated Gopīnātha / *Sandhyābhāṣyasamuccaya* comparison. Change **प्रयोगपाठस्य विस्तारः** between:
 
-**Do not treat the 17 Vedic expansions as a complete recitation edition.** The mantras in the catalogue have links to their electronic textual witnesses, but some anuvāka groups are only partly displayed. Other frequently chanted mantras, such as the first Mitra verse, two midday solar verses and three additional evening Varuṇa verses, still need exact accented collation. The catalog does not normalize or overwrite the print-checked Sanskrit text. The सुलभपाठः remains a readability view, not true philological padaccheda.
+- **विस्तृतप्रयोगः**: source-based working mantra text (default).
+- **मूलग्रन्थानुसारः**: original Gopīnātha instructions without the expanded recitation group.
+- **तुलनात्मकाध्ययनम्**: Gopīnātha plus Samuccaya interpretive and source notes.
+
+The four **हिरण्यवर्णाः** verses and seven **selected** Pāvamānī passages in the new panel are unaccented working transcriptions, **not approved svara recitation texts**. The Pāvamānī selection is not yet shown to be the full anuvāka. Earlier accented mantra cards are retained and identified separately.
+
+The source file `sandhyavandanam/sources/SRM-Sandhya-Print-Checked.md` is unchanged. The Sanskrit acknowledgment is collapsed by default pending Kapreji's review.
+
+## For review with Brahmaśrī Narendra Kapre
+
+Start with `sandhyavandanam/research/Kapreji-Review-v11.md`. This explains exactly what was changed and highlights specific textual and procedural questions requiring his judgment. The site is **a working scholarly study edition**, not a fully certified recitation manual.
+
+## Printing
+
+Select the intended Sandhyā, then use **Print / Save as PDF** to print only that procedure. Check browser print preview for Vedic typography. Toggle optional English using the checkbox. A browser's Save as PDF option creates the PDF locally; this ZIP does not contain finished PDF booklets.
+
+## Version 11 changes
+
+- Source-aware Gopīnātha / Samuccaya integration of the Hiraṇyavarṇā and Pāvamānī materials at the detailed midday punarmārjana step.
+- Working text of four Hiraṇyavarṇā verses and seven selected Pāvamānī passages, with textual witness links and visible accent-verification caution.
+- Three functioning presentation modes, with Sanskrit-first layout and optional English.
+- Dedicated review checklist for Kapreji.
+- Existing other Veda sections, mobile mantra styling, source register, collapsed acknowledgment and printable procedure feature retained.
 
 ## Rebuild
 
-Run from the extracted project directory:
+Run `python tools/build_portal.py` from the extracted directory. Python dependencies: `mistune` (used by portal renderer); the v11 integration itself uses Python standard library. Do not edit the generated HTML only, since it will be replaced when rebuilding.
 
-    python tools/build_portal.py
+## Main sources
 
-Python dependencies: `mistune` (Markdown rendering) and Python standard library. Editing `sandhyavandanam/index.html` by hand is not persistent across rebuilds. Update `tools/build_sandhya.py` / `tools/build_portal.py` and the source files instead.
+- Gopīnātha Dīkṣita, *Saṃskāraratnamālā*, part 1, fourth prakaraṇa, supplied print-checked transcription.
+- *Sandhyābhāṣyasamuccaya*, Ānandāśrama Sanskrit Series 40 (1899); [digital rendering by Viśvāsa Vāsuki](https://vishvasa.github.io/purANam/prakIrNam_kAvyam/padyam/stotrANi/sandhyAbhAShyasamuchchayaH/).
+- [Taittirīya Saṃhitā 5.6.1](https://yajurveda.sanatana.in/ts/anuvaka/5/6/1/).
+- [Taittirīya Brāhmaṇa 1.4](https://taittiriya.com/brahmana/ashtaka_1_prapathaka_4).
 
 ## GitHub integration
 
-Back up the existing repository `sandhyavandanam` folder first. Compare the generated files with the existing site instead of deleting existing folders. The external main project `build.py` might regenerate this page and overwrite it. This ZIP has **not been published** to GitHub Pages.
+This package is not deployed. Back up or compare with the repository's current `sandhyavandanam` before merging. The larger repository `build.py` may overwrite this page; adapt integration rather than blindly replacing the older site.
 
-## Primary sources
+## Version 12 (accented Hiraṇyavarṇā and selected Pāvamānī verses)
 
-- SRM chapter source and print-collated editor file (unchanged bytes): `sandhyavandanam/sources/SRM-Sandhya-Print-Checked.md`
-- [Taittirīya textual collection](https://taittiriya.com)
-- [Mahanarayana Upanishad with accents](https://sanskritdocuments.org/doc_upanishhat/mahAnArAyaNopaniShatsasvarA.html)
-- Atharvavedapariśiṣṭa 41 and comparative research sources, retained under `sandhyavandanam/sources` and `sandhyavandanam/research`.
+The four Hiraṇyavarṇā cards and seven selected Pāvamānī cards within the Taittirīya Madhyāhnika → Punarmārjana source-comparison section now carry Vedic accents transcribed from https://taittiriya.com/suktani/pavamana_suktam.html (TS 5.6.1; TB 1.4.8). The site's original print-checked Saṃskāraratnamālā source is unchanged. This is **not** a replacement for the entire Pāvamānī anuvāka. The source's distinctive phonetic/Unicode glyphs have intentionally not been normalized. Sanskrit-first mobile and print styling are preserved.
 
+For reproducible regeneration run `python tools/build_portal.py`. It calls `tools/accent_pavamana_v12.py` after the v11 integration. The original v11 comparison generator still contains the unaccented staging text, but the v12 post-build step automatically replaces those specific cards with the cited accented witness.
 
-## Version 6: print and save a prayoga as PDF
+## Version 13: ऋष्यादिस्मरणम् → विनियोगः → मन्त्रपाठः
 
-In `sandhyavandanam/index.html`, choose the **प्रयोगः** tab and select **प्रातःसन्ध्या**, **माध्याह्निकम्**, or **सायंसन्ध्या**. Choose whether to **Include English translation and explanation**, then click **Print / Save as PDF**. In your browser's print dialog choose **Save as PDF**, or a physical printer. Only the selected procedure is printed; the site navigation and other tabs are omitted. The print layout is optimized for A4, and can also be scaled to US Letter. Vedic signs depend on an installed Devanāgarī font with good Vedic support; inspect the print preview before saving. The PDF is produced locally by your browser (the website has no external PDF service).
+The recitation view presents **Gopīnātha Dīkṣita's classifications before the corresponding mantra group**. In माध्याह्निकम् → पुनर्मार्जनम्, the Hiraṇyavarṇā and selected Pāvamānī groups have separate readable Sanskrit classifications and compact ṛṣi/devatā/chandas summaries. They are followed by **सर्वेषां मार्जने विनियोगः ।** and then the large accented mantra cards. The form is an editorial reordering of the same source classifications, not a separately attested recitation formula.
 
-The print feature is maintained in `tools/add_print.py` and is called by `tools/build_portal.py` so it persists after rebuilds. This is a source-based *study printout*, not a fully collated authoritative ritual manual; incompletely expanded mantras remain as such.
+The long print-checked Gopīnātha paragraph remains intact and is available in **गोपीनाथदीक्षितस्य सम्पूर्णं मूलवचनम्**. Other selected mantra steps in all three Sandhyās now likewise put attested ṛṣyādi-viniyoga excerpts before the mantra cards. Group assignments are not falsely represented as one metre per verse; the Pāvamānī list remains a selected subset.
 
-## v7 bibliographic and midday addendum
+The original source markdown has not been changed. Existing print/PDF, mobile typography, optional English, collapsed acknowledgments and cross-Veda study panels are retained. Full, verse-by-verse vinayoga coverage is not yet complete for every abbreviated mantra, and Kapreji's ritual review is still recommended.
 
-Added four attributed Viśvāsa Vāsuki resources to the comparative portal and source register. Added a clearly labeled comparative note to the midday procedure about directional salutations in Brahmakarmasamuccaya. The print-verified SRM source is unchanged. The expanded directional chanting cards remain to be collated against an authoritative Taittirīya witness, including svaras.
+**Rebuild:** `python tools/build_portal.py` runs the new `rishyadi_recitation_v13.py` after accent collation. Do not modify only the generated HTML or a rebuild will erase the modifications.
 
-## v8 correction: repeated Āpo hi ṣṭhā cards in midday mārjana
+## Version 14: पावमानीमन्त्राः and three-time पुनर्मार्जनम्
 
-Corrected two alternative mārjana instructions (पादान्तमार्जनविकल्पः and मार्जनस्य स्थानभेदः) so they no longer repeat the full Āpo hi ṣṭhā mantra card. These are alternative ways to apply the same initial sprinkling, not additional recitations. The mantra remains visible in प्रथममार्जनम् and again in the distinct पुनर्मार्जनम् step. The standalone mantra library intentionally retains its own catalog copy. No original SRM text, Vedic marks, or printed-source transcription was modified. Rebuild source updated in `tools/build_sandhya.py`.
+The chanting heading is now simply **पावमानीमन्त्राः**, without the editorial expression चयनितः कार्यपाठः. The **four accented Hiraṇyavarṇā** and **seven currently collated accented Pāvamānī** passages are now displayed in the morning, midday and evening prayoga views, each with Gopīnātha's ṛṣyādi and viniyoga introductions. Morning and evening show the recitation as **पूर्ववद्विस्तारः**, anchored to Gopīnātha's wording **पुनः प्रणवव्याहृतिगायत्र्याद्यैर्मार्जयित्वा**. It is not presented as an additional mārjana rite.
+
+**Caution:** The seven displayed Pāvamānī verses have not been proved to comprise the complete anuvāka. The scholarly note retains this qualification. Alternative sprinkling distributions are not cumulative requirements. Teachers should confirm the full school-specific recitation sequence. Source Sanskrit is unchanged.
+
+**Build:** `python tools/build_portal.py` now runs `tools/punarmarjana_all_times_v14.py` last. Do not modify generated HTML alone. The printable prayogas use these same study cards. No site has been published.

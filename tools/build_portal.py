@@ -58,3 +58,19 @@ print('Integrated site:',page,'bytes:',page.stat().st_size)
 # Preserve the print-ready prayoga feature when regenerating the portal.
 from add_print import apply_print
 apply_print(page)
+
+# v11 source-aware samuccaya integration, applied last, including printable page.
+import subprocess
+subprocess.run(['python',str(ROOT/'tools'/'integrate_samuccaya_v11.py')],check=True)
+
+# v12: reapply accented witnesses to the v11 recitation cards after rebuild.
+subprocess.run(['python',str(ROOT/'tools'/'accent_pavamana_v12.py')],check=True)
+
+# v13: recitation-first ṛṣyādi / viniyoga before related mantra groups.
+subprocess.run(['python',str(ROOT/'tools'/'rishyadi_recitation_v13.py')],check=True)
+
+# v14: display inherited purification mantras in all three times; simple chanting title.
+subprocess.run(['python',str(ROOT/'tools'/'punarmarjana_all_times_v14.py')],check=True)
+subprocess.run(['python',str(ROOT/'tools'/'closing_v15.py')],check=True)
+subprocess.run(['python',str(ROOT/'tools'/'folio.py')],check=True)
+subprocess.run(['python',str(ROOT/'tools'/'atharva.py')],check=True)
