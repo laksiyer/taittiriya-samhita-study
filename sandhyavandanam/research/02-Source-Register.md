@@ -25,3 +25,14 @@ The descriptions below identify the intended **function** of each source. They d
 ## Citation protocol
 
 For each source entry add: **edition used**, **exact page/image**, **relevant source text**, **editorial decision**, and **checked on** date. When quoting Gopīnātha or a Sūtra, do not rely solely on secondary citations.
+
+## Viśvāsa Vāsuki: credited digital resources (accessed 2026-12-22)
+
+Digital organization/transcription and interpretive changes are credited to Viśvāsa Vāsuki. His pages do not replace collation against the underlying textual witness. In particular, his दिग्वन्दनम् page labels मूलम् separately from विश्वास-प्रस्तुतिः, with stated svara revisions.
+
+- [दिग्वन्दनम् (मूलम् / विश्वास-प्रस्तुतिः)](https://vishvasa.github.io/devaH/AryaH/hindukaH/classes/dik/yajuH/namaH_prAchyai/). Accented seven-direction sequence; the source distinguishes its मूलम् from editorial re-accentuation.
+- [ब्रह्मकर्मसमुच्चयः : सन्ध्योपासनविधिः](https://vishvasa.github.io/vedAH_yajuH/taittirIyam/sUtram/baudhAyanaH/gRhyam/paddhatiH/brahma-karma-samuchchayaH/1_AhnikakANDam/09_sandhyopAsanavidhiH/). A complete morning ritual witness with directional salutations and closing invocations.
+- [ब्रह्मकर्मसमुच्चयः : मध्याह्नसन्ध्योपासनविधिः](https://vishvasa.github.io/vedAH_yajuH/taittirIyam/sUtram/baudhAyanaH/gRhyam/paddhatiH/brahma-karma-samuchchayaH/1_AhnikakANDam/16_madhyAhnasandhyopAsanavidhiH/). Midday procedure explicitly directs performance of नमः प्राच्यै दिशे… as in the morning.
+- [सन्ध्याभाष्यसमुच्चयः : अङ्कीयपाठः](https://vishvasa.github.io/purANam/prakIrNam_kAvyam/padyam/stotrANi/sandhyAbhAShyasamuchchayaH/). Digital transcription/organization of the Sandhyā commentary compilation.
+
+The midday Brahmakarmasamuccaya page repeats the directional salutations by cross-reference to the morning procedure. This is a comparative procedural witness, not proof that Gopīnātha’s own midday prescription requires identical expansion.

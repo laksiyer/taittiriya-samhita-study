@@ -46,3 +46,11 @@ Back up the existing repository `sandhyavandanam` folder first. Compare the gene
 In `sandhyavandanam/index.html`, choose the **प्रयोगः** tab and select **प्रातःसन्ध्या**, **माध्याह्निकम्**, or **सायंसन्ध्या**. Choose whether to **Include English translation and explanation**, then click **Print / Save as PDF**. In your browser's print dialog choose **Save as PDF**, or a physical printer. Only the selected procedure is printed; the site navigation and other tabs are omitted. The print layout is optimized for A4, and can also be scaled to US Letter. Vedic signs depend on an installed Devanāgarī font with good Vedic support; inspect the print preview before saving. The PDF is produced locally by your browser (the website has no external PDF service).
 
 The print feature is maintained in `tools/add_print.py` and is called by `tools/build_portal.py` so it persists after rebuilds. This is a source-based *study printout*, not a fully collated authoritative ritual manual; incompletely expanded mantras remain as such.
+
+## v7 bibliographic and midday addendum
+
+Added four attributed Viśvāsa Vāsuki resources to the comparative portal and source register. Added a clearly labeled comparative note to the midday procedure about directional salutations in Brahmakarmasamuccaya. The print-verified SRM source is unchanged. The expanded directional chanting cards remain to be collated against an authoritative Taittirīya witness, including svaras.
+
+## v8 correction: repeated Āpo hi ṣṭhā cards in midday mārjana
+
+Corrected two alternative mārjana instructions (पादान्तमार्जनविकल्पः and मार्जनस्य स्थानभेदः) so they no longer repeat the full Āpo hi ṣṭhā mantra card. These are alternative ways to apply the same initial sprinkling, not additional recitations. The mantra remains visible in प्रथममार्जनम् and again in the distinct पुनर्मार्जनम् step. The standalone mantra library intentionally retains its own catalog copy. No original SRM text, Vedic marks, or printed-source transcription was modified. Rebuild source updated in `tools/build_sandhya.py`.
