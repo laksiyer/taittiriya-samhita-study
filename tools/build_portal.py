@@ -74,3 +74,4 @@ subprocess.run(['python',str(ROOT/'tools'/'punarmarjana_all_times_v14.py')],chec
 subprocess.run(['python',str(ROOT/'tools'/'closing_v15.py')],check=True)
 subprocess.run(['python',str(ROOT/'tools'/'folio.py')],check=True)
 subprocess.run(['python',str(ROOT/'tools'/'atharva.py')],check=True)
+subprocess.run(['python',str(ROOT/'tools'/'samuccaya18.py')],check=True)

@@ -1,6 +1,6 @@
 Built sandhyavandanam/index.html sections 18 prayoga units 44 mantras 28 bytes 542724 abbrev markers approx 32
-Integrated v11 source-aware study UI: 342675 chars
+Integrated v11 source-aware study UI: 344254 chars
 Accented 4 Hiraṇyavarṇā and 7 selected Pāvamānī mantra cards
 v13: recitation-oriented ṛṣyādi groups: 2 additional steps: 9
 v14: all three times have 4+7 accented recitation cards, Sanskrit ṛṣyādi and clean heading; original source unchanged.
-Integrated site: sandhyavandanam/index.html bytes: 639324
+Integrated site: sandhyavandanam/index.html bytes: 641001

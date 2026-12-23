@@ -1,6 +1,7 @@
-# Sandhyāvandanam v17
+# Sandhyāvandanam v18
 
-In अथर्ववेदः, choose a mantra from मन्त्रसङ्ग्रहः or open the complete Pariśiṣṭa. The Śaunaka text remains a working study edition. The original accented IAST is available separately from the unaccented Devanāgarī.
+Select अथर्ववेदः for the accented Śaunaka readings, ऋग्वेदः for the Bahvṛca study guide, and भाष्यसमुच्चयः for the searchable Sanskrit texts and separate Bhaṭṭoji guide. The guides are study drafts. See sandhyavandanam/research/study/Sandhyabhashyasamuccaya.md for source notes.
+For the new guides, select a time before printing. English is optional. Open any source extracts you want included before printing. The § buttons open the corresponding digital paragraph. Use पूर्वस्थानम् to return.
 Keep the art folder alongside index.html. It supplies the original haṃsa and lotus drawings, textile border and offline fonts. The design is screen-only. On phones, swipe the navigation bar sideways to see the other Vedas.
 
 Extract the archive and open sandhyavandanam/index.html. Select प्रयोगः and choose the time. For print or PDF use विस्तृतप्रयोगः. English is optional.
