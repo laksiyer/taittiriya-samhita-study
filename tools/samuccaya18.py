@@ -459,8 +459,10 @@ def svdirs(d):
  dirs=['पूर्वस्याम्','दक्षिणस्याम्','पश्चिमायाम्','उत्तरस्याम्']
  return ''.join(sc(t,dirs[(d+i)%4]+' दिशि') for i,t in enumerate(['सन्ध्यायै नमः ।','सावित्र्यै नमः ।','गायत्र्यै नमः ।','सरस्वत्यै नमः ।','सर्वाभ्यो देवताभ्यो नमो नमः । कामोऽकार्षीन्मन्युरकार्षीन्नमो नमः ॥']))
 sv+=svstep(13,'दिग्देवतावन्दनम्','बद्धाञ्जलिः प्रदक्षिणं परिवर्तेत ।','Turn clockwise with joined hands. Begin east at dawn, north at noon and west at dusk. Return to the starting direction. Give your own family salutation, including pravara, gotra, sūtra, śākhā and name. Then honour the directions.',vary(svdirs(0),svdirs(3),svdirs(2))+yn('स्वप्रवरगोत्रसूत्रशाखानामानि यथोपदेशमुक्त्वाभिवादयेत् ।')+sc('प्राच्यै दिशे नमः । दक्षिणायै दिशे नमः ।\nप्रतीच्यै दिशे नमः । उदीच्यै दिशे नमः ।\nऊर्ध्वाय नमः । अधराय नमः । अन्तरिक्षाय नमः । भूम्यै नमः ।\nब्रह्मणे नमः । विष्णवे नमः । रुद्राय नमः । यमाय नमः ॥','दिङ्नमस्कारः'))
-sv+=svstep(14,'नमस्काराः','यमं रुद्रं सवितारं नारायणं च नमस्कुर्यात् ।','Salute Yama and Rudra, then Savitṛ and Nārāyaṇa. The intervening serpent prayers are preserved separately for verification.',sc('यमाय धर्मराजाय मृत्यवे चान्तकाय च ।\nवैवस्वताय कालाय सर्वभूतक्षयाय च ॥\nऔदुम्बराय दध्नाय नीलाय परमेष्ठिने ।\nवृकोदराय चित्राय चित्रगुप्ताय वै नमः ॥\nचित्रगुप्ताय वै नम ॐ नम इति ॥','यमः')+sc('ऋतं सत्यं परं ब्रह्म पुरुषं कृष्णपिङ्गलम् ।\nऊर्ध्वरेतं विरूपाक्षं विश्वरूपाय वै नमः ॥\nविश्वरूपाय वै नम ॐ नम इति ॥','रुद्रः')+details('नर्मदाप्रार्थना · अशुद्धपाठः परीक्ष्यः',yn('नमो नमाय नमः प्रातः नमोनमाय नमो निशि । नमोऽस्तु नर्मदे तुभ्यं त्राहि मां विषसर्पतः ॥ अपसर्प सर्प भद्रं ते दूरं गच्छ महायशाः । जनमेजयस्य यज्ञान्ते आस्तीकवचनं स्मरन् ॥ जरत्कारो जरत्कारवं समुद्रं गच्छ महायशाः । आस्तीकः सत्यसन्धो मां पन्नगेभ्यो बिभ्रक्षतु ॥ पन्नगेभ्यः अभिरक्षितोऽहं नम इति ।'))+sc('नमः सवित्रे जगदेकचक्षुषे जगत्प्रसूतिस्थितिनाशहेतवे ।\nत्रयीमयाय त्रिगुणात्मधारिणे विरिञ्चिनारायणशङ्करात्मने ॥','सविता')+sc('ध्येयः सदा सवितृमण्डलमध्यवर्ती नारायणः सरसिजासनसन्निविष्टः ।\nकेयूरवान् मकरकुण्डलवान् किरीटी हारी हिरण्मयवपुर्धृतशङ्खचक्रः ॥\nशङ्खचक्रगदापाणे द्वारकानिलयाच्युत ।\nगोविन्द पुण्डरीकाक्ष रक्ष मां शरणागतम् ॥\nआकाशात्पतितं तोयं यथा गच्छति सागरम् ।\nसर्वदेवनमस्कारः केशवं प्रति गच्छति ॥\nश्रीकेशवं प्रति गच्छत्योम् नम इति ॥','नारायणः'))
-sv+=svstep(15,'समर्पणम्','जलं गृहीत्वा समर्पणान्ते भूमौ विसृजेत् ।','Dedicate all actions to Nārāyaṇa and release the water onto the ground. With the last two verses touch water from the place of japa to the forehead.',sc('कायेन वाचा मनसेन्द्रियैर्वा बुद्ध्यात्मना वा प्रकृतेः स्वभावात् ।\nकरोमि यद्यत्सकलं परस्मै नारायणायेति समर्पयामि ॥\nॐ तत्सत् । ब्रह्मार्पणमस्तु ॥')+yn('जपस्थानाज्जलमादाय ललाटे धारयेत् ।')+sc('अद्या नो देव सवितः प्रजावत्सावीः सौभगम् ।\nपरा दुष्ष्वप्न्यं सुव ॥\nविश्वानि देव सवितर्दुरितानि परा सुव ।\nयद्भद्रं तन्न आ सुव ॥','सवितृप्रार्थना · तुलनीयम् ऋग्वेदः ५.८२.४–५')+st('इति प्रातःसन्ध्या ।','इति माध्याह्निकम् ।','इति सायंसन्ध्या ।'))
+sv+=svstep(14,'रुद्रवन्दनम्','रुद्रं नमस्कुर्यात् ।','Offer homage to Rudra.',sc('ऋतं सत्यं परं ब्रह्म पुरुषं कृष्णपिङ्गलम् ।\nऊर्ध्वरेतं विरूपाक्षं विश्वरूपाय वै नमः ॥\nविश्वरूपाय वै नम ॐ नम इति ॥','रुद्रः'))
+sv+=svstep(15,'समर्पणम्','जलं गृहीत्वा समर्पणान्ते भूमौ विसृजेत् ।','Dedicate the rite to Brahman and release the water onto the ground. With the last two verses touch water from the place of japa to the forehead.',sc('ॐ तत्सत् । ब्रह्मार्पणमस्तु ॥')+yn('जपस्थानाज्जलमादाय ललाटे धारयेत् ।')+sc('अद्या नो देव सवितः प्रजावत्सावीः सौभगम् ।\nपरा दुष्ष्वप्न्यं सुव ॥\nविश्वानि देव सवितर्दुरितानि परा सुव ।\nयद्भद्रं तन्न आ सुव ॥','सवितृप्रार्थना · तुलनीयम् ऋग्वेदः ५.८२.४–५')+st('इति प्रातःसन्ध्या ।','इति माध्याह्निकम् ।','इति सायंसन्ध्या ।'))
+# Keep supplementary closing verses outside the numbered and printed sequence.
+sv+=details('परिशिष्टम् · स्तोत्रश्लोकाः',yn('मूलप्रयोगाद् बहिः पृथगत्र सङ्गृहीताः श्लोकाः ।')+en('These supplementary verses are preserved for reference. In the longer sequence the Yama verses precede the Rudra prayer, the Narmadā, Savitṛ and Nārāyaṇa prayers follow it, and Kāyena vācā precedes Oṃ tat sat. They are omitted from the practice printout.')+sc('यमाय धर्मराजाय मृत्यवे चान्तकाय च ।\nवैवस्वताय कालाय सर्वभूतक्षयाय च ॥\nऔदुम्बराय दध्नाय नीलाय परमेष्ठिने ।\nवृकोदराय चित्राय चित्रगुप्ताय वै नमः ॥\nचित्रगुप्ताय वै नम ॐ नम इति ॥','यमः')+details('नर्मदाप्रार्थना · अशुद्धपाठः परीक्ष्यः',yn('नमो नमाय नमः प्रातः नमोनमाय नमो निशि । नमोऽस्तु नर्मदे तुभ्यं त्राहि मां विषसर्पतः ॥ अपसर्प सर्प भद्रं ते दूरं गच्छ महायशाः । जनमेजयस्य यज्ञान्ते आस्तीकवचनं स्मरन् ॥ जरत्कारो जरत्कारवं समुद्रं गच्छ महायशाः । आस्तीकः सत्यसन्धो मां पन्नगेभ्यो बिभ्रक्षतु ॥ पन्नगेभ्यः अभिरक्षितोऽहं नम इति ।'))+sc('नमः सवित्रे जगदेकचक्षुषे जगत्प्रसूतिस्थितिनाशहेतवे ।\nत्रयीमयाय त्रिगुणात्मधारिणे विरिञ्चिनारायणशङ्करात्मने ॥','सविता')+sc('ध्येयः सदा सवितृमण्डलमध्यवर्ती नारायणः सरसिजासनसन्निविष्टः ।\nकेयूरवान् मकरकुण्डलवान् किरीटी हारी हिरण्मयवपुर्धृतशङ्खचक्रः ॥\nशङ्खचक्रगदापाणे द्वारकानिलयाच्युत ।\nगोविन्द पुण्डरीकाक्ष रक्ष मां शरणागतम् ॥\nआकाशात्पतितं तोयं यथा गच्छति सागरम् ।\nसर्वदेवनमस्कारः केशवं प्रति गच्छति ॥\nश्रीकेशवं प्रति गच्छत्योम् नम इति ॥','नारायणः')+sc('कायेन वाचा मनसेन्द्रियैर्वा बुद्ध्यात्मना वा प्रकृतेः स्वभावात् ।\nकरोमि यद्यत्सकलं परस्मै नारायणायेति समर्पयामि ॥','समर्पणश्लोकः'),'sv-appendix')
 svpanel.append(el(sv+'</div>'))
 s.select_one('#comparative').insert(1,el('<div class="card"><h3>शाखा च सूत्रपरम्परा च</h3>'+yn('सामवेदे कौथुमशाखायाः स्मार्तप्रयोगः । यजुर्वेदे वैखानसप्रयोगः पृथक् सङ्ग्रहीतव्यः ।')+en('Record the Vedic branch, ritual manual and living tradition separately. A Vaikhānasa Yajurveda procedure awaits a source of its own. The Kauthuma guide represents one Smārta practice.')+'</div>'))
 s.head.append(el("""<style>
@@ -514,6 +516,90 @@ function printSchool(id,k){
  window.print()
 }
 </script>'''))
+
+# Filter recitation aids only. The source panels and their references remain intact.
+from copy import deepcopy
+def extra(node,group='va'):
+ assert node is not None
+ node['data-extra']=group
+ node['hidden']=''
+ return node
+def side(parent,word):
+ return next(a for a in parent.find_all(recursive=False) if word in a.get_text())
+def group_range(parent,start,end):
+ items=parent.find_all(recursive=False)
+ for item in items[items.index(side(parent,start)):items.index(side(parent,end))]:extra(item)
+rigsteps=s.select('#rig .step')
+extra(next(a for a in rigsteps[6].select('.mantra') if 'ध्येयः सदा' in a.text))
+group_range(rigsteps[7],'माधवध्यानम् · विस्तरः','गायत्रीं पादशो जपेत्')
+group_range(rigsteps[9],'जनार्दनस्तुतिः','आशीर्वचनम्')
+group_range(rigsteps[9],'यस्य स्मृत्या च नामोक्त्या','ग्रन्थपाठः 845')
+# Distinguish the prescribed recollection from an optional text for it.
+for panel in s.select('#prayoga .timepanel'):
+ closing=panel.select('.step')[-1]
+ closing.append(extra(el('<div>'+yn('विष्णुस्मरणे स्तोत्रविकल्पः · सन्ध्याभाष्यसमुच्चयात् ।')+en('Optional verses for remembering Viṣṇu, drawn from the Samuccaya (§§600, 602). Gopīnātha gives the instruction to remember Viṣṇu.')+'</div>')))
+ for word in ['केशववन्दनम्','वासुदेववन्दनम्']:
+  v=deepcopy(side(rigsteps[9],word))
+  del v['hidden'],v['data-extra']
+  for b in v.select('button'):b.decompose()
+  v.select_one('.eyebrow').append(' · §'+('600' if word.startswith('केशव') else '602'))
+  closing.find_all(recursive=False)[-1].append(v)
+yend=s.select('#bhatta .step')[-1]
+for word,note in [('वासुदेववन्दनम्','Homage to desire, anger and the five elements. May Sandhyā protect me.'),('केशववन्दनम्','Invoke Heaven and Earth for protection. Wish well to cows and Brāhmaṇas everywhere. Give your personal greeting as taught.')]:
+ block=side(yend,word)
+ v=next(a for a in block.select('.mantra') if word in a.text)
+ assert word in v.text and v.name=='div'
+ # Place optional recitations inline at their ritual location, retaining source context in the disclosure.
+ label=block.summary.get_text().replace(' · वासुदेववन्दनम्','')
+ block.summary.string=label
+ block.select_one('.en-translation p').string=note
+ block.insert_after(extra(v.extract()))
+# Restore the closing verses in sequence when requested.
+app=s.select_one('#svguide .sv-appendix')
+for child in list(app.find_all(recursive=False))[3:]:
+ child.extract()
+ if 'यमाय धर्मराजाय' in child.text:s.select_one('#sv14 .mantra').insert_before(extra(child,'other'))
+ elif 'कायेन वाचा' in child.text:s.select_one('#sv15 .mantra').insert_before(extra(child))
+ elif 'ध्येयः सदा' in child.text:s.select_one('#sv14').append(extra(child))
+ else:s.select_one('#sv14').append(extra(child,'other'))
+app.decompose()
+s.select_one('#sv14 b').string='नमस्काराः'
+for a in s.select('#sv1 .mantra,#sv10 .mantra'):
+ if 'शुक्लाम्बरधरं' in a.text:extra(a)
+ if 'आब्रह्मलोकात्' in a.text or 'आब्रह्मलोकादाशेषा' in a.text:extra(a,'other')
+extra(s.select_one('#sv9'),'tarp')
+s.select_one('#sv8').append(extra(el(yn('ततः सकृदाचामेत् ।') ),'noTarp'))
+s.select_one('#sv10 .en-translation p').string='Sit facing east at dawn, stand facing north at noon or sit facing west at dusk. Set down the water vessel, honour the earth, perform prāṇāyāma and make the resolve for japa.'
+for key in ['prayoga','rig','bhatta','svguide']:
+ panel=s.select_one('#'+key)
+ controls='<fieldset class="pathPrefs"><legend>प्रयोगः · स्मृतिप्रधानः पाठः</legend>'
+ controls+='<label><input type="checkbox" data-opt="va"> वैष्णवस्तोत्राणि</label>'
+ if key=='svguide':controls+='<label><input type="checkbox" data-opt="other"> अन्यस्तुतयः</label><label><input type="checkbox" data-opt="tarp"> नवग्रहकेशवादितर्पणम्</label>'
+ controls+=en('The default reading follows the selected manual with supplementary prayers set aside. Show Vaiṣṇava verses here and in print. The choice applies across guides in this browser when storage is available. Prescribed names, ācamana and Vedic verses remain visible. This is an editorial reading aid, not a reconstruction of a single early text.'+(' Other hymns include the Yama and Savitṛ verses. Tarpaṇa for the nine planets and twelve names can be selected independently. The uncertain Narmadā text stays folded.' if key=='svguide' else ''))+'</fieldset>'
+ panel.select_one('.print-toolbar' if key=='prayoga' else '.schoolprint').insert_before(el(controls))
+s.head.append(el("""<style>
+.pathPrefs{min-width:0;clear:both;margin:1rem 0;padding:.55rem .9rem;border:1px solid #c6a370;border-radius:6px;color:#21454a;background:#fffaed}
+.pathPrefs legend{font:1.12rem/1.55 var(--text);padding:0 .45em;color:#79442a}
+.pathPrefs label{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;margin:0 1em 0 0;cursor:pointer;font:1.15rem/1.6 var(--text)}
+.pathPrefs input{accent-color:#17474a;width:1.15rem;height:1.15rem;margin:0}
+.pathPrefs details{margin:.2em 0}
+[data-extra][hidden]{display:none!important}
+@media print{.pathPrefs{display:none!important}}
+</style>"""))
+s.body.append(el("""<script>
+(()=>{
+ const flags={va:false,other:false,tarp:false};
+ for(const k in flags){try{flags[k]=localStorage.getItem('sandhya.extra.'+k)==='1'}catch{}}
+ function refresh(){
+ document.querySelectorAll('.pathPrefs input').forEach(x=>x.checked=flags[x.dataset.opt]);
+ document.querySelectorAll('main [data-extra]').forEach(x=>x.hidden=x.dataset.extra==='noTarp'?flags.tarp:!flags[x.dataset.extra]);
+ let i=0;document.querySelectorAll('#svguide .step').forEach(x=>{if(!x.hidden)x.querySelector('.badge').textContent=String(++i).padStart(2,'0')});
+ }
+ document.querySelectorAll('.pathPrefs input').forEach(x=>x.onchange=()=>{
+ const k=x.dataset.opt;flags[k]=x.checked;try{localStorage.setItem('sandhya.extra.'+k,x.checked?'1':'0')}catch{}refresh()});
+ refresh();
+})();
+</script>"""))
 
 trikala=r'''<style>
 #rig>p .readbase{float:none;display:inline-block;margin:4px 2px;padding:8px}#rig .schoolprint{clear:both;flex-wrap:wrap}#rig .schoolprint label{white-space:nowrap}
@@ -572,4 +658,4 @@ trikala=r'''<style>
 })();
 </script>
 '''
-page.write_text(str(s).replace('</body>',trikala+'</body>'),encoding='utf8')
+page.write_text(str(s).replace('const copy=panel.cloneNode(true);',"const copy=panel.cloneNode(true);copy.querySelectorAll('[data-extra][hidden]').forEach(x=>x.remove());").replace('</body>',trikala+'</body>'),encoding='utf8')
