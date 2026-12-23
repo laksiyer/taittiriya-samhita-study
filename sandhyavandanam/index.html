@@ -3465,4 +3465,60 @@ function printSchool(id,k){
  document.getElementById('printSheet').replaceChildren(copy);
  window.print()
 }
-</script></body></html>
+</script><style>
+#rig>p .readbase{float:none;display:inline-block;margin:4px 2px;padding:8px}#rig .schoolprint{clear:both;flex-wrap:wrap}#rig .schoolprint label{white-space:nowrap}
+#rig .tri{clear:both;margin:1em auto 1.4em;border-block:3px double #bc955f;padding:12px 0}
+#rig .tri-times,#rig .tri-jumps{display:flex;justify-content:center;gap:6px}
+#rig .tri-times button{flex:1;min-width:0;min-height:54px;font:clamp(1rem,2.2vw,1.35rem)/1.5 var(--text);color:#183f48;border:1px solid #b8955e;background:#fffaed;padding:8px 2px}
+#rig .tri-times button[aria-pressed=true]{background:#173f49;color:#fff0c3;box-shadow:inset 0 -4px #d89d48;border-color:#173f49}
+#rig .tri h3{margin:14px auto 6px;text-align:center;color:#832f21;font:700 1.55rem/1.5 Eczar,serif}
+#rig .tri-jumps button{background:none;border:none;text-decoration:underline;text-underline-offset:5px;color:#225353;font:1.07rem/1.6 var(--text);padding:6px}
+#rig .tri-jumps{flex-wrap:wrap;gap:0 12px}
+#rig .tri-note{text-align:center;font:1rem/1.7 var(--text);color:#675236;margin:6px 0}
+#rig .step{scroll-margin-top:88px}
+#rig .tri button:focus-visible{outline:3px solid #b9512e;outline-offset:2px}
+@media(max-width:440px){#rig .tri-times button{font-size:clamp(.82rem,4vw,1rem)}#rig .tri-jumps button{font-size:.97rem;padding:5px 2px}#rig .tri h3{font-size:1.25rem}}
+</style>
+<script>
+(()=>{
+ const rig=document.getElementById('rig'),pick=document.getElementById('rtime');
+ const steps=Array.from(rig.querySelectorAll('.step'));
+ const groups=[
+ ['m','प्रातःसन्ध्या','सूर्यश्च','अप्सु','मैत्रोपस्थानम्','मित्रस्य',718,839],
+ ['n','माध्याह्निकम्','आपः पुनन्तु','अप्सु','सूर्योपस्थानम्','उदु त्यम्',871,875],
+ ['e','सायंसन्ध्या','अग्निश्च','भूमौ','वरुणोपस्थानम्','इमं मे वरुण',720,203]];
+ const box=document.createElement('div');box.className='tri';
+ box.innerHTML='<div class="tri-times" role="group" aria-label="सन्ध्याकालः"></div><h3 aria-live="polite"></h3><div class="tri-jumps"></div><p class="tri-note"></p>';
+ pick.parentElement.hidden=true;
+ rig.querySelector('h2').after(box);
+ const times=box.querySelector('.tri-times'),jumps=box.querySelector('.tri-jumps');
+ const buttons=groups.map(([code,title])=>{
+  const b=document.createElement('button'); b.type='button'; b.textContent=title;
+  b.onclick=()=>{pick.value=code;pick.dispatchEvent(new Event('change',{bubbles:true}))};
+  times.append(b);return b;
+ });
+ function apply(){
+  const idx=pick.selectedIndex;
+  const [code,title,water,offering,worship,opening,refWater,refUp]=groups[idx];
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(idx===i)));
+  box.querySelector('h3').textContent=title+' · '+worship;
+  box.querySelector('.tri-note').textContent=code==='m'?'प्रातःसन्ध्यायाः क्रमः ।':code==='n'?'माध्याह्निकम् · सामान्याङ्गानि प्रातःसन्ध्यावत् ।':'सायंसन्ध्या · सामान्याङ्गानि प्रातःसन्ध्यावत् । वारुण्यावृचौ खण्डराजदीक्षितमतानुसारम् ।';
+  jumps.replaceChildren();
+  for(const [i,label] of [[3,'जलप्राशनम् · '+water],[6,'अर्घ्यम् · '+offering],[8,'उपस्थानम् · '+opening]]){
+   const b=document.createElement('button');b.type='button';b.textContent=label;
+   b.onclick=()=>{steps[i].tabIndex=-1;steps[i].focus({preventScroll:true});steps[i].scrollIntoView({block:'start'})};
+   jumps.append(b);
+  }
+  for (const [i,name,ref] of [[3,'जलप्राशनम् · '+water,refWater],[6,'अर्घ्यदानम् · '+offering,738],[8,'उद्वासनम् · '+worship,refUp]]){
+   steps[i].querySelector('b').textContent=name;
+   const b=steps[i].querySelector('.readbase');b.textContent='मूलम् §'+ref;b.onclick=()=>readBase(ref);
+  }
+  steps[9].querySelector('b').textContent=idx?'नमस्कारः · प्रातःसन्ध्यावत्':'नमस्कारः';
+  steps[3].querySelectorAll('details').forEach(d=>{if(d.querySelector('summary').textContent.includes('721'))d.hidden=idx!==0});
+  steps[3].querySelector('.en-translation p').textContent=['At dawn use Sūryaś ca.','At midday use Āpaḥ punantu.','At dusk use Agniś ca.'][idx]+' Sip water afterwards. The Taittirīya parallel is for comparison.';
+  steps[8].querySelector('.en-translation p').textContent='Dismiss Gāyatrī with Uttame śikhare. '+['At dawn follow §§839–845, facing east for Mitra. The second Mitra verse follows §190.','At noon recite the solar verses with arms raised. See §§875–877.','At dusk the two Varuṇa verses follow Khaṇḍarāja’s Dīpikā, §§201–204.'][idx];
+ }
+ pick.addEventListener('change',apply);apply();
+})();
+</script>
+</body></html>
