@@ -81,16 +81,40 @@ s.select_one('#sbs h2').insert_after(el(details('तैत्तिरीयप�
 r='<section class="panel school" id="rig"><h2>बह्वृचसन्ध्याप्रयोगः</h2><p>सन्ध्यामन्त्रवृत्तिः · अध्ययनपाठः　'+cite(620)+'　'+cite(14,'मन्त्रार्थदीपिका')+'　'+cite(355,'पद्धतिभाष्यम्')+'</p>'+choice('r')
 r+=en('Working sequence based on the third Bahvṛca text, attributed to Madhvācārya in the collection. It gives a detailed morning account and a shorter midday account. Shared steps at other times are editorial cross-references. The evening Varuṇa pair and second morning Mitra verse come from Khaṇḍarāja. For the non-Ṛgvedic formulas, follow your own tradition. Any Taittirīya parallels below are for comparison only.')
 r+=details('पाठप्रमाणम् · VedaWeb',f'<p>Each numbered Ṛc includes the accented Roman reading from <a href="{veda}">Cologne VedaWeb, Aufrecht version</a>, modified by Dieter Gunkel and Kevin M. Ryan, CCeH. Line breaks and punctuation added. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> applies to these excerpts. The linked Sanskrit Wikisource readings supply the Devanāgarī. The two witnesses may differ in accent, sandhi and spelling.</p>')
+# The three Bahvrca witnesses differ in placement and extent.
+def chant(i,title):
+ t=re.sub(r'-\s*','',src[i]).replace('\n\n',' ').replace('श्चमा ','श्च मा ').replace('यदह्नापाप','यदह्ना पाप').replace('योनौसूर्ये','योनौ सूर्ये').replace('।',' । ').replace('॥',' ॥')
+ t=re.sub(r' +',' ',t).replace(' । ',' ।\n')
+ return card(title+' '+cite(i),t)
+def recall(t,i):
+ return '<div class="rishyadi-step-note"><h5 class="recite-kicker sanskrit">ऋष्यादिस्मरणम् · विनियोगः</h5><p class="sanskrit recite-source">'+t+' '+cite(i)+'</p></div><h5 class="recite-kicker sanskrit mantra-heading">मन्त्रपाठः</h5>'
+drink=vary(*(chant(i,'बह्वृचसन्ध्यापद्धतिभाष्यम्') for i in (486,607,613)))
+invite=recall(src[767].split(' इति')[0],767)+chant(132,'गायत्र्यावाहनम् · दीपिका')+en('May the boon-giving goddess come. May Gāyatrī, mother of the metres, accept this prayer of mine.')
+dismiss=recall('वामदेव ऋषिः । अनुष्टुप् छन्दः । श्रीलक्ष्मीर्गायत्री च देवता । गायत्र्युद्वासने विनियोगः ।',849)+chant(208,'गायत्र्युद्वासनम् · दीपिका')+cite(584,'पद्धतिभाष्यम्')+cite(212,'दीपिका')+en('O goddess, born on the highest peak, on the summit of the mountain upon earth, take leave of the Brāhmaṇas and go at your pleasure. Both Bahvṛca witnesses read śikhare jāte. The recitation follows §208, and the seer, metre and deity follow §849.')
+extra=card('तच्छं योः · दीपिका '+cite(173)+' '+cite(174),'तच्छं योरावृणीमहे गातुं यज्ञाय गातुं यज्ञपतये ।\nदैवी स्वस्तिरस्तु नः स्वस्तिर्मानुषेभ्यः ।\nऊर्ध्वं जिगातु भेषजं शं नो अस्तु द्विपदे शं चतुष्पदे ॥')+chant(179,'ब्रह्मादिवन्दनम् · दीपिका')
+names=['प्राची','दक्षिणा','प्रतीची','उदीची','ऊर्ध्वा','अधरा','अवान्तरा']
+starts=['नमः॒ प्राच्यै॑','नमो दक्षिणा॑यै','नमः॒ प्रती॑च्यै','नम॒ उदी॑च्यै','नम॑ ऊ॒र्ध्वायै॑','नमोऽध॑रायै','नमो॑ऽवान्त॒रायै॑']
+longform='<p class="sanskrit">दीपिका · दिग्वन्दनं मुनिवन्दनं च । '+cite(185)+' '+cite(186)+'</p>'
+for j,(name,start) in enumerate(zip(names,starts)):
+ text=start+' दि॒शे याश्च॑ दे॒वता॑ ए॒तस्यां॒ '+('प्रति' if j==2 else 'प्रति॑')+'वसन्त्ये॒ताभ्य॑श्च॒ '+('नमो' if j==4 else 'नमो॒')
+ longform+=card(name,text)
+longform+=card('मुनिवन्दनम्','नमो गङ्गायमुनयोर्मध्ये ये॑ वस॒न्ति॒ ते मे प्रसन्नात्मानश्चिरं जीवितं व॑र्धय॒न्ति॒ ।\nनमो गङ्गायमुनयोर्मुनि॑भ्यश्च॒ नमो॒ नमो गङ्गायमुनयोर्मुनि॑भ्यश्च॒ नमः ॥')
+longform+=en('Salute the east, south, west, north, the directions above, below and between, and their resident deities. Continue into the homage to the sages between the Gaṅgā and Yamunā. May they graciously prolong my life. Read the cards continuously. The Dīpikā gives this before Mitra and cites the Taittirīya Āraṇyaka. Its placement here follows the closing order of the Mantravṛtti. For the sages we read °यमुनयोर्मध्ये and वसन्ति for the apparent transcription errors in §185. Check the accents against print.')
+shortform='<p class="sanskrit">मन्त्रवृत्तिः · चतुर्दिग्वन्दनम् । पदविस्तारः । '+cite(846)+'</p>'+card('प्राच्यादिदिशः','ॐ प्राच्यै दिशे नमः ।\nॐ दक्षिणायै दिशे नमः ।\nॐ प्रतीच्यै दिशे नमः ।\nॐ उदीच्यै दिशे नमः ।')+en('These four formulas expand the instruction in §846 using the dative, beginning with Oṃ and ending with namaḥ. They are editorial expansions.')
+closing=card('देवतावन्दनम् · पदविस्तारः '+cite(845),'सर्वाभ्यो देवताभ्यो नमः ।')+card('पद्धतिभाष्यम् '+cite(580),'कामोऽकार्षीत् । मन्युरकार्षीत् ।')+details('पद्धतिभाष्यम् · उत्तरपाठः',refpass(580))
+closing+='<label class="sanskrit">दिग्वन्दनम् · अन्यतरः पाठः<select id="rigDik" onchange="document.getElementById(\'dikLong\').hidden=this.value!==\'long\';document.getElementById(\'dikShort\').hidden=this.value!==\'short\'"><option value="long">दीपिका · सप्त दिशः</option><option value="short">मन्त्रवृत्तिः · चतस्रो दिशः</option></select></label><div id="dikLong">'+longform+'</div><div id="dikShort" hidden>'+shortform+'</div>'
+closing+='<p class="sanskrit">अन्तरिक्षं च भूमिं च दण्डवत्प्रणमेत् ।</p>'+cite(847)+details('पाठान्तरम् · पद्धतिभाष्यम्', ''.join(refpass(i) for i in range(575,580)))+details('अन्ये मन्त्राः · तच्छं योः · नमो ब्रह्मणे',extra+cite(855)+cite(856))
+
 r+=step(1,'आचमनम्',691,'प्रक्षालितपाणिपादः प्राङ्मुख आसीन आचामेत् । आचमनक्रमौ ग्रन्थे द्रष्टव्यौ ।','Wash hands and feet and sit facing east. The commentary describes the Keśava names and the Vedic form. See the complete instructions below, including the repetition rule.',refpass(691)+refpass(699)+refpass(701))
 r+=step(2,'प्राणायामः',702,'व्याहृतिपूर्विकां गायत्रीं शिरसा सह जपेत् ।','Recite the Gāyatrī preceded by the vyāhṛtis and followed by the head formula. See the source for the threefold repetition.',card('ऋष्यादिस्मरणम्',src[702].split('—',1)[1].split('प्राणायामलक्षण')[0])+refpass(703)+card('व्याहृतयः · पदविस्तारः','ॐ भूः । ॐ भुवः । ॐ स्वः । ॐ महः । ॐ जनः । ॐ तपः । ॐ सत्यम् ।')+ch('3.62.10')+card('शिरः · समुच्चयः §७४७','ओमापो ज्योती रसोऽमृतं ब्रह्म भूर्भुवः स्वरोम् ।')+refpass(711))
 r+=step(3,'मार्जनम्',713,'आपो हि ष्ठेति तिसृभिर्ऋग्भिर्मार्जनम् ।','Sprinkle with the opening three verses of the water hymn.', ''.join(ch('10.9.'+str(i)) for i in range(1,4)))
-r+=step(4,'जलप्राशनम्',718,vary('सूर्यश्चेति ।','आपः पुनन्त्विति ।','अग्निश्चेति ।')+'तत आचमनम् ।','Drink water with the formula for the time of day, then sip as prescribed. The expanded Yajurvedic parallel is supplied separately for comparison.',refpass(720)+refpass(721)+details('तुलनार्थम् · तैत्तिरीयपाठः',water))
+r+=step(4,'जलप्राशनम्',718,vary('सूर्यश्चेति ।','आपः पुनन्त्विति ।','अग्निश्चेति ।')+'तत आचमनम् ।','Drink water with the formula for the time of day, then sip as prescribed. The expanded Yajurvedic parallel is supplied separately for comparison.',drink+refpass(720)+refpass(721)+details('तुलनार्थम् · तैत्तिरीयपाठः',water))
 r+=step(5,'आपः · उत्तराः षडृचः',723,'शं नो देवीरित्याद्याः षडृचः । ततः सस्रुषीरिति परिशिष्टमन्त्रः ।','Continue with verses 4–9. The supplementary Sasruṣīḥ is discussed separately. Its transcription needs checking.', ''.join(ch('10.9.'+str(i)) for i in range(4,10))+refpass(511)+refpass(732))
 r+=step(6,'अघमर्षणम्',733,'जलपूर्णं हस्तं नासिकाग्रे समर्प्य ऋतं चेति तिस्र ऋचः पठित्वा जलं वामे क्षितौ क्षिपेत् ।','Bring the hand holding water near the nose. After the three verses, cast the water on the ground to the left.',refpass(733)+''.join(ch('10.190.'+str(i)) for i in range(1,4)))
 r+=step(7,'अर्घ्यदानम्',738,'आचम्य प्राणानायम्य तिष्ठन्नर्घ्यत्रयं दद्यात् । '+vary('अप्सु ।','अप्सु ।','भूमौ ।')+'प्रत्यर्घ्यं प्रति चक्ष्वेति ।','After ācamana and prāṇāyāma, stand and give three offerings. Direct them into water at dawn and noon, onto the ground at dusk. The commentary cites Prati cakṣva for each. A fourth is discussed separately for a missed time.',refpass(751)+ch('3.62.10')+ch('7.104.25')+refpass(746)+refpass(765))
-r+=step(8,'आवाहनम् · गायत्रीजपः',766,'असावादित्यो ब्रह्मेति प्रदक्षिणम् । आयात्विति गायत्रीमावाह्य न्यासं ध्यानं च कृत्वा गायत्रीं जपेत् ।','Circumambulate, invoke Gāyatrī and follow the nyāsa and meditation of your lineage. The extended treatment occupies §§766–839. The commentary distinguishes the three pādas.',refpass(767)+refpass(768)+cite(769,'न्यासध्यानक्रमः')+refpass(835)+refpass(836)+ch('3.62.10')+details('तुलनार्थम् · तैत्तिरीयपाठः',noon(20)))
-r+=step(9,'उद्वासनम् · उपस्थानम्',839,'उत्तमे शिखर इति गायत्रीमुपसंहरेत् । '+vary('जातवेदसे इति । ततः सन्ध्यादिदेवताः प्रणम्य मित्रस्येति प्राङ्मुखः सूर्यमुपतिष्ठेत ।','ऊर्ध्वबाहुः समाहितः सौरमन्त्रान् जपेत् ।','वारुण्यावृचौ · खण्डराजदीक्षितमतम् ।'),'Dismiss Gāyatrī with Uttame śikhare. Morning follows §§839–845 with the second Mitra verse from §190. At noon see §§875–877. For evening see §§201–204 of the Dīpikā.',details('तुलनार्थम् · तैत्तिरीयपाठः',noon(27))+vary(ch('1.99.1')+refpass(842)+card('सन्ध्यादिवन्दनम् · पदविस्तारः','ॐ सन्ध्यायै नमः । ॐ गायत्र्यै नमः । ॐ सावित्र्यै नमः । ॐ सरस्वत्यै नमः ।')+ch('3.59.6')+ch('3.59.7'),cite(875)+''.join(ch(k) for k in ['1.50.1','1.115.1','7.66.16','4.40.5'])+refpass(877),cite(203)+ch('1.25.19')+ch('1.24.11')))
-r+=step(10,'नमस्कारः',845,'सर्वाभ्यो देवताभ्यो नमः । प्राच्यादिदिशो नमस्कुर्यात् ।','The morning conclusion is shown here as a reference at all times. Salute the deities and directions, then prostrate. See the commentary for the further salutations.',refpass(845)+refpass(846)+refpass(847)+cite(849,'उत्तरग्रन्थः'))+'</section>'
+r+=step(8,'आवाहनम् · गायत्रीजपः',766,'असावादित्यो ब्रह्मेति प्रदक्षिणम् । आयात्विति गायत्रीमावाह्य न्यासं ध्यानं च कृत्वा गायत्रीं जपेत् ।','Circumambulate, invoke Gāyatrī and follow the nyāsa and meditation of your lineage. The extended treatment occupies §§766–839. The commentary distinguishes the three pādas.',invite+refpass(768)+cite(769,'न्यासध्यानक्रमः')+refpass(835)+refpass(836)+ch('3.62.10')+details('तुलनार्थम् · तैत्तिरीयपाठः',noon(20)))
+r+=step(9,'उद्वासनम् · उपस्थानम्',839,'उत्तमे शिखर इति गायत्रीमुपसंहरेत् । '+vary('जातवेदसे इति । ततः सन्ध्यादिदेवताः प्रणम्य मित्रस्येति प्राङ्मुखः सूर्यमुपतिष्ठेत ।','ऊर्ध्वबाहुः समाहितः सौरमन्त्रान् जपेत् ।','वारुण्यावृचौ · खण्डराजदीक्षितमतम् ।'),'Dismiss Gāyatrī with Uttame śikhare. Morning follows §§839–845 with the second Mitra verse from §190. At noon see §§875–877. For evening see §§201–204 of the Dīpikā.',dismiss+details('तुलनार्थम् · तैत्तिरीयपाठः',noon(27))+vary(ch('1.99.1')+refpass(842)+card('सन्ध्यादिवन्दनम् · पदविस्तारः','ॐ सन्ध्यायै नमः । ॐ गायत्र्यै नमः । ॐ सावित्र्यै नमः । ॐ सरस्वत्यै नमः ।')+ch('3.59.6')+ch('3.59.7'),cite(875)+''.join(ch(k) for k in ['1.50.1','1.115.1','7.66.16','4.40.5'])+refpass(877),cite(203)+ch('1.25.19')+ch('1.24.11')))
+r+=step(10,'नमस्कारः',845,'देवताः प्रणम्य प्राच्यादिदिशो नमस्कुर्यात् ।','The morning conclusion is shown here as a reference at all times. Salute the deities and directions, then prostrate. See the commentary for the further salutations.',closing+refpass(845)+refpass(846)+refpass(847)+cite(849,'उत्तरग्रन्थः'))+'</section>'
 s.select_one('#rig').replace_with(el(r))
 js=s.body.find('script').string
 js.replace_with(js.replace("'atharva','rig'","'sbs','atharva','rig'").replace("const av=id==='atharva';","const av=id==='atharva';").replace("document.querySelector('header p').textContent=av?", "document.querySelector('header p').textContent=id==='rig'?'सन्ध्याभाष्यसमुच्चयः · सन्ध्यामन्त्रवृत्तिः':id==='sbs'?'सन्ध्याभाष्यसमुच्चयः':av?").replace("document.querySelector('header div').textContent=av?", "document.querySelector('header div').textContent=id==='rig'?'बह्वृचपरम्परा':id==='sbs'?'बह्वृचाः · तैत्तिरीयाः':av?")+'''
@@ -161,6 +185,8 @@ function printSchool(id,k){
  title.textContent=panel.querySelector('h2,h3').textContent+' · '+document.getElementById(k+'time').selectedOptions[0].text+' · अध्ययनपाठः';
  copy.append(title);
  panel.querySelectorAll('.step').forEach(step=>copy.append(step.cloneNode(true)));
+ copy.querySelectorAll('#rigDik').forEach(t=>t.parentElement.remove());
+ copy.querySelectorAll('[id]').forEach(t=>t.removeAttribute('id'));
  copy.querySelectorAll('[hidden],button').forEach(t=>t.remove());
  copy.querySelectorAll('details').forEach(d=>{
  if(d.classList.contains('en-translation')&&document.getElementById(k+'en').checked)d.open=true;
@@ -207,10 +233,10 @@ trikala=r'''<style>
   const idx=pick.selectedIndex;
   const [code,title,water,offering,worship,opening,refWater,refUp]=groups[idx];
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(idx===i)));
-  box.querySelector('h3').textContent=title+' · '+worship;
+  box.querySelector('h3').textContent=title+' · '+worship+' · '+opening;
   box.querySelector('.tri-note').textContent=code==='m'?'प्रातःसन्ध्यायाः क्रमः ।':code==='n'?'माध्याह्निकम् · सामान्याङ्गानि प्रातःसन्ध्यावत् ।':'सायंसन्ध्या · सामान्याङ्गानि प्रातःसन्ध्यावत् । वारुण्यावृचौ खण्डराजदीक्षितमतानुसारम् ।';
   jumps.replaceChildren();
-  for(const [i,label] of [[3,'जलप्राशनम् · '+water],[6,'अर्घ्यम् · '+offering],[8,'उपस्थानम् · '+opening]]){
+  for(const [i,label] of [[3,'जलप्राशनम् · '+water],[6,'अर्घ्यम् · '+offering],[8,'उद्वासनम् · उपस्थानम्'],[9,'दिग्वन्दनम्']]){
    const b=document.createElement('button');b.type='button';b.textContent=label;
    b.onclick=()=>{steps[i].tabIndex=-1;steps[i].focus({preventScroll:true});steps[i].scrollIntoView({block:'start'})};
    jumps.append(b);
@@ -219,7 +245,7 @@ trikala=r'''<style>
    steps[i].querySelector('b').textContent=name;
    const b=steps[i].querySelector('.readbase');b.textContent='मूलम् §'+ref;b.onclick=()=>readBase(ref);
   }
-  steps[9].querySelector('b').textContent=idx?'नमस्कारः · प्रातःसन्ध्यावत्':'नमस्कारः';
+  steps[9].querySelector('b').textContent=idx?'दिग्वन्दनम् · प्रातःसन्ध्यावत्':'दिग्वन्दनम्';
   steps[3].querySelectorAll('details').forEach(d=>{if(d.querySelector('summary').textContent.includes('721'))d.hidden=idx!==0});
   steps[3].querySelector('.en-translation p').textContent=['At dawn use Sūryaś ca.','At midday use Āpaḥ punantu.','At dusk use Agniś ca.'][idx]+' Sip water afterwards. The Taittirīya parallel is for comparison.';
   steps[8].querySelector('.en-translation p').textContent='Dismiss Gāyatrī with Uttame śikhare. '+['At dawn follow §§839–845, facing east for Mitra. The second Mitra verse follows §190.','At noon recite the solar verses with arms raised. See §§875–877.','At dusk the two Varuṇa verses follow Khaṇḍarāja’s Dīpikā, §§201–204.'][idx];
