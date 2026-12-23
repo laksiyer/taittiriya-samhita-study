@@ -262,7 +262,7 @@ js=s.body.find('script').string
 js.replace_with(js.replace("'atharva','rig'","'sbs','atharva','rig'").replace("const av=id==='atharva';","const av=id==='atharva';").replace("document.querySelector('header p').textContent=av?", "document.querySelector('header p').textContent=id==='rig'?'सन्ध्याभाष्यसमुच्चयः · सन्ध्यामन्त्रवृत्तिः':id==='sbs'?'सन्ध्याभाष्यसमुच्चयः':av?").replace("document.querySelector('header div').textContent=av?", "document.querySelector('header div').textContent=id==='rig'?'बह्वृचपरम्परा':id==='sbs'?'बह्वृचाः · तैत्तिरीयाः':av?")+'''
 function chooseTime(k){
  const t=document.getElementById(k+'time').value;
- document.querySelectorAll((k==='r'?'#rig':'#bhatta')+' [data-hour]').forEach(a=>a.hidden=a.dataset.hour!==t)
+ document.querySelectorAll((k==='r'?'#rig':k==='a'?'#avguide':'#bhatta')+' [data-hour]').forEach(a=>a.hidden=a.dataset.hour!==t)
 }
 let sbfrom=null;
 function filterBase(q){
@@ -308,7 +308,117 @@ s.head.append(el('''<style>
 #atharva .av-block .av-verse{margin-top:4px}
 @media(min-width:1051px){main nav button{padding-inline:6px;font-size:1rem}}
 </style>'''))
-for k,ident in [('r','rig'),('y','bhatta')]:
+# AV Pariśiṣṭa 41. Keep the earlier dossier, with the new boundary at 41.3.2.
+primary=a.select_one('#av-primary')
+blocks=primary.select('.av-block')
+av10='https://vedicheritage.gov.in/hi/samhitas/atharvaveda-samhitas/shaunaka-samhita/kanda-10-sukta-005/'
+kau='https://advocatetanmoy.com/atharvavediya-koushik-paddhati-by-keshav-acharya/'
+kausav='https://vishvasa.github.io/vedAH/atharva/meta/articles/kastUriH/kaushika-sAvitrI/'
+nagar='https://animeshnagarblog.wordpress.com/2014/09/04/atharva-veda-pratah-sandhya-prayoga/'
+av['10.5']=[av10,['सूर्य॑स्या॒वृत॑म॒न्वाव॑र्ते॒ दक्षि॑णा॒मन्वा॒वृत॑म् ।\nसा मे॒ द्रवि॑णं यच्छतु॒ सा मे॑ ब्राह्मणवर्च॒सम् ॥३७॥']]
+def avchant(key,index=0):
+ url,lines=av[key]
+ t=lines[index]
+ num=re.search('॥([०-९]+)॥',t)
+ assert num,(key,t)
+ return card(witness(url,'AVŚ '+key+'.'+str(int(num[1]))),t).replace('sanskrit">','sanskrit av-verse">')
+def avseries(key,n):return ''.join(avchant(key,i) for i in range(n))
+avroman=details('IAST · AVŚ 10.5.37','<p>sū́ryasyāvŕ̥tam anvā́varte dákṣiṇām ánv āvŕ̥tam |<br>sā́ me dráviṇaṃ yachatu sā́ me brāhmaṇavarcasám ||37||</p>','av-iast')
+blocks[12].insert_before(el('<div class="av-block"><h3>सूर्यस्यावृतम्</h3>'+avchant('10.5')+avroman+en('I follow the circuit of the sun, following its course to the right. May it grant me prosperity and sacred learning’s radiance. Kauśikasūtra 1.6.15 cites this very opening.')+'</div>'))
+blocks[12].find_next_sibling('details').replace_with(el(en('Read asapatnaṃ purastāt separately. The preceding āvṛtam completes sūryasyāvṛtam in AVŚ 10.5.37.')))
+blocks[11].find_next_sibling('details').replace_with(el(en('The first two words udīrāṇā uta occur together in AVŚ 12.1.28. The next citation begins with sūryasya.')))
+primary.select('.av-prose')[23].find_next_sibling().replace_with(el(en('Dismiss with Stutā mayā, then offer homage with Udīrāṇā uta, Sūryasyāvṛtam, Asapatnaṃ purastāt and Yasmāt kośāt. This division follows the matching Śaunaka verses.')))
+for sub in primary.select('h3'):
+ sub['id']='avp-'+sub.text.translate(str.maketrans('०१२३४५६७८९.','0123456789-'))
+for p in primary.select('p'):
+ if p.text.startswith('Prayoga status:'):p.string='The accented verses are aligned with their cited openings. See the three-time guide for the invocation and Sāvitrī parallels.'
+ if p.text.startswith('Not yet established:'):p.string='The precise local recitation of the invocation, vyāhṛtis and prāṇāyāma, and the extent of some hymns, remain open.'
+def avstep(n,title,ref,sa,eng,body):
+ target='avp-'+ref
+ assert primary.find(id=target),target
+ return f'<div class="step" id="avstage{n}"><span class="badge">{n:02}</span> <b class="sanskrit">{title}</b> <button type="button" class="readbase" onclick="avRead(\'{target}\')">मूलम् {ref.replace("-",".")}</button>'+(sa if sa.startswith('<div') else yn(sa))+en(eng)+body+'</div>'
+avintro='<div class="school" id="avguide"><h3>शौनकसन्ध्याप्रयोगः</h3>'+choice('a')
+avintro+='<div class="avtimes">'+''.join(f'<button type="button" onclick="avChoose(\'{k}\')" data-at="{k}">{t}</button>' for k,t in zip('mne',['प्रातःसन्ध्या','माध्याह्निकम्','सायंसन्ध्या']))+'</div>'
+avintro+=yn('परिशिष्टम् ४१ · सस्वरपाठः । मुद्रणात्पूर्वमभीष्टान् पाठान् उद्घाटयेत् ।')
+avintro+='<div class="avjumps">'+''.join(f'<button onclick="document.getElementById(\'avstage{i}\').scrollIntoView()">{v}</button>' for i,v in [(1,'आचमनम्'),(4,'सौरमन्त्राः'),(6,'गायत्रीजपः'),(8,'विसर्जनम्')])+'</div>'
+avintro+=details('पाठप्रमाणानि · प्रयोगभेदाः',yn('अथर्ववेदपरिशिष्टम् ४१ । शौनकसंहितायाः सस्वरपाठः · '+witness(av10,'वैदिकसम्पदा')+' । '+witness(kau,'कौशिकसूत्रम् १.६.१५')+' । '+witness(kausav,'सावित्री · विश्वासटिप्पन्यः')+' । '+witness(nagar,'आधुनिकः प्रातःप्रयोगः')+' ।')+en('The three views follow Pariśiṣṭa 41. The text specifies midday solar verses at 41.1.5 and three times at 41.6.1–3, but stresses dawn and dusk elsewhere. Shared actions at noon are an editorial arrangement. Animesh Nagar records additional customs. His separate water-drinking rite is not prescribed in 41.1.3. The source dossier below retains the earlier readings and IAST.'))
+avintro+=avstep(1,'आचमनम्','41-1-3','शुचौ देशे पाणिपादवदनानि प्रक्षाल्य प्राङ्मुखो वीरासने उपविश्याचामेत् ।','Wash hands, feet and face. Sit facing east with the knees raised, as defined in 41.2.1. Sip with Jīvā stha. The opening identifies the hymn without fixing how many verses to use.',avchant('19.69')+en('You are alive. May I live out my entire span of life.')+details('जीवा स्थ · सूक्तशेषः', ''.join(avchant('19.69',i) for i in (1,2,3))))
+avintro+=avstep(2,'अभ्युक्षणम्','41-1-3','आपो हि ष्ठेति जलेनात्मानमभ्युक्षेत् ।','Sprinkle with the three water verses. The waters bring refreshment and strength. We ask to share their nourishing essence, as children share a mother’s care. The fourth stanza completes the hymn and is available separately.',avseries('1.5',3)+details('सूक्तशेषः · चतुर्थी ऋक्',card(witness(av['1.5'][0],'AVŚ 1.5.4'),'ईशा॑ना॒ वार्या॑णां॒ क्षय॑न्तीश्चर्षणी॒नाम् । अ॒पो या॑चामि भेष॒जम् ॥४॥')+en('I ask the waters, rulers of precious things and of peoples, for healing.')))
+avintro+=avstep(3,'प्राणायामः · पुनराचमनम् · जलोत्सर्गः','41-1-3','प्राणायामान् कृत्वा पुनराचामेत् ।','Perform prāṇāyāma according to your tradition. The text gives no formula or count here. The second sip is shown with the earlier formula by reference. Rise and release the water from your right hand in several streams.',yn('प्राणायामस्य मन्त्रः सङ्ख्या चात्र नोक्तौ । पुनराचमनं पूर्ववत् ।')+avchant('19.69')+yn('उत्तिष्ठन् दक्षिणहस्तस्थं जलं बहुधोत्सृजेत् ।')+avchant('19.66')+en('I deliver those who move with iron nets and snares to your burning power, Jātavedas. Protect us against adversaries.'))
+am=yn('प्रातः · हरिः सुपर्णः ।')+avchant('19.65')+en('Ascend to heaven with your flame, O Sun. Strike down those who would hinder your ascent.')
+an=yn('मध्यन्दिने · उदु त्यम् । चित्रं देवानाम् । परिशिष्टम् ४१.१.५ ।')+avseries('13.2',2)+en('The rays bear the sun aloft for all to see. The radiant face of the gods has risen, the eye of Mitra, Varuṇa and Agni, the self of all that moves and stands still. The two openings also occur in 20.47.13 and 20.107.14. The pair printed here follows book 13.')
+ae=yn('सायम् · अस्तमिते सूर्ये आसीनो जपेत् । परिशिष्टम् ४१.१.८ ।')+avchant('20.7')+en('Seated after sunset, address the sun as it approaches the renowned and mighty one.')
+solarj=yn('सौरजपः · परिशिष्टम् ४१.१.६–७ ।')+avchant('7.53')+en('Rising beyond darkness to the highest heaven, we have reached the sun among the gods, the highest light. This is the Śaunaka reading rohanto nākam uttamam.')
+avintro+=avstep(4,'सौरमन्त्राः','41-1-4','अथ कालानुसारं सौरमन्त्रान् जपेत् ।','The Pariśiṣṭa allows further solar verses at will. It names Ud vayam between the midday and sunset passages. Its use outside midday is left open.',vary(am+details('सौरजपः · उद्वयम्',solarj),an+solarj,ae+details('सौरजपः · उद्वयम्',solarj)))
+avintro+=avstep(5,'अभयोपस्थानम्','41-2-2','प्रत्युत्थायाभयं पश्चादित्युपतिष्ठेत ।','Rise for the prayer for safety. The excerpt quoted in the Pariśiṣṭa begins in the second half of the verse. May the space between heaven and earth, and both heaven and earth, give us safety behind and before, from north and south.',avchant('19.15'))
+inv=yn('आवाहनम् · तैत्तिरीयपाठः । शौनकपाठोऽत्रानिश्चितः ।')+ysrc(1324,1326).replace('समुच्चयपाठः '+cite(1324),ta10+' · ३४')
+inv+=en('May the boon-giving goddess come. Mother of metres, accept this prayer of mine. May wrongdoing by day and night be released. Pariśiṣṭa 41.2.4 quotes only Āyātu varadā. The fuller reading and its accents are a Taittirīya parallel from the Samuccaya, §§1324 and 1326.')
+inv+=yhead('ऋष्यादिस्मरणम्','गायत्रं छन्दः । सविता देवता । विश्वामित्र ऋषिः ।',0).replace(cite(0),'४१.२.५')
+inv+=details('अक्षरदेवताः · ४१.५.७',yn(primary.select('.av-prose')[47].text)+yn('सावित्र्याः स्वरूपम् · ४१.६.४–५ ।')+yn(' '.join(p.text for p in primary.select('.av-prose')[-2:])))
+inv+=details('सावित्र्यन्ते · ४१.१.९',yn('सावित्र्यन्ते वाञ्जलयो जपश्च ।')+en('The passage mentions joined hands and recitation. The precise connection with the Sāvitrī is uncertain.'))
+inv+=yn('अक्षरदेवताः स्वरूपं च ध्यात्वा महाव्याहृतिभिः सह गायत्रीं जपेत् ।')+card('महाव्याहृतयः · प्रचलितः पाठः','ॐ भूः । भुवः । स्वः ।')+card(witness(rv['3.62.10'][0],'सावित्री · ऋग्वेदः ३.६२.१० · ऋग्वेदीयस्वराः'),rv['3.62.10'][1])+details('IAST · VedaWeb',f'<p>{rv["3.62.10"][2]}</p>'+witness(veda,'Köln · Aufrecht')+' · '+witness('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0'),'av-iast')
+inv+=en('The metre is Gāyatrī, the deity Savitṛ and the seer Viśvāmitra. Contemplate the deities of the syllables and the form of Sāvitrī. We meditate on the choice radiance of divine Savitṛ. May he inspire our thoughts. The three utterances are a conventional example. Follow your teacher for their form and accent. The verse carries Ṛgvedic accents.')
+inv+=yn('जपसङ्ख्या · ८, ११, १२, १५, १००, १००० इत्यासामन्यतमा । ४१.२.७–१३ ।')+vary(yn('अक्षमालायां शतवारम् · ४१.४.५ ।'),'',yn('अक्षमालायां शतवारम् · ४१.४.५ ।'))
+inv+=en('Choose one count from 41.2.7. Verse 41.4.5 separately mentions one hundred repetitions with a rosary at dawn and dusk. The wording at 41.1.9 is uncertain, so no additional round of Sāvitrī has been imposed.')
+avintro+=avstep(6,'आवाहनम् · सावित्रीजपः','41-2-4',vary('प्रातः प्राङ्मुखस्तिष्ठेत् ।','मध्याह्ने · सामान्यक्रमः ।','सायम् · सामान्यक्रमः ।'),'Invoke Gāyatrī. The instruction to stand facing east at 41.2.3 is specific to the morning.',inv)
+avintro+=avstep(7,'आशिषः','41-3-1','जपानन्तरमाशिषः प्रार्थयेत ।','May we see, live, understand, grow, thrive and flourish for a hundred autumns and longer. Live, Indra. Live, Sun. Live, gods. May I live a full lifetime.',avseries('19.67',8)+details('अष्टमः पाठः · पाठभेदः',yn('वैदिकसम्पदायां शतात् । रोमनलिपिपाठे शतम् ।'))+avchant('19.70'))
+avintro+=avstep(8,'गायत्रीविसर्जनम्','41-3-2','स्तुता मया वरदेति विसृजेत् ।','The boon-giving mother of the Vedas has been praised. Grant me life, breath, progeny, livestock, fame, wealth and sacred radiance, then return to the world of Brahman.',avchant('19.71'))
+end=avchant('12.1')+en('Whether rising, sitting, standing or walking, may our right and left feet remain steady on the earth.')+avchant('10.5')+avroman+en('I follow the sun’s course to the right. May it grant me prosperity and sacred radiance.')+avchant('19.16')+en('May there be no rival before us and no fear behind. May Savitṛ protect me on the south and Indra on the north.')
+end+=details('असपत्नम् · सूक्तशेषः',card(witness(av['19.16'][0],'AVŚ 19.16.2'),'दि॒वो मा॑दि॒त्या र॑क्षन्तु॒ भूम्या॑ रक्षन्त्व॒ग्नयः॑ ।\nइ॒न्द्रा॒ग्नी र॑क्षतां मा पु॒रस्ता॑द॒श्विना॑व॒भितः॒ शर्म॑ यच्छताम् ।\nति॒र॒श्चीन॒घ्न्या र॑क्षतु जा॒तवे॑दा भूत॒कृतो॑ मे स॒र्वतः॑ सन्तु॒ वर्म॑ ॥२॥'))
+end+=avchant('19.72')+en('We return the Veda to the treasury from which we drew it. Through the power of sacred knowledge our offering is complete. Gods, protect me here through tapas.')
+avintro+=avstep(9,'उपस्थानम् · समापनम्','41-3-2','उदीराणा उत । सूर्यस्यावृतम् । असपत्नं पुरस्तात् । यस्मात् कोशात् ।','The four openings have been separated by comparison with the Śaunaka verses. Kauśikasūtra 1.6.15 independently identifies Sūryasyāvṛtam as 10.5.37.',end)+'</div>'
+for p in a.select('.av-pending'):
+ p.parent.decompose()
+old=a.article.select('section.av-block')
+for j,key,head in [(9,'12.1','उदीराणा उत'),(10,'10.5','सूर्यस्यावृतम्'),(11,'19.16','असपत्नम्')]:
+ tag='av-chant-extra'+str(j)
+ old[-1].insert_before(el(f'<section class="av-block mantra"><h3 id="{tag}" tabindex="-1">{head}</h3>'+avchant(key)+'</section>'))
+ a.select_one('#av-jump option:last-child').insert_before(el(f'<option value="{tag}">{head}</option>'))
+a.select_one('#av-jump').find('option',value='av-chant-10').extract()
+a.select_one('#av-jump').append(el('<option value="av-chant-10">यस्मात् कोशात्</option>'))
+a.select_one('#av-jump option[value="av-chant-8"]').string='आशिषः'
+for d in a.select('article>details.av-info'):
+ d.summary.string='पूर्वसंस्करणम् · '+d.summary.text
+legacy=el('<details id="avarchive"><summary>मन्त्रसङ्ग्रहः · पूर्वपाठाः · IAST</summary></details>')
+for obj in list(a.article.find_all(recursive=False)):
+ if obj is not primary:legacy.append(obj.extract())
+a.article.append(legacy)
+for x in a.select('article #avarchive .av-info'):
+ if 'Further study' in x.summary.text:
+  x.replace_with(el(details('परीक्षणीयांशाः',yn('आवाहनस्य शाखाविशिष्टः पाठः । प्राणायाममन्त्रः । महाव्याहृतीनां क्रमः । मध्यन्दिने सौरमन्त्रयोः पाठविस्तारः ।')+en('The order of the two midday citations and their extent should be checked with a practitioner. The sequence at 41.3.2 now includes AVŚ 10.5.37.'))))
+
+a.article.insert(0,el(avintro))
+primary.summary.insert_after(el('<button type="button" id="avback" hidden onclick="avReturn()">प्रयोगं प्रति निवर्तताम् ↑</button>'))
+s.head.append(el("""<style>
+#avguide{overflow-wrap:anywhere}
+#avguide .avtimes,#avguide .avjumps{display:flex;gap:6px;justify-content:center;margin:.75em 0}
+#avguide .avtimes button{flex:1;min-width:0;font:clamp(.82rem,3.7vw,1.32rem)/1.6 var(--text);padding:10px 2px;background:#fffaf0;color:#184545;border:1px solid #b09261}
+#avguide .avtimes button[aria-pressed=true]{background:#173f49;color:#fff3d9;box-shadow:inset 0 -4px #c79454}
+#avguide .avjumps{flex-wrap:wrap;gap:0 8px}
+#avguide .avjumps button{font:1rem/1.6 var(--text);background:none;color:#20505a;text-decoration:underline;padding:6px}
+#avguide .schoolprint{flex-wrap:wrap}
+#avguide .step,#av-primary h3{scroll-margin-top:80px}
+#avguide .mantra p,#printSheet .schoolcopy .av-verse{white-space:pre-line}
+#avguide .step details{border-top:1px solid #eadbc0}
+#avguide .avtimes button:focus-visible{outline:2px solid #ac6223}
+</style>"""))
+s.body.append(el("""<script>
+let avPosition;
+function avRead(target){
+ avPosition=scrollY;
+ const p=document.getElementById('av-primary'),b=document.getElementById('avback'),h=document.getElementById(target);
+ p.open=true;b.hidden=false;h.after(b);h.scrollIntoView()
+}
+function avReturn(){document.getElementById('av-primary').open=false;scrollTo(0,avPosition)}
+function avChoose(code){
+ const x=document.getElementById('atime');x.value=code;chooseTime('a');
+ document.querySelectorAll('[data-at]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.at===code))
+}
+document.getElementById('atime').parentElement.hidden=true;
+avChoose('m')
+</script>"""))
+s.select_one('#sama').append(el('<div class="card"><h3>कौथुमशाखा · तुलनार्थं बाह्यप्रयोगाः</h3>'+yn(' · '.join(witness('https://www.vaidhikadharma.org/samaveda-sandhyavandanam/'+path+'/',title) for path,title in [('prata','प्रातःसन्ध्या'),('madhyahnika','माध्याह्निकम्'),('sayam','सायंसन्ध्या')]))+en('Vaidhika Dharma provides three modern Kauthuma Smārta guides. These are comparison sources. The local Sāmaveda edition still requires collation.')+'</div>'))
+for k,ident in [('r','rig'),('y','bhatta'),('a','avguide')]:
  sel=s.select_one('#'+k+'time')
  sel.parent.insert_after(el(f'''<div class="schoolprint"><button type="button" onclick="printSchool('{ident}','{k}')">मुद्रणम् · Print / PDF</button><label><input id="{k}en" type="checkbox"> English</label></div>'''))
 s.head.append(el('''<style>
